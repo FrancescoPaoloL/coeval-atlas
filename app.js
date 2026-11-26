@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.2.1";
+const UI_VERSION = "0.2.2";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -41,10 +41,10 @@ const START_CENTER = [8, 48];
 // Zoom level of the first view: about the whole of Europe on a laptop screen.
 const START_ZOOM = 3.5;
 
-// The API on Azure Container Apps (scale to zero: the first call after a pause takes a few seconds). It changes
-// together with connect-src in the CSP of index.html. To try a change of the API at home: uvicorn on port 8000,
-// "http://127.0.0.1:8000" here and in connect-src.
-const API_BASE_URL = "https://meetime-api.salmonwater-f8c25f7b.switzerlandnorth.azurecontainerapps.io";
+// The API on the VPS (since 2026-11-26), behind Caddy: HTTPS on the bare IP, a Let's Encrypt IP certificate. It changes
+// together with connect-src in the CSP of index.html (and with the Caddyfile, if the IP ever changes). To try a change
+// of the API at home: uvicorn on port 8000, "http://127.0.0.1:8000" here and in connect-src.
+const API_BASE_URL = "https://45.95.174.89";
 // The person of the scene: ?person=<QID> in the address (set by the search), else Verdi, the test person of the whole
 // chain (0 documented, 22 plausible encounters). Only a QID is accepted: the value goes into the API URL.
 const DEFAULT_PERSON_QID = "Q7317";
@@ -171,8 +171,8 @@ map.on("error", (event) => {
   }
 });
 
-// The API scales to zero: a few minutes after the last call the replica stops, and the first call after the pause
-// waits for a new one (measured 2026-11-16: 42 s cold, 0.2 s warm). Every API call goes through apiFetch: when a
+// A slow answer: on Azure the API scaled to zero (measured 2026-11-16: 42 s cold, 0.2 s warm); on the VPS it is always
+// on, but a slow network or a slow Aura can still keep a call waiting. Every API call goes through apiFetch: when a
 // request is still waiting after SLOW_RESPONSE_SECONDS, a small panel says the server is waking up, so the page does
 // not look stuck; it goes as soon as no API request is waiting. No extra ping: the page already asks /entries, /years
 // and the scene at once when it opens, and the first of them wakes the server.

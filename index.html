@@ -9,13 +9,13 @@
       next to maplibre-gl.mjs, no blob:);
     - style-src 'self': our CSS and the MapLibre CSS;
     - img-src data:: the icons of the map controls are SVG written inside maplibre-gl.css (39 data: URLs);
-    - connect-src: our own files read by fetch (the portrait index), the base map style (OpenFreeMap) and the API on Azure
-      (the same URL as API_BASE_URL in app.js: the two change together).
+    - connect-src: our own files read by fetch (the portrait index), the base map style (OpenFreeMap) and the API on the
+      VPS (the same URL as API_BASE_URL in app.js: the two change together).
     Start strict: whatever the browser blocks shows up in the console, and is opened only if really needed.
     Limit: a meta CSP covers this page, not the worker (a worker loaded by URL takes the policy of its own HTTP
     response, and neither http.server nor Pages sends one), so the tile requests of the worker are not restricted here.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org https://meetime-api.salmonwater-f8c25f7b.switzerlandnorth.azurecontainerapps.io; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org https://45.95.174.89; base-uri 'none'; form-action 'none'">
   <title>MeeTime</title>
   <link rel="stylesheet" href="vendor/maplibre-gl-6.16.0/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
