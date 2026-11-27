@@ -630,6 +630,10 @@ body {
      name field keeps about 216 px, enough for most names (a longer one ends with "..."). Still clear of the card on a 1280 px screen
      (card 360 px + 16 px margin on the right: the search may be up to 528 px wide there). 56%: on a narrower window it shrinks with the map. */
   width: min(520px, 56%);
+  /* Above the card: the lists of the search (people, years) open over it. On a phone the card fills the bottom and,
+     with the keyboard open, reached the search and covered its lists (2026-11-27). The notice (z-index 1, later in the
+     page) and the waking panel (2) stay above the search. */
+  z-index: 1;
 }
 
 /* The flag of the view: two buttons joined, the pressed one in the light red of the title. */
@@ -1131,6 +1135,28 @@ body {
 /* The button that opens the list of the year again: a phone only (see the mobile block below). */
 #sheet-open {
   display: none;
+}
+
+/* --- Short screens (500 px of height or less: a phone held sideways) ----------------------------------------------
+   The time bar took a third of the height (2026-11-27, a phone sideways: 393 px tall) and covered the person of the
+   scene. Here it is lower: no legend (the introduction and the card explain the levels), a smaller date, less padding.
+   500px: a phone sideways is about 360-430 px tall, a tablet or a laptop window more than 600. */
+@media (max-height: 500px) {
+  #timebar {
+    padding: 4px 10px;
+  }
+
+  .timebar-top {
+    margin-bottom: 4px;
+  }
+
+  #clock-date {
+    font-size: 18px;
+  }
+
+  #legend {
+    display: none;
+  }
 }
 
 /* --- Title bar (under 1120 px of width: a phone either way up, a tablet, a small laptop) ----------------------------
