@@ -1132,9 +1132,20 @@ body {
   font-size: 15px;
 }
 
-/* The button that opens the list of the year again: a phone only (see the mobile block below). */
+/* The button that opens the list of the year again: only on a phone, upright or sideways (the mobile and short-screen
+   blocks below show it and place it). The look here, the same dark look as the panels. */
 #sheet-open {
   display: none;
+  position: absolute;
+  right: 16px;
+  padding: 8px 14px;
+  border: 1px solid #44474d;
+  border-radius: 6px;
+  background: rgba(30, 32, 36, 0.96);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  font: 14px sans-serif;
+  color: #ffffff;
+  cursor: pointer;
 }
 
 /* --- Short screens (500 px of height or less: a phone held sideways) ----------------------------------------------
@@ -1228,6 +1239,38 @@ body {
   #card {
     top: calc(var(--bar-height) + var(--bar-gap) + var(--mid-search-height) + var(--bar-gap));
     max-height: calc(100% - 180px - var(--bar-height) - var(--mid-search-height) - 2 * var(--bar-gap));
+  }
+}
+
+/* --- Short screens, the card (500 px of height or less) -------------------------------------------------------------
+   A phone sideways (2026-11-27, about 260 px of map under the browser bars): the card under the search had no height
+   left. Here it takes the right side of the map from under the search to above the time bar, and works as on a phone
+   upright: a choice in the list closes it, "Encounters" opens it again (app.js, MOBILE_LAYOUT matches this height too).
+   After the middle-width block, so it wins over its card. */
+@media (max-height: 500px) {
+  :root {
+    /* Top of the card: the title bar (36 px), the search row (42 px) and two gaps of 8 px. */
+    --short-card-top: 94px;
+    /* Distance of the time bar from the bottom of the map, as on a laptop (#timebar). */
+    --short-timebar-bottom: 24px;
+    /* Gap between the card and the time bar. */
+    --short-gap: 8px;
+  }
+
+  #card {
+    top: var(--short-card-top);
+    bottom: calc(var(--short-timebar-bottom) + var(--timebar-height, 0px) + var(--short-gap));
+    max-height: none;
+    overscroll-behavior: contain; /* at the end of the list the swipe stops here */
+  }
+
+  #card:not([hidden]) ~ #sheet-open {
+    display: none;
+  }
+
+  #sheet-open:not([hidden]) {
+    display: block;
+    bottom: calc(var(--short-timebar-bottom) + var(--timebar-height, 0px) + var(--short-gap));
   }
 }
 
@@ -1350,17 +1393,8 @@ body {
      of the panels. Shown only while the card is closed. */
   #sheet-open:not([hidden]) {
     display: block;
-    position: absolute;
     right: var(--mobile-edge);
     bottom: calc(var(--mobile-timebar-bottom) + var(--timebar-height, 0px) + var(--mobile-panel-gap));
-    padding: 8px 14px;
-    border: 1px solid #44474d;
-    border-radius: 6px;
-    background: rgba(30, 32, 36, 0.96);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    font: 14px sans-serif;
-    color: #ffffff;
-    cursor: pointer;
   }
 
   #card:not([hidden]) ~ #sheet-open {

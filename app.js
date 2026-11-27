@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.4.2";
+const UI_VERSION = "0.4.3";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -301,7 +301,7 @@ const bottomPanel = document.getElementById("timebar");
 
 // The mobile layout, the same width as the @media of style.css: there the card is a sheet at the bottom of the map,
 // right above the time bar, so when it is open it covers the bottom too.
-const MOBILE_LAYOUT = window.matchMedia("(max-width: 767px)");
+const MOBILE_LAYOUT = window.matchMedia("(max-width: 767px), (max-height: 500px)");
 
 // Pixels covered by the panels at the top and at the bottom of the map, measured now (the window can change size).
 function coveredEdges() {
