@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.4.0";
+const UI_VERSION = "0.4.1";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -2349,8 +2349,19 @@ if (START_YEAR !== null && !YEAR_VIEW) {
   filterByYear(START_YEAR);
 }
 
+// On a narrow map (640 px or less) MapLibre shows its credits compact, the (i) button, but OPEN, over the time bar.
+// Closed at the start, as MapLibre itself does at the first drag of the map (_updateCompactMinimize in maplibre-gl.mjs:
+// it removes this class): the (i) stays on screen, a tap opens the credits again. MapLibre adds the class only when it
+// switches to compact, so once closed it stays closed.
+const ATTRIBUTION_OPEN_CLASS = "maplibregl-compact-show";
+
+function closeAttribution() {
+  map.getContainer().querySelector(`.${ATTRIBUTION_OPEN_CLASS}`)?.classList.remove(ATTRIBUTION_OPEN_CLASS);
+}
+
 // The style must be loaded before sources and layers can be added.
 map.on("load", async () => {
+  closeAttribution();
   if (!SHOW_MODERN_MAP) {
     hideModernLayers();
   }

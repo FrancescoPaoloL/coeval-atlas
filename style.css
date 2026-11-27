@@ -1133,27 +1133,19 @@ body {
   display: none;
 }
 
-/* --- Mobile (under 768 px of width) ---------------------------------------------------------------------------------
-   Step 1 of the mobile version (spec.md, Open, "Mobile version"): the panels only. Width, not the kind of device: the
-   browser cannot tell a phone reliably. 767px = the last width below the 768 px decided in spec.md. */
-@media (max-width: 767px) {
+/* --- Title bar (under 1120 px of width: a phone either way up, a tablet, a small laptop) ----------------------------
+   The title becomes a header bar across the top, the other panels go under it. On a laptop the title (about 265 px wide)
+   and the search centred on the map (520 px) overlap below about 1106 px (2026-11-27, seen at 915 px on a phone held
+   sideways). 1119px: the overlap ends at 1106 px, plus a margin. */
+@media (max-width: 1119px) {
   :root {
-    /* Gap between the panels and the edges of the screen: 16 px on a laptop is too much on 390 px. */
-    --mobile-edge: 8px;
-    /* Height of the compact title: the wordmark (20 px x 1.1 line height) plus 6 px of padding top and bottom, rounded
-       up. Fixed, so the search can sit right under it. */
-    --mobile-title-height: 36px;
-    /* Gap between the title and the search. */
-    --mobile-panel-gap: 6px;
-    /* Distance of the time bar from the bottom of the map: above the attribution of the map (as on a laptop). */
-    --mobile-timebar-bottom: 24px;
-    /* Tallest the card may grow, as a share of the visible height (dvh: without the address bar of a phone), so the
-       map stays visible between the search and the card. */
-    --mobile-sheet-height: 45dvh;
+    /* Height of the title bar: the wordmark (20 px x 1.1 line height) plus 6 px of padding top and bottom, rounded up.
+       Fixed, so the panels can sit right under it. */
+    --bar-height: 36px;
     /* Thickness of the light red line under the title bar. */
-    --mobile-title-rule: 3px;
-    /* The arrow of the name combo (40 px, #search-toggle) plus the gap of .search-row (6 px). */
-    --mobile-toggle-room: 46px;
+    --bar-rule: 3px;
+    /* Gap between the title bar and the panels under it. */
+    --bar-gap: 8px;
   }
 
   /* The title as a header bar: flush with the top edge, full width, square corners, opaque, in ink blue with a light
@@ -1163,14 +1155,14 @@ body {
     top: 0;
     left: 0;
     right: 0;
-    height: var(--mobile-title-height);
+    height: var(--bar-height);
     box-sizing: border-box; /* the height includes the red line */
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 6px 10px;
     border-radius: 0;
-    border-bottom: var(--mobile-title-rule) solid #e8796e; /* the light red of "Time" */
+    border-bottom: var(--bar-rule) solid #e8796e; /* the light red of "Time" */
     background: #2c3e50; /* ink blue, opaque: the other panels are dark grey, rgba(30, 32, 36, 0.96) */
   }
 
@@ -1191,9 +1183,50 @@ body {
     margin-top: 0;
   }
 
+}
+
+/* --- Middle widths (768 to 1119 px) ---------------------------------------------------------------------------------
+   The title bar above; the search on one row, centred under it as on a laptop; the card on the right under the search,
+   which it covered. */
+@media (min-width: 768px) and (max-width: 1119px) {
+  :root {
+    /* Height of the search row (the 18 px field with its padding), to put the card under it. */
+    --mid-search-height: 42px;
+  }
+
+  #search {
+    top: calc(var(--bar-height) + var(--bar-gap));
+  }
+
+  /* Under the search; it still stops above the time bar (180 px of room, as on a laptop). */
+  #card {
+    top: calc(var(--bar-height) + var(--bar-gap) + var(--mid-search-height) + var(--bar-gap));
+    max-height: calc(100% - 180px - var(--bar-height) - var(--mid-search-height) - 2 * var(--bar-gap));
+  }
+}
+
+/* --- Mobile (under 768 px of width) ---------------------------------------------------------------------------------
+   Step 1 of the mobile version (spec.md, Open, "Mobile version"): the panels only. Width, not the kind of device: the
+   browser cannot tell a phone reliably. 767px = the last width below the 768 px decided in spec.md. */
+@media (max-width: 767px) {
+  :root {
+    /* Gap between the panels and the edges of the screen: 16 px on a laptop is too much on 390 px. */
+    --mobile-edge: 8px;
+    /* Gap between the title and the search. */
+    --mobile-panel-gap: 6px;
+    /* Distance of the time bar from the bottom of the map: above the (i) button of the map credits, which MapLibre puts
+       10 px from the corner and makes 24 px tall (34 px), plus a gap. */
+    --mobile-timebar-bottom: 40px;
+    /* Tallest the card may grow, as a share of the visible height (dvh: without the address bar of a phone), so the
+       map stays visible between the search and the card. */
+    --mobile-sheet-height: 45dvh;
+    /* The arrow of the name combo (40 px, #search-toggle) plus the gap of .search-row (6 px). */
+    --mobile-toggle-room: 46px;
+  }
+
   /* Search full width under the title, on two rows: Person | Year and the year on the first, the name on the second. */
   #search {
-    top: calc(var(--mobile-title-height) + var(--mobile-panel-gap));
+    top: calc(var(--bar-height) + var(--mobile-panel-gap));
     left: var(--mobile-edge);
     right: var(--mobile-edge);
     width: auto;
