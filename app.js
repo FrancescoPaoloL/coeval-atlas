@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.2.2";
+const UI_VERSION = "0.3.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -946,7 +946,8 @@ function runClock(plan, places, marker, met, marks) {
   previousButton.disabled = false;
   nextButton.disabled = false;
   playButton.disabled = false;
-  setPlaying(true);
+  // Paused while the introduction is open (first visit): it plays when the introduction is closed.
+  setPlaying(!introOpen());
 
   // The year field moves the clock of this scene (kept inside the life).
   playClock = setPlaying;
@@ -2208,6 +2209,76 @@ function setupLegend() {
   document.getElementById("legend").replaceChildren(...items);
 }
 setupLegend();
+
+// --- Introduction ---------------------------------------------------------------------------------------------------
+
+// The introduction (index.html, #intro): what a plausible encounter is, and examples that open a scene at once. It opens
+// by itself only at the FIRST visit and only on the bare address (no parameter): a shared link to a person or a year
+// goes straight to its scene. "About" in the title opens it again. A modal dialog: while it is open the rest of the
+// page cannot be used, and the clock of the scene behind is paused; closing it plays again.
+const introPanel = document.getElementById("intro");
+// The key in the browser storage that says the introduction was seen. Storage can be off or throw (private windows,
+// blocked storage): then the introduction simply opens at every bare visit.
+const INTRO_SEEN_KEY = "meetime.introSeen";
+const INTRO_SEEN_VALUE = "1";
+
+function introSeen() {
+  try {
+    return window.localStorage.getItem(INTRO_SEEN_KEY) === INTRO_SEEN_VALUE;
+  } catch {
+    return false;
+  }
+}
+
+function rememberIntroSeen() {
+  try {
+    window.localStorage.setItem(INTRO_SEEN_KEY, INTRO_SEEN_VALUE);
+  } catch {
+    // Nothing to do: without storage the introduction comes back at the next bare visit.
+  }
+}
+
+// True while the introduction is on screen: runClock reads it to start paused.
+function introOpen() {
+  return introPanel.open;
+}
+
+// Whether the clock plays again when the introduction closes: it was playing when "About" opened it, or it had not
+// started yet (the first visit, the scene still loading).
+let introResume = true;
+
+// showModal, not show: the browser makes the rest of the page inert (no click, no keyboard focus) and dims it with the
+// backdrop (style.css) until the dialog closes. Nothing else to block by hand.
+function openIntro() {
+  introResume = clockIsPlaying === null || clockIsPlaying();
+  playClock?.(false);
+  introPanel.showModal();
+  introPanel.querySelector(".intro-example")?.focus();
+}
+
+// Every way out ends here: "Explore on my own" (introPanel.close), and Escape, which the browser turns into a close of
+// the dialog by itself.
+function onIntroClosed() {
+  rememberIntroSeen();
+  if (introResume) {
+    playClock?.(true);
+  }
+}
+
+function setupIntro() {
+  document.getElementById("intro-open").addEventListener("click", openIntro);
+  document.getElementById("intro-close").addEventListener("click", () => introPanel.close());
+  introPanel.addEventListener("close", onIntroClosed);
+  // An example is a plain link (it reloads the page on its scene): only remember that the introduction was seen.
+  for (const example of introPanel.querySelectorAll(".intro-example")) {
+    example.addEventListener("click", rememberIntroSeen);
+  }
+  const bareAddress = window.location.search === "";
+  if (bareAddress && !introSeen()) {
+    openIntro();
+  }
+}
+setupIntro();
 
 // The scene does not wait for the map either: asked at once, so a blocked API shows its notice even when the map never
 // loads; drawn when the map is there. A fetch that never reaches the API throws a TypeError ("NetworkError" in Firefox,

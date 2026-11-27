@@ -577,10 +577,16 @@ body {
   color: #9a9da3;
 }
 
-/* "Credits" under the tagline, against the right edge of the title panel: a button that reads as a small grey link. */
+/* "About" and "Credits" under the tagline, against the right edge of the title panel. */
+.title-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* A button that reads as a small grey link. */
 .title-credits {
-  display: block;
-  margin: 4px 0 0 auto; /* auto on the left: pushed to the right edge */
   padding: 0;
   border: none;
   background: none;
@@ -995,4 +1001,129 @@ body {
   white-space: nowrap;
   text-shadow: 0 0 2px #ffffff, 0 0 2px #ffffff, 0 0 3px #ffffff;
   cursor: default;
+}
+
+/* The introduction (app.js, setupIntro): a modal dialog in the middle of the window, dark like the notice, wider,
+   scrolling in a short window. In the top layer, above every other panel. */
+#intro {
+  position: fixed; /* a modal dialog lives in the top layer, over the whole window */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0; /* the default margin of a dialog centres it another way */
+  border: none;
+  width: min(680px, 92%);
+  max-height: calc(100% - 32px); /* 16 px from the top and the bottom of the window */
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 24px 30px 20px;
+  border-radius: 6px;
+  background: #1e2024; /* opaque: a notice under it (waking, error) would show through */
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  font: 16px sans-serif;
+  line-height: 1.45;
+  color: #e8e6e3;
+  color-scheme: dark; /* dark scroll bar */
+}
+
+/* Behind the dialog: the page dimmed, so it reads as not usable until a choice is made. */
+#intro::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.intro-title {
+  margin: 0 0 10px;
+  font: 28px Georgia, "DejaVu Serif", serif;
+  color: #ffffff;
+}
+
+.intro-text {
+  margin: 0 0 12px;
+}
+
+/* The headings: small capitals in the light red of the title, like .card-where. */
+.intro-heading {
+  margin: 18px 0 8px;
+  font: 13px sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8796e;
+}
+
+.intro-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.intro-list li {
+  margin-bottom: 3px;
+}
+
+/* The names of the levels in their colours (ENCOUNTER_COLORS in app.js), lighter for the dark panel like .card-link. */
+.intro-level {
+  font-weight: bold;
+}
+
+.intro-documented {
+  color: #5fbf8f;
+}
+
+.intro-plausible {
+  color: #8ab4e8;
+}
+
+.intro-hint {
+  margin: 0;
+  color: #9a9da3;
+  font-size: 15px;
+}
+
+/* The examples: two columns of cards, one column in a narrow window (min 260 px each). */
+.intro-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+/* One example: a link that looks like a row of the year list (bar on the left in the red of the track). */
+.intro-example {
+  display: block;
+  padding: 10px 14px;
+  border-left: 4px solid #c0392b; /* the colour of the track (TRACK_COLOR in app.js) */
+  border-radius: 2px;
+  background: #2b2e33;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.intro-example:hover,
+.intro-example:focus-visible {
+  background: #44474d;
+}
+
+.intro-example-title,
+.intro-example-text {
+  display: block;
+}
+
+.intro-example-title {
+  font: 18px Georgia, "DejaVu Serif", serif;
+}
+
+.intro-example-text {
+  margin-top: 3px;
+  color: #9a9da3;
+  font-size: 14px;
+}
+
+.intro-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* The button of the introduction: the size of its text, larger than in the small notice. */
+#intro .notice-button {
+  padding: 8px 18px;
+  font-size: 15px;
 }

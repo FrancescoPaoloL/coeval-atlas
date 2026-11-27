@@ -28,9 +28,57 @@
   <header id="title">
     <h1 class="title-name">Mee<span class="title-time">Time</span></h1>
     <div class="title-tagline">Plausible encounters, 1600-1900</div>
-    <!-- Opens the credits of the scene in the card panel (app.js, showCredits): portraits, texts and data, map. -->
-    <button id="credits-open" class="title-credits" type="button">Credits</button>
+    <div class="title-links">
+      <!-- Opens the introduction again (app.js, setupIntro): what the site shows, and the examples. -->
+      <button id="intro-open" class="title-credits" type="button">About</button>
+      <!-- Opens the credits of the scene in the card panel (app.js, showCredits): portraits, texts and data, map. -->
+      <button id="credits-open" class="title-credits" type="button">Credits</button>
+    </div>
   </header>
+  <!-- The introduction (app.js, setupIntro): opens by itself at the first visit on the bare address, again with
+       "About". A modal dialog (showModal): while it is open the rest of the page is inert, no click and no keyboard,
+       until a choice is made in it (an example, "Explore on my own", or Escape). What a plausible encounter is, then examples that open a ready scene at once, so a visitor never needs to
+       know a name or a year first. The examples are plain links with the parameters the page already reads (?person,
+       ?year, ?view): no script needed to follow them, and a middle click opens them in a new tab. Chosen among the
+       scenes already looked at (spec.md, Measured facts); the known wrong encounters (Palaiseau, Mozart + Lafayette)
+       are left out until the hand reading of the 20 strongest. -->
+  <dialog id="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title" class="intro-title">Who could have met whom</h2>
+    <p class="intro-text">MeeTime maps people born between 1600 and 1900 who were in the same city in the same years,
+      read from Wikipedia and Wikidata.</p>
+    <h3 class="intro-heading">A plausible encounter</h3>
+    <ul class="intro-list">
+      <li>both alive and adult, in the same place, in overlapping years;</li>
+      <li><span class="intro-level intro-documented">Documented</span>: the dates are certain on both sides
+        (Wikidata);</li>
+      <li><span class="intro-level intro-plausible">Plausible</span>: both surely there in those years, dates
+        approximate (the text of Wikipedia).</li>
+    </ul>
+    <p class="intro-hint">Being in the same city is not proof that they met. Every encounter links its sources:
+      click a face to read them.</p>
+    <h3 class="intro-heading">Start with one</h3>
+    <div class="intro-examples">
+      <a class="intro-example" href="?person=Q1268&amp;year=1831">
+        <span class="intro-example-title">Chopin in Paris, 1831</span>
+        <span class="intro-example-text">Ampère, Champollion, Cuvier, Mendelssohn, Liszt</span>
+      </a>
+      <a class="intro-example" href="?person=Q517&amp;year=1808">
+        <span class="intro-example-title">Napoleon at Erfurt, 1808</span>
+        <span class="intro-example-text">with Tsar Alexander I</span>
+      </a>
+      <a class="intro-example" href="?person=Q7317&amp;year=1861">
+        <span class="intro-example-title">Verdi in Saint Petersburg, 1861</span>
+        <span class="intro-example-text">the young Tchaikovsky in the same city</span>
+      </a>
+      <a class="intro-example" href="?view=year&amp;year=1842">
+        <span class="intro-example-title">Paris, 1842</span>
+        <span class="intro-example-text">the year with the most encounters</span>
+      </a>
+    </div>
+    <div class="intro-buttons">
+      <button id="intro-close" class="notice-button notice-continue" type="button">Explore on my own</button>
+    </div>
+  </dialog>
   <!-- The search, a combo box: the list of every person (from GET /entries) opens with the field or the arrow, and
        typing filters it in the browser (app.js). It shows the person of the scene; a choice opens another person. -->
   <div id="search">
