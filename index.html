@@ -112,6 +112,10 @@
     <button id="card-close" type="button" title="Close">&#x2715;</button>
     <div id="card-body"></div>
   </aside>
+  <!-- Opens the list of the year again (app.js, sheetOpen). Only on a narrow screen and only while the card is closed
+       (style.css, mobile): there a choice in the list closes the card, so the map is free. After #card on purpose: the
+       CSS hides it with "#card:not([hidden]) ~ #sheet-open". -->
+  <button id="sheet-open" type="button" hidden>&#x25B4; Encounters</button>
   <!-- The notice of a scene with no encounter at the levels chosen (app.js, showEmptyNotice): the text, then the
        other level choices and "Continue". -->
   <div id="notice" hidden>

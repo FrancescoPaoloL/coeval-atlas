@@ -1127,3 +1127,184 @@ body {
   padding: 8px 18px;
   font-size: 15px;
 }
+
+/* The button that opens the list of the year again: a phone only (see the mobile block below). */
+#sheet-open {
+  display: none;
+}
+
+/* --- Mobile (under 768 px of width) ---------------------------------------------------------------------------------
+   Step 1 of the mobile version (spec.md, Open, "Mobile version"): the panels only. Width, not the kind of device: the
+   browser cannot tell a phone reliably. 767px = the last width below the 768 px decided in spec.md. */
+@media (max-width: 767px) {
+  :root {
+    /* Gap between the panels and the edges of the screen: 16 px on a laptop is too much on 390 px. */
+    --mobile-edge: 8px;
+    /* Height of the compact title: the wordmark (20 px x 1.1 line height) plus 6 px of padding top and bottom, rounded
+       up. Fixed, so the search can sit right under it. */
+    --mobile-title-height: 36px;
+    /* Gap between the title and the search. */
+    --mobile-panel-gap: 6px;
+    /* Distance of the time bar from the bottom of the map: above the attribution of the map (as on a laptop). */
+    --mobile-timebar-bottom: 24px;
+    /* Tallest the card may grow, as a share of the visible height (dvh: without the address bar of a phone), so the
+       map stays visible between the search and the card. */
+    --mobile-sheet-height: 45dvh;
+    /* Thickness of the light red line under the title bar. */
+    --mobile-title-rule: 3px;
+    /* The arrow of the name combo (40 px, #search-toggle) plus the gap of .search-row (6 px). */
+    --mobile-toggle-room: 46px;
+  }
+
+  /* The title as a header bar: flush with the top edge, full width, square corners, opaque, in ink blue with a light
+     red line under it (chosen 2026-11-27 over black, paper and red). Apart from the search and the time bar, which float
+     over the map with rounded corners in dark grey. */
+  #title {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-title-height);
+    box-sizing: border-box; /* the height includes the red line */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 0;
+    border-bottom: var(--mobile-title-rule) solid #e8796e; /* the light red of "Time" */
+    background: #2c3e50; /* ink blue, opaque: the other panels are dark grey, rgba(30, 32, 36, 0.96) */
+  }
+
+  /* About and Credits: a light blue grey that reads on the ink blue (the grey of the laptop is too dim there). */
+  .title-credits {
+    color: #c5cdd6;
+  }
+
+  .title-name {
+    font-size: 20px;
+  }
+
+  .title-tagline {
+    display: none;
+  }
+
+  .title-links {
+    margin-top: 0;
+  }
+
+  /* Search full width under the title, on two rows: Person | Year and the year on the first, the name on the second. */
+  #search {
+    top: calc(var(--mobile-title-height) + var(--mobile-panel-gap));
+    left: var(--mobile-edge);
+    right: var(--mobile-edge);
+    width: auto;
+    transform: none;
+  }
+
+  .search-row {
+    flex-wrap: wrap;
+  }
+
+  .view-flag {
+    order: 1;
+  }
+
+  /* Pushed to the right edge of the first row. */
+  .year-combo {
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* Too wide for the first row, so it wraps to the second; the arrow fits next to it. */
+  #search-input {
+    order: 3;
+    flex: 1 0 calc(100% - var(--mobile-toggle-room));
+  }
+
+  #search-toggle {
+    order: 4;
+  }
+
+  /* 16 px, not smaller: iOS zooms the page when a field under 16 px takes the focus. */
+  #search-input,
+  #search-year {
+    padding: 7px 10px;
+    font-size: 16px;
+  }
+
+  /* Time bar full width, lower: the date on its own row, the buttons and the levels under it. */
+  #timebar {
+    bottom: var(--mobile-timebar-bottom);
+    left: var(--mobile-edge);
+    right: var(--mobile-edge);
+    width: auto;
+    transform: none;
+    padding: 6px 8px;
+  }
+
+  .timebar-top {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "date date"
+      "buttons levels";
+    row-gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  #clock-label {
+    grid-area: date;
+  }
+
+  .buttons {
+    grid-area: buttons;
+  }
+
+  .levels {
+    grid-area: levels;
+  }
+
+  #clock-date {
+    font-size: 18px;
+  }
+
+  /* Short legend: smaller text and gaps, so the three levels stay on one line at 390 px. */
+  #legend {
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 11px;
+  }
+
+  /* The card (sources, credits, the list of the year) as a sheet from the bottom: full width, right above the time bar
+     (--timebar-height, set by app.js), at most --mobile-sheet-height tall, scrolling. On a laptop it is a column on the
+     right; here it covered the whole screen. */
+  #card {
+    top: auto;
+    left: var(--mobile-edge);
+    right: var(--mobile-edge);
+    bottom: calc(var(--mobile-timebar-bottom) + var(--timebar-height, 0px) + var(--mobile-panel-gap));
+    width: auto;
+    max-height: var(--mobile-sheet-height);
+    padding: 12px 14px;
+    overscroll-behavior: contain; /* at the end of the list the swipe stops here: no pull-to-refresh, no page bounce */
+  }
+
+  /* The button that opens the list of the year again: where the card starts, against the right edge, in the dark look
+     of the panels. Shown only while the card is closed. */
+  #sheet-open:not([hidden]) {
+    display: block;
+    position: absolute;
+    right: var(--mobile-edge);
+    bottom: calc(var(--mobile-timebar-bottom) + var(--timebar-height, 0px) + var(--mobile-panel-gap));
+    padding: 8px 14px;
+    border: 1px solid #44474d;
+    border-radius: 6px;
+    background: rgba(30, 32, 36, 0.96);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    font: 14px sans-serif;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  #card:not([hidden]) ~ #sheet-open {
+    display: none;
+  }
+}

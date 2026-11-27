@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.3.0";
+const UI_VERSION = "0.4.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -299,11 +299,17 @@ function sceneBounds(places) {
 const topPanels = [document.getElementById("title"), document.getElementById("search")];
 const bottomPanel = document.getElementById("timebar");
 
+// The mobile layout, the same width as the @media of style.css: there the card is a sheet at the bottom of the map,
+// right above the time bar, so when it is open it covers the bottom too.
+const MOBILE_LAYOUT = window.matchMedia("(max-width: 767px)");
+
 // Pixels covered by the panels at the top and at the bottom of the map, measured now (the window can change size).
 function coveredEdges() {
   const box = map.getContainer().getBoundingClientRect();
   const top = Math.max(...topPanels.map((panel) => panel.getBoundingClientRect().bottom)) - box.top;
-  const bottom = box.bottom - bottomPanel.getBoundingClientRect().top;
+  const sheet = document.getElementById("card");
+  const bottomPanels = MOBILE_LAYOUT.matches && !sheet.hidden ? [bottomPanel, sheet] : [bottomPanel];
+  const bottom = box.bottom - Math.min(...bottomPanels.map((panel) => panel.getBoundingClientRect().top));
   return { top: Math.max(0, top), bottom: Math.max(0, bottom) };
 }
 
@@ -508,12 +514,37 @@ const playButton = document.getElementById("play");
 const previousButton = document.getElementById("previous-meeting");
 const nextButton = document.getElementById("next-meeting");
 
+// The height of the time bar as a CSS variable: on a narrow screen the card sits right above the bar (style.css,
+// mobile), and the bar changes height with the view, the loading state and the window. Set through the CSSOM (allowed
+// by the CSP); the observer also fires once at the start.
+const TIMEBAR_HEIGHT_VARIABLE = "--timebar-height";
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty(TIMEBAR_HEIGHT_VARIABLE, `${timebar.offsetHeight}px`);
+}).observe(timebar);
+
 // The card of an encounter: a panel with the sentences of the sources (src/api/card.py, GET /encounters/{a}/{b}).
 const card = document.getElementById("card");
 const cardBody = document.getElementById("card-body");
 document.getElementById("card-close").addEventListener("click", () => {
   card.hidden = true;
 });
+// The button that opens the list of the year again (index.html, #sheet-open). On a narrow screen a choice in the list
+// closes the card, so the map is free (collapseSheet); this button brings the list back. style.css shows it only there,
+// and only while the card is closed.
+const sheetOpen = document.getElementById("sheet-open");
+sheetOpen.addEventListener("click", () => {
+  if (yearList !== null) {
+    showYearList(yearList.title, yearList.groups, yearList.stats, yearList.selected, false);
+  }
+});
+
+// On a narrow screen only: closes the card after a choice in the list of the year, the map is what the choice is for.
+function collapseSheet() {
+  if (MOBILE_LAYOUT.matches) {
+    card.hidden = true;
+  }
+}
+
 // Cards already asked, by encounter id: a second click does not call the API again.
 const cards = new Map();
 // "1850-08-01" -> "1850": the dates of the data are years.
@@ -1767,8 +1798,13 @@ function showYearList(title, groups, stats, selected = null, show = true) {
   const chosen = selected ?? (groups.length > 0 ? { place: groups[0].place.qid, person: null } : null);
   const scroll = selected === null ? 0 : card.scrollTop;
   yearList = { title, groups, stats, selected: chosen };
+  sheetOpen.hidden = false;
   card.hidden = false;
-  const select = (place, person) => showYearList(title, groups, stats, { place, person });
+  // A place or a person chosen: the list again, then, on a phone, the card closes so the map shows the choice.
+  const select = (place, person) => {
+    showYearList(title, groups, stats, { place, person });
+    collapseSheet();
+  };
   let chosenRow = null;
   const sections = groups.map((group) => {
     const { place } = group;
@@ -2005,6 +2041,9 @@ async function showYear(year) {
         const [first, last] = windowOf(year, SPANS[SPANS.length - 1]);
         drawYearPlaceNames([]);
         card.hidden = true;
+        // No list for this year: nothing to open again.
+        yearList = null;
+        sheetOpen.hidden = true;
         clockPlace.textContent = `No encounters in ${first}-${last}`;
       }
       return;
