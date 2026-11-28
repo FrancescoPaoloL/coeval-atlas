@@ -1007,9 +1007,10 @@ body {
   cursor: default;
 }
 
-/* The introduction (app.js, setupIntro): a modal dialog in the middle of the window, dark like the notice, wider,
-   scrolling in a short window. In the top layer, above every other panel. */
-#intro {
+/* The introduction (app.js, setupIntro) and the privacy notice (setupPrivacy): modal dialogs in the middle of the
+   window, dark like the notice, wider, scrolling in a short window. In the top layer, above every other panel. */
+#intro,
+#privacy {
   position: fixed; /* a modal dialog lives in the top layer, over the whole window */
   top: 50%;
   left: 50%;
@@ -1031,7 +1032,8 @@ body {
 }
 
 /* Behind the dialog: the page dimmed, so it reads as not usable until a choice is made. */
-#intro::backdrop {
+#intro::backdrop,
+#privacy::backdrop {
   background: rgba(0, 0, 0, 0.45);
 }
 
@@ -1082,6 +1084,30 @@ body {
   font-size: 15px;
 }
 
+/* The links of the privacy notice: the light blue of .card-link. The default blue of the browser does not read on the
+   dark panel. */
+#privacy a {
+  color: #8ab4e8;
+}
+
+/* A button that reads as a link, in the same light blue ("Privacy" at the foot of the introduction). */
+.intro-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #8ab4e8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The privacy line at the foot of the introduction, under its button: apart from the content, smaller. */
+.intro-privacy {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+}
+
 /* The examples: two columns of cards, one column in a narrow window (min 260 px each). */
 .intro-examples {
   display: grid;
@@ -1126,8 +1152,20 @@ body {
   margin-top: 20px;
 }
 
+/* The privacy notice is long on a phone: its "Close" sticks to the bottom of the scrolling dialog, on the panel colour,
+   so it is always on screen (a phone has no Escape key). The negative margin and the padding take the strip down to
+   the padding of the dialog (20 px, #intro). */
+#privacy .intro-buttons {
+  position: sticky;
+  bottom: -20px;
+  margin-bottom: -20px;
+  padding: 12px 0 20px;
+  background: #1e2024; /* the panel of the dialog */
+}
+
 /* The button of the introduction: the size of its text, larger than in the small notice. */
-#intro .notice-button {
+#intro .notice-button,
+#privacy .notice-button {
   padding: 8px 18px;
   font-size: 15px;
 }
@@ -1399,5 +1437,20 @@ body {
 
   #card:not([hidden]) ~ #sheet-open {
     display: none;
+  }
+
+  /* The introduction and the privacy notice: on 390 px the 30 px each side of a laptop leave too little text width.
+     dvh: the height without the address bar of the phone, so the bottom of the dialog is not under it. */
+  #intro,
+  #privacy {
+    max-height: calc(100dvh - 2 * var(--mobile-edge));
+    padding: 18px 16px 16px;
+  }
+
+  /* The sticky strip of the privacy notice follows the smaller bottom padding (16 px). */
+  #privacy .intro-buttons {
+    bottom: -16px;
+    margin-bottom: -16px;
+    padding-bottom: 16px;
   }
 }

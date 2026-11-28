@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.4.3";
+const UI_VERSION = "0.5.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -699,6 +699,8 @@ const VERSION_LOADING = "...";
 // The data have no version when Aura holds no Meta node (a load broken halfway): the API answers null.
 const VERSION_UNKNOWN = "unknown";
 const VERSION_NOT_REACHED = "not reached";
+// The line of the credits that opens the privacy notice (index.html, #privacy).
+const PRIVACY_TEXT = "How visits are counted, and what is logged";
 let versionsReady = null;
 
 async function fetchVersions() {
@@ -733,6 +735,16 @@ function versionsLine() {
   return line;
 }
 
+// The line that opens the privacy notice: a button in the look of a link (.year-stats-link).
+function privacyLine() {
+  const line = makeElement("p", "card-attribution");
+  const button = makeElement("button", "year-stats-link", PRIVACY_TEXT);
+  button.type = "button";
+  button.addEventListener("click", openPrivacy);
+  line.append(button);
+  return line;
+}
+
 // The credits of the scene in the card panel: the portrait of every person of the scene (the person of the scene
 // first, then by name), the licences of texts and data, the map, the versions. Before the scene is loaded, no portrait
 // is listed.
@@ -759,6 +771,8 @@ function showCredits() {
     mapLine,
     makeElement("h3", "credits-heading", "Versions"),
     versionsLine(),
+    makeElement("h3", "credits-heading", "Privacy"),
+    privacyLine(),
   );
 }
 document.getElementById("credits-open").addEventListener("click", showCredits);
@@ -2318,6 +2332,34 @@ function setupIntro() {
   }
 }
 setupIntro();
+
+// --- Privacy --------------------------------------------------------------------------------------------------------
+
+// The privacy notice (index.html, #privacy): a modal dialog like the introduction, opened from the introduction and from
+// Credits. Over the introduction the clock is already paused, and closing the notice goes back to the introduction.
+// From Credits the clock pauses while the notice is open and plays again after, if it was playing.
+const privacyPanel = document.getElementById("privacy");
+// Whether the clock plays again when the notice closes.
+let privacyResume = false;
+
+function openPrivacy() {
+  privacyResume = !introOpen() && clockIsPlaying !== null && clockIsPlaying();
+  playClock?.(false);
+  privacyPanel.showModal();
+  document.getElementById("privacy-close").focus();
+}
+
+function setupPrivacy() {
+  document.getElementById("privacy-open").addEventListener("click", openPrivacy);
+  document.getElementById("privacy-close").addEventListener("click", () => privacyPanel.close());
+  // "Close" and Escape both end here.
+  privacyPanel.addEventListener("close", () => {
+    if (privacyResume) {
+      playClock?.(true);
+    }
+  });
+}
+setupPrivacy();
 
 // The scene does not wait for the map either: asked at once, so a blocked API shows its notice even when the map never
 // loads; drawn when the map is there. A fetch that never reaches the API throws a TypeError ("NetworkError" in Firefox,

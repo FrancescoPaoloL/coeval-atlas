@@ -11,15 +11,20 @@
     - img-src data:: the icons of the map controls are SVG written inside maplibre-gl.css (39 data: URLs);
     - connect-src: our own files read by fetch (the portrait index), the base map style (OpenFreeMap) and the API on the
       VPS (the same URL as API_BASE_URL in app.js: the two change together).
+    - GoatCounter (visit counts, no cookies): its script from gc.zgo.at (script-src), the count sent to
+      meetime.goatcounter.com (connect-src, and img-src for its image fallback). The same code as data-goatcounter below.
     Start strict: whatever the browser blocks shows up in the console, and is opened only if really needed.
     Limit: a meta CSP covers this page, not the worker (a worker loaded by URL takes the policy of its own HTTP
     response, and neither http.server nor Pages sends one), so the tile requests of the worker are not restricted here.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org https://45.95.174.89; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; worker-src 'self'; style-src 'self'; img-src 'self' data: https://meetime.goatcounter.com; connect-src 'self' https://tiles.openfreemap.org https://45.95.174.89 https://meetime.goatcounter.com; base-uri 'none'; form-action 'none'">
   <title>MeeTime</title>
   <link rel="stylesheet" href="vendor/maplibre-gl-6.16.0/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
+  <!-- GoatCounter: counts the visit (aggregate statistics, no cookies, no IP stored). https written out, not "//": the
+       page tried at home on http:// would ask http://gc.zgo.at, which the CSP blocks. -->
+  <script data-goatcounter="https://meetime.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <div id="map"></div>
@@ -77,6 +82,40 @@
     </div>
     <div class="intro-buttons">
       <button id="intro-close" class="notice-button notice-continue" type="button">Explore on my own</button>
+    </div>
+    <!-- Opens the privacy notice (app.js, setupPrivacy), a dialog over this one. -->
+    <p class="intro-hint intro-privacy">No cookies.
+      <button id="privacy-open" class="intro-link" type="button">Privacy</button></p>
+  </dialog>
+  <!-- The privacy notice (app.js, setupPrivacy): a modal dialog in the look of the introduction, opened from the
+       introduction and from Credits, closed by "Close" or Escape. Checked 2026-11-28: the Caddyfile has no log directive;
+       the API logs only the IP of Caddy; the rate limit keeps the client IP in memory; the portraits are served with the
+       site; GoatCounter site "meetime" with individual pageviews off, region only for US, RU, CN; the VPS is in
+       Strasbourg (ipinfo.io). A change to any of these changes this text. Static links: they do not pass safeLinkUrl. -->
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" class="intro-title">Privacy</h2>
+    <p class="intro-text">MeeTime is a personal, non-commercial project by Francesco Paolo Lezza. Contact: the
+      <a href="https://github.com/francescopaolol/meetime-web/issues" target="_blank" rel="noopener noreferrer">issues
+      of the meetime-web repository</a>.</p>
+    <ul class="intro-list">
+      <li>No cookies. One flag in your browser's local storage remembers that you have seen the introduction.</li>
+      <li>Visits are counted with
+        <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a>
+        (servers in Finland and Germany). It keeps your IP address and browser in memory for up to 8 hours to recognise
+        repeat visits, and stores only aggregate statistics (pages, referrers, browser, system, screen width, country,
+        region for some countries), never IP addresses.</li>
+      <li>The site is hosted on GitHub Pages (GitHub, United States), which may log visitor IPs for security
+        (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
+      <li>Scenes come from the MeeTime API on a server rented from RackNerd, located in France. It keeps no access
+        logs; IP addresses are held in memory briefly, for rate limiting only.</li>
+      <li>Map tiles come from OpenFreeMap, which receives your IP address like any site your browser loads from.</li>
+    </ul>
+    <p class="intro-hint">Legal basis: legitimate interest (GDPR Art. 6(1)(f)) in running the site securely and knowing
+      how much it is used. You can ask for access or deletion through the contact above, and complain to a data
+      protection authority (in Italy, the Garante per la protezione dei dati personali).</p>
+    <div class="intro-buttons">
+      <button id="privacy-close" class="notice-button notice-continue" type="button">Close</button>
     </div>
   </dialog>
   <!-- The search, a combo box: the list of every person (from GET /entries) opens with the field or the arrow, and
