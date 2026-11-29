@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.6.0";
+const UI_VERSION = "0.7.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -104,6 +104,9 @@ const LABEL_MERGE_PIXELS = 60;
 // and the faces (the north of Italy for Verdi). The list is in the tooltip; zooming in splits the group.
 const MORE_NAMES_PREFIX = " +";
 const LABEL_SEPARATOR = " \u00B7 "; // " · ", between the names of the tooltip
+// A phone has no hover, so no tooltip: a tap (or a click) on a shared label opens the list of its names, one per line
+// (style.css, .stop-label-open), and a second tap closes it.
+const OPEN_LABEL_SEPARATOR = "\n";
 // The title of the browser tab: "<person> · MeeTime" (the page title on screen is the site only, index.html).
 const SITE_NAME = "MeeTime";
 const TITLE_SEPARATOR = " \u00B7 "; // " · "
@@ -122,8 +125,11 @@ const ROW_SPACING = FACE_AND_NAME_PIXELS + META_LINES * META_LINE_PIXELS;
 // Distance between two faces of a row: the widest name label (110 px, style.css) plus a gap of 10 px, so the labels
 // side by side never touch (100 px let two wide labels overlap in Paris).
 const COLUMN_SPACING = 120;
-// Faces per row: four rows of labels already span most of a laptop map; more go to the next row up.
+// Most faces per row: four rows of labels already span most of a laptop map; more go to the next row up. On a narrow
+// map fewer (seatsPerRow): 4 seats are 480 px, off a phone of 390 px (Paris 1842).
 const MAX_PER_ROW = 4;
+// Fewest faces per row: one, even on a map narrower than a seat.
+const MIN_PER_ROW = 1;
 // Portraits served with the site (src/retrieval/portraits.py): the index with the credits, and the folder of the
 // images. Paths relative to the page.
 const PORTRAITS_DIR = "portraits/";
@@ -363,12 +369,20 @@ function speedAt(plan, clock) {
   return trip > 0 ? trip / TRIP_SECONDS : YEARS_PER_SECOND;
 }
 
-// Pixel offset of seat `index` of `count` above a place: rows of at most MAX_PER_ROW, each row centred on the place,
+// Faces per row on this map: as many seats (COLUMN_SPACING each) as fit in its width, SEAT_MARGIN_PIXELS kept on each
+// side, between MIN_PER_ROW and MAX_PER_ROW. Measured at every placement: the window can change size.
+function seatsPerRow() {
+  const room = map.getContainer().clientWidth - 2 * SEAT_MARGIN_PIXELS;
+  return Math.max(MIN_PER_ROW, Math.min(MAX_PER_ROW, Math.floor(room / COLUMN_SPACING)));
+}
+
+// Pixel offset of seat `index` of `count` above a place: rows of at most seatsPerRow(), each row centred on the place,
 // the first row nearest to it (y grows downwards on screen, so up is negative).
 function seatOffset(index, count) {
-  const row = Math.floor(index / MAX_PER_ROW);
-  const inRow = Math.min(MAX_PER_ROW, count - row * MAX_PER_ROW);
-  const column = index % MAX_PER_ROW;
+  const perRow = seatsPerRow();
+  const row = Math.floor(index / perRow);
+  const inRow = Math.min(perRow, count - row * perRow);
+  const column = index % perRow;
   return [(column - (inRow - 1) / 2) * COLUMN_SPACING, -(FIRST_ROW_OFFSET + row * ROW_SPACING)];
 }
 
@@ -1166,9 +1180,23 @@ function yearsPerPlace(stays) {
   return years;
 }
 
+// The text of a stop label: the first name and how many more ("Milan +5", the names in the tooltip), or, open, every
+// name of its group one per line. A label alone is never open.
+function showStopLabel(label) {
+  const more = label.names.length - 1;
+  const open = label.open && more > 0;
+  label.text.textContent = open
+    ? label.names.join(OPEN_LABEL_SEPARATOR)
+    : label.names[0] + (more > 0 ? `${MORE_NAMES_PREFIX}${more}` : "");
+  label.text.title = more > 0 && !open ? label.names.join(LABEL_SEPARATOR) : "";
+  label.text.classList.toggle("stop-label-shared", more > 0);
+  label.text.classList.toggle("stop-label-open", open);
+}
+
 // One name label per stop of the track (an HTML Marker, styled in style.css: no map fonts needed). Stops close on
 // screen are grouped: the place with the most years gives the label ("Milan +5", the names in the tooltip); the other
-// labels of the group are hidden. Greedy, from the most years down, at every zoom.
+// labels of the group are hidden. Greedy, from the most years down, at every zoom. A tap on a shared label opens its
+// names (showStopLabel); a zoom that regroups keeps it open if it is still shared.
 function stopLabels(plan, places, stays) {
   const years = yearsPerPlace(stays);
   const qids = [...new Set(plan.arrivals.map((arrival) => arrival.place))]
@@ -1180,7 +1208,14 @@ function stopLabels(plan, places, stays) {
     const text = makeElement("span", "stop-label-text");
     element.append(text);
     new Marker({ element }).setLngLat([place.lon, place.lat]).addTo(map);
-    return { place, element, text };
+    const label = { place, element, text, names: [place.name], open: false };
+    text.addEventListener("click", () => {
+      if (label.names.length > 1) {
+        label.open = !label.open;
+        showStopLabel(label);
+      }
+    });
+    return label;
   });
 
   function arrange() {
@@ -1191,15 +1226,15 @@ function stopLabels(plan, places, stays) {
       if (group) {
         group.names.push(label.place.name);
         label.element.hidden = true;
+        label.open = false;
       } else {
         groups.push({ point, names: [label.place.name], label });
         label.element.hidden = false;
       }
     }
     for (const group of groups) {
-      const more = group.names.length - 1;
-      group.label.text.textContent = group.names[0] + (more > 0 ? `${MORE_NAMES_PREFIX}${more}` : "");
-      group.label.text.title = more > 0 ? group.names.join(LABEL_SEPARATOR) : "";
+      group.label.names = group.names;
+      showStopLabel(group.label);
     }
   }
   arrange();
@@ -1972,9 +2007,12 @@ function clearYearFaces() {
 // there, in rows above the place, each with a leader line to it, the ring of the strongest level of their pairs and
 // "met N" under the name; a click on a face chooses that person. With a person: that person ON the place (the red ring
 // of the person of a scene), the people met in rows above, each with the ring and line style of the level of the pair
-// and under the name the level and the years both were there; a click on one of them opens the sources of the pair, a
-// click on the person goes back to the whole place. The camera glides to the place, then pans so the faces are clear of
-// the panels (keepSeatsOnScreen). `select(place, person)` updates the list and the map.
+// and under the name the level and the years both were there. A click on a face always chooses that person (the same
+// rule as on the whole place), so the choice can change from the map; the sources of a pair open from the list (the
+// rows under the person). A click on the person asks to open their Wikipedia article, as in the person view (back to
+// the whole place: the list).
+// The camera glides to the place, then pans so the faces are clear of the panels (keepSeatsOnScreen).
+// `select(place, person)` updates the list and the map.
 function showPlaceOnMap(group, personQid, select) {
   clearYearFaces();
   const { place } = group;
@@ -1990,7 +2028,7 @@ function showPlaceOnMap(group, personQid, select) {
     : person.pairs.map(({ item, otherQid, otherName }) => ({
       qid: otherQid, name: otherName, level: item.encounter.level,
       lines: [item.encounter.level, commonYears(item.stayA, item.stayB)],
-      click: () => showYearCard(item, place),
+      click: () => select(place.qid, otherQid),
     }));
   // The leader lines first: a Marker added earlier lies under the later ones, so no line crosses a face or a label.
   const leaders = seated.map((one, index) => {
@@ -2016,8 +2054,8 @@ function showPlaceOnMap(group, personQid, select) {
   if (person !== null) {
     const own = figureElement({ name: person.name }, portraitIndex[person.qid], TRACK_COLOR);
     own.classList.add("figure-main");
-    own.querySelector(".face").title = `${person.name}: back to everybody at ${place.name}`;
-    own.addEventListener("click", () => select(place.qid, null));
+    own.querySelector(".face").title = `${person.name}: open the Wikipedia article`;
+    own.addEventListener("click", () => askToOpen(`the Wikipedia article of ${person.name}`, wikipediaUrl(person.qid)));
     yearFaces.push(new Marker({ element: own }).setLngLat(lngLat).addTo(map));
   }
   // Shown on the next frame: the fade and the pulse start from the hidden state, as when a face appears in the

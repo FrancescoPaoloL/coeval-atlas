@@ -418,6 +418,21 @@ body {
   cursor: default; /* the tooltip of a shared label ("Milan +5") lists the names */
 }
 
+/* A shared label ("Milan +5"): a tap or a click opens the list of its names (app.js, showStopLabel). A phone has no
+   hover, so the tooltip never shows there. */
+.stop-label-shared {
+  cursor: pointer;
+}
+
+/* The list open: one name per line, on a light panel so the names read over the map, the stops and the faces. */
+.stop-label-open {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  white-space: pre-line; /* the names are joined by a new line (OPEN_LABEL_SEPARATOR) */
+}
+
 /* The card of an encounter: a dark panel on the right, over the map, scrolling if the sources are many. Dark: it reads
    as a window apart from the light map, and the long quotations tire the eyes less. */
 #card {
