@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.5.0";
+const UI_VERSION = "0.6.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -573,10 +573,12 @@ function makeElement(tag, className, text) {
 
 // Hosts a link built from data may open. Read on the data 2026-11-16: the API gives Wikipedia revisions and Wikidata
 // pages, portraits.json (Commons) gives file pages and licences on creativecommons.org and flickr.com; the credits of
-// the map add their own sites. A host not listed gives plain text, never a link.
+// the map add their own sites, the links to the author (AUTHOR_LINKS) GitHub, LinkedIn and the blog. A host not listed
+// gives plain text, never a link.
 const ALLOWED_LINK_HOSTS = new Set([
   "en.wikipedia.org", "www.wikidata.org", "commons.wikimedia.org", "creativecommons.org", "www.flickr.com",
   "maplibre.org", "openfreemap.org", "openmaptiles.org", "www.openstreetmap.org",
+  "github.com", "www.linkedin.com", "francescopaolol.github.io",
 ]);
 // The scheme of every link we write. http on an allowed host is upgraded to it (some Commons licence URLs are http).
 const SECURE_SCHEME = "https:";
@@ -745,9 +747,30 @@ function privacyLine() {
   return line;
 }
 
+// The links to the author, the last line of Credits: the public meetime-web repository (the only repository linked:
+// the API stays private), LinkedIn and the blog. No name and no email. The same three as the static line at the foot of
+// the introduction (index.html); their hosts are in ALLOWED_LINK_HOSTS.
+const AUTHOR_LINKS = [
+  ["Code", "https://github.com/francescopaolol/meetime-web"],
+  ["LinkedIn", "https://www.linkedin.com/in/francescopl"],
+  ["Blog", "https://francescopaolol.github.io/"],
+];
+
+// "Code · LinkedIn · Blog", each a link that opens in a new tab.
+function authorLine() {
+  const line = makeElement("p", "card-attribution");
+  AUTHOR_LINKS.forEach(([text, url], index) => {
+    if (index > 0) {
+      line.append(CREDIT_SEPARATOR);
+    }
+    line.append(makeLink("card-link", text, url));
+  });
+  return line;
+}
+
 // The credits of the scene in the card panel: the portrait of every person of the scene (the person of the scene
-// first, then by name), the licences of texts and data, the map, the versions. Before the scene is loaded, no portrait
-// is listed.
+// first, then by name), the licences of texts and data, the map, the versions, the privacy notice, the links to the
+// author. Before the scene is loaded, no portrait is listed.
 function showCredits() {
   card.hidden = false;
   const people = [...scenePeople].sort((one, two) => {
@@ -773,6 +796,8 @@ function showCredits() {
     versionsLine(),
     makeElement("h3", "credits-heading", "Privacy"),
     privacyLine(),
+    makeElement("h3", "credits-heading", "Links"),
+    authorLine(),
   );
 }
 document.getElementById("credits-open").addEventListener("click", showCredits);
