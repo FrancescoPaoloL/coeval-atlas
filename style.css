@@ -1022,6 +1022,11 @@ body {
   cursor: default;
 }
 
+/* The second mark above the same stop label (birth and death in one group, app.js lifeMarks): one more line up. */
+.life-mark-stacked .life-mark-text {
+  top: -36px; /* -22px of the first mark minus a line of 14 px */
+}
+
 /* The introduction (app.js, setupIntro) and the privacy notice (setupPrivacy): modal dialogs in the middle of the
    window, dark like the notice, wider, scrolling in a short window. In the top layer, above every other panel. */
 #intro,

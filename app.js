@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.7.0";
+const UI_VERSION = "0.7.1";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -1128,6 +1128,10 @@ function runClock(plan, places, marker, met, marks) {
 // shown once the clock reaches them. The scene has no kind on its stays (`kind` lives only in the sources), so they are
 // found by their dates: the narrowest stay starting in the birth year, and the narrowest stay ending in the last year
 // of the life (birth_year and last_year of the person). None found: no mark.
+// A mark stands above the LABEL that shows its place, not on the place itself: when the place is in a group ("Milan +7"
+// with Le Roncole inside, Verdi at Europe scale) the mark at Le Roncole fell on the text of "Milan +7". It moves with
+// every grouping (stopAnchors, from stopLabels); its tooltip keeps the real place. Two marks above the same label (born
+// and dead in one group) go on two lines, the second one higher (style.css, .life-mark-stacked).
 const BIRTH_SIGN = "*";
 const DEATH_SIGN = "\u2020"; // "†"
 
@@ -1143,7 +1147,7 @@ function narrowest(stays, later) {
   return [...stays].sort((one, two) => width(one) - width(two) || direction * (start(one) - start(two)))[0];
 }
 
-function lifeMarks(stays, person, places) {
+function lifeMarks(stays, person, places, stopAnchors) {
   const dated = stays.filter((stay) => stay.inner_start && stay.inner_end);
   const birth = narrowest(dated.filter((stay) => yearOfIso(stay.inner_start) === person.birth_year), false);
   const death = narrowest(dated.filter((stay) => yearOfIso(stay.inner_end) === person.last_year), true);
@@ -1163,9 +1167,22 @@ function lifeMarks(stays, person, places) {
     text.title = `${kind === "birth" ? "Born" : "Died"} in ${place.name}`;
     element.append(text);
     element.hidden = true;
-    new Marker({ element }).setLngLat([place.lon, place.lat]).addTo(map);
-    marks.push({ element, moment });
+    const marker = new Marker({ element }).setLngLat([place.lon, place.lat]).addTo(map);
+    marks.push({ element, moment, marker, place: stay.place });
   }
+
+  // Each mark above the label that shows its place now; the birth first, so a death above the same label is stacked.
+  function anchorMarks() {
+    const used = new Set();
+    for (const mark of marks) {
+      const anchor = stopAnchors.shownFor(mark.place) ?? places.get(mark.place);
+      mark.marker.setLngLat([anchor.lon, anchor.lat]);
+      mark.element.classList.toggle("life-mark-stacked", used.has(anchor.qid));
+      used.add(anchor.qid);
+    }
+  }
+  anchorMarks();
+  stopAnchors.onArrange(anchorMarks);
   return marks;
 }
 
@@ -1197,6 +1214,8 @@ function showStopLabel(label) {
 // screen are grouped: the place with the most years gives the label ("Milan +5", the names in the tooltip); the other
 // labels of the group are hidden. Greedy, from the most years down, at every zoom. A tap on a shared label opens its
 // names (showStopLabel); a zoom that regroups keeps it open if it is still shared.
+// Returns {shownFor, onArrange}: shownFor(qid) is the place whose label shows that place now (itself, or the place of
+// the label of its group); onArrange(listener) calls the listener after every grouping (the life marks follow it).
 function stopLabels(plan, places, stays) {
   const years = yearsPerPlace(stays);
   const qids = [...new Set(plan.arrivals.map((arrival) => arrival.place))]
@@ -1218,6 +1237,10 @@ function stopLabels(plan, places, stays) {
     return label;
   });
 
+  // QID of a place -> the place whose label shows it now; filled at every grouping.
+  const shownFor = new Map();
+  const listeners = [];
+
   function arrange() {
     const groups = [];
     for (const label of labels) {
@@ -1227,18 +1250,27 @@ function stopLabels(plan, places, stays) {
         group.names.push(label.place.name);
         label.element.hidden = true;
         label.open = false;
+        shownFor.set(label.place.qid, group.label.place);
       } else {
         groups.push({ point, names: [label.place.name], label });
         label.element.hidden = false;
+        shownFor.set(label.place.qid, label.place);
       }
     }
     for (const group of groups) {
       group.label.names = group.names;
       showStopLabel(group.label);
     }
+    for (const listener of listeners) {
+      listener();
+    }
   }
   arrange();
   map.on("zoom", arrange);
+  return {
+    shownFor: (qidOfPlace) => shownFor.get(qidOfPlace),
+    onArrange: (listener) => listeners.push(listener),
+  };
 }
 
 function drawPersonScene(scene, qid, portraits) {
@@ -1265,9 +1297,9 @@ function drawPersonScene(scene, qid, portraits) {
     },
   });
   // The stop names first, then the faces met, the person last: a Marker added later sits on top.
-  stopLabels(plan, places, scene.stays.filter((stay) => stay.person === qid));
+  const stopAnchors = stopLabels(plan, places, scene.stays.filter((stay) => stay.person === qid));
   const person = scene.people.find((one) => one.qid === qid);
-  const marks = lifeMarks(scene.stays.filter((stay) => stay.person === qid), person, places);
+  const marks = lifeMarks(scene.stays.filter((stay) => stay.person === qid), person, places, stopAnchors);
   const met = meetingMarkers(scene, qid, plan, places, portraits);
   document.title = `${person.name}${TITLE_SEPARATOR}${SITE_NAME}`;
   showSearchedPerson(person.name);
