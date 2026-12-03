@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.7.1";
+const UI_VERSION = "0.8.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -259,28 +259,36 @@ function initials(name) {
   return chosen.map((word) => word[0].toUpperCase()).join("");
 }
 
+// The round face of a person: the portrait cropped by style.css (.face), or the initials on `color` without a
+// portrait. Used on the map (figureElement) and in the card (cardSide). Built with DOM calls, never innerHTML.
+function faceElement(name, portrait, color) {
+  const face = document.createElement("div");
+  face.className = "face";
+  // The ring colour on the face itself: in the card there is no figure wrapper to inherit it from.
+  face.style.setProperty("--ring", color);
+  if (portrait) {
+    const image = document.createElement("img");
+    image.src = PORTRAITS_DIR + portrait.file;
+    image.alt = name;
+    face.appendChild(image);
+  } else {
+    face.classList.add("face-initials");
+    face.style.backgroundColor = color;
+    face.textContent = initials(name);
+  }
+  return face;
+}
+
 // A person on the map: a wrapper (the Marker element) holding the face and the name under it. The Marker sets the
 // transform AND the opacity of its own element (option `opacity`, read in maplibre-gl.mjs), so whatever we fade or
-// pulse lives inside, never on the wrapper. The face is the round crop (style.css), or the initials without a
-// portrait. Built with DOM calls, never innerHTML: names come from the data.
+// pulse lives inside, never on the wrapper. Built with DOM calls, never innerHTML: names come from the data.
 function figureElement(person, portrait, color) {
   const figure = document.createElement("div");
   figure.className = "figure";
   // A CSS variable, read by style.css for the ring and the pulse (set through the CSSOM: allowed by the CSP).
   figure.style.setProperty("--ring", color);
-  const face = document.createElement("div");
-  face.className = "face";
+  const face = faceElement(person.name, portrait, color);
   face.title = person.name;
-  if (portrait) {
-    const image = document.createElement("img");
-    image.src = PORTRAITS_DIR + portrait.file;
-    image.alt = person.name;
-    face.appendChild(image);
-  } else {
-    face.classList.add("face-initials");
-    face.style.backgroundColor = color;
-    face.textContent = initials(person.name);
-  }
   const name = document.createElement("div");
   name.className = "figure-name";
   name.textContent = person.name;
@@ -829,9 +837,17 @@ function years(start, end) {
 // of the dedupe, spec.md Open) is shown once. `qid`: the person of the side, for the credit of the portrait.
 function cardSide(side, qid, level) {
   const section = makeElement("section", "card-side");
+  // The face next to the name, ringed as on the map: the red of the track for the person of the scene (no level), the
+  // colour of the level for a person met, dashed when plausible (style.css, .card-face-plausible).
+  const color = level === undefined ? TRACK_COLOR : ENCOUNTER_COLORS[level];
+  const face = faceElement(side.person.name, portraitIndex[qid], color);
+  face.classList.add("card-face");
+  if (level !== undefined) {
+    face.classList.add(`card-face-${level}`);
+  }
   // The name opens the person's Wikipedia article in a new tab.
   const heading = makeElement("h3", "card-person");
-  heading.append(articleLink("card-person-link", side.person.name, qid));
+  heading.append(face, articleLink("card-person-link", side.person.name, qid));
   section.append(heading);
   const credit = portraitCredit(qid);
   if (credit !== null) {

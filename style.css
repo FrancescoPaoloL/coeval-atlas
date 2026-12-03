@@ -487,10 +487,37 @@ body {
   border-top: 1px solid #44474d;
 }
 
+/* The face and the name side by side, the name centred on the face. */
 .card-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
   font-size: 15px;
   color: #ffffff;
+}
+
+/* The face in the card: the round crop of the map (.face), larger so the portrait reads; flex: none keeps it round
+   next to a long name. 44 px: a bit more than the 36 px of the map, still small next to the quotations. */
+.card-face {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  box-shadow: none; /* the shadow lifts a face off the map; the card is already a panel */
+}
+
+/* Initials in the larger face. */
+.card-face.face-initials {
+  font-size: 15px;
+}
+
+/* The ring of the level, as on the map: dashed plausible, dotted possible. */
+.card-face-plausible {
+  border-style: dashed;
+}
+
+.card-face-possible {
+  border-style: dotted;
 }
 
 /* The name links to the person's Wikipedia article: white like the heading, underlined only under the mouse. */
