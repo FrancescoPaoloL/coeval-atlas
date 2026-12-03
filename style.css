@@ -725,7 +725,9 @@ body {
 /* One encounter in the list of the year: a row button, a bar on the left in the colour of its level (--ring, set by
    app.js), the two names, then the years and the level, small and grey. */
 .year-pair {
-  display: block;
+  display: flex; /* the face, then the text (.year-pair-text) */
+  align-items: center;
+  gap: 8px;
   width: 100%;
   margin: 0 0 6px;
   padding: 4px 8px;
@@ -807,9 +809,50 @@ body {
   background: #5a5e66;
 }
 
+/* The text next to the face: takes the rest of the row; min-width 0 lets a long name wrap instead of pushing the row. */
+.year-pair-text {
+  flex: 1;
+  min-width: 0;
+}
+
 .year-pair-names,
 .year-pair-meta {
   display: block;
+}
+
+/* The face of a person present (app.js, yearRowFace): the round crop of the map (.face), smaller. 32 px: about the
+   height of the two lines of the row (name and "met N"); flex: none keeps it round. No shadow: the list is already a
+   panel. */
+.year-row-face {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  box-shadow: none;
+}
+
+/* The face of a person met, in the rows of the pairs under a person: a bit smaller, like their text. 2 px of ring:
+   3 px on 26 px leaves little of the portrait. */
+.year-sub-face {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-width: 2px;
+  box-shadow: none;
+}
+
+/* Initials in the small faces. */
+.year-row-face.face-initials,
+.year-sub-face.face-initials {
+  font-size: 11px;
+}
+
+/* The ring of the level, as on the map: dashed plausible, dotted possible. */
+.year-face-plausible {
+  border-style: dashed;
+}
+
+.year-face-possible {
+  border-style: dotted;
 }
 
 .year-pair-meta {

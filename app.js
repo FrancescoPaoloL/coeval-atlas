@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.8.0";
+const UI_VERSION = "0.9.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -1795,6 +1795,9 @@ let yearShown = 0;
 let yearList = null;
 // The faces and leader lines of the encounter shown on the map (HTML Markers), removed when another one is shown.
 let yearFaces = [];
+// The portraits of the year view, loaded once by startYearView: showYear waits for them, so the faces of the list and
+// of the map never start as initials because the index came after the scene.
+let yearPortraitsReady = Promise.resolve();
 
 // [first, last] of the window of `span` years holding `year`, aligned on the calendar.
 function windowOf(year, span) {
@@ -1909,6 +1912,22 @@ function metText(count) {
   return `met ${count}`;
 }
 
+// The round face at the start of a row of the year list: the portrait (or the initials) with the ring of the level,
+// dashed when plausible, as on the map. `className`: the size of the face (style.css, .year-row-face or
+// .year-sub-face).
+function yearRowFace(qid, name, level, className) {
+  const face = faceElement(name, portraitIndex[qid], ENCOUNTER_COLORS[level]);
+  face.classList.add(className, `year-face-${level}`);
+  return face;
+}
+
+// The text of a row of the year list, next to its face: the name on the first line, the grey line under it.
+function yearRowText(name, meta) {
+  const text = makeElement("span", "year-pair-text");
+  text.append(makeElement("span", "year-pair-names", name), makeElement("span", "year-pair-meta", meta));
+  return text;
+}
+
 // The list of the year in the card panel, by PEOPLE PRESENT, not by pairs (6 people in Paris are 15 pairs; 20 would be
 // 190): a title with the window, the statistics, then each place ("PARIS · 6 people") with the people who were there
 // and how many they met. A click on a place shows all its people on the map; a click on a person shows that person on
@@ -1949,22 +1968,25 @@ function showYearList(title, groups, stats, selected = null, show = true) {
       row.style.setProperty("--ring", ENCOUNTER_COLORS[person.level]);
       row.classList.toggle("year-pair-selected", open);
       row.append(
-        makeElement("span", "year-pair-names", person.name),
-        makeElement("span", "year-pair-meta", metText(person.pairs.length)),
+        yearRowFace(person.qid, person.name, person.level, "year-row-face"),
+        yearRowText(person.name, metText(person.pairs.length)),
       );
       // A second click on the open person goes back to the whole place.
       row.addEventListener("click", () => select(place.qid, open ? null : person.qid));
       section.append(row);
       if (open) {
         chosenRow = row;
-        for (const { item, otherName } of person.pairs) {
+        for (const { item, otherQid, otherName } of person.pairs) {
           const pair = makeElement("button", "year-pair year-pair-sub");
           pair.type = "button";
           pair.title = "Open the sources";
           pair.style.setProperty("--ring", ENCOUNTER_COLORS[item.encounter.level]);
           pair.append(
-            makeElement("span", "year-pair-names", `${PAIR_SEPARATOR.trim()} ${otherName}`),
-            makeElement("span", "year-pair-meta", `${commonYears(item.stayA, item.stayB)}, ${item.encounter.level}`),
+            yearRowFace(otherQid, otherName, item.encounter.level, "year-sub-face"),
+            yearRowText(
+              `${PAIR_SEPARATOR.trim()} ${otherName}`,
+              `${commonYears(item.stayA, item.stayB)}, ${item.encounter.level}`,
+            ),
           );
           pair.addEventListener("click", () => showYearCard(item, place));
           section.append(pair);
@@ -2174,6 +2196,7 @@ async function showYear(year) {
       return;
     }
     const scene = await fetchYearScene(year, span);
+    await yearPortraitsReady;
     if (request !== yearShown) {
       return;
     }
@@ -2201,7 +2224,7 @@ function startYearView() {
   document.body.classList.add("year-view");
   timebar.classList.remove("loading");
   // The portraits for the faces of the encounters (fetchPortraits never fails: no index, initials).
-  fetchPortraits().then((portraits) => {
+  yearPortraitsReady = fetchPortraits().then((portraits) => {
     portraitIndex = portraits;
   });
   if (chosenYear !== null) {
