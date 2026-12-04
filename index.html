@@ -58,16 +58,17 @@
     <h2 id="intro-title" class="intro-title">Who could have met whom</h2>
     <p class="intro-text">MeeTime maps people born between 1600 and 1900 who were in the same city in the same years,
       read from Wikipedia and Wikidata.</p>
-    <h3 class="intro-heading">A plausible encounter</h3>
+    <!-- The same words as the legend (app.js, LEGEND_NOTE and LEGEND): what every encounter shares, then what sets the
+         levels apart. A change of one changes the other. -->
+    <h3 class="intro-heading">What counts as an encounter</h3>
     <ul class="intro-list">
-      <li>both alive and adult, in the same place, in overlapping years;</li>
-      <li><span class="intro-level intro-documented">Documented</span>: the dates are certain on both sides
-        (Wikidata);</li>
-      <li><span class="intro-level intro-plausible">Plausible</span>: both surely there in those years, dates
-        approximate (the text of Wikipedia).</li>
+      <li>both in the same place in the same years, both alive and adult;</li>
+      <li><span class="intro-level intro-documented">Certain dates</span>: from Wikidata on both sides;</li>
+      <li><span class="intro-level intro-plausible">Approximate dates</span>: at least one side read from the text of
+        Wikipedia.</li>
     </ul>
-    <p class="intro-hint">Being in the same city is not proof that they met. Every encounter links its sources:
-      click a face to read them.</p>
+    <p class="intro-hint">The level says they could have met, not whether they did: every encounter links its sources,
+      click a face to read them. The button with the three rings shows the levels at any time.</p>
     <h3 class="intro-heading">Start with one</h3>
     <div class="intro-examples">
       <a class="intro-example" href="?person=Q1268&amp;year=1831">
@@ -212,7 +213,7 @@
       <!-- The levels of the encounters shown (app.js, setupLevels): documented, or documented + plausible. -->
       <div class="levels">
         <select id="level" aria-label="Encounters shown"
-                title="Documented: both stays certain and overlapping. Plausible: both surely there in the same years, dates approximate."
+                title="Certain dates: from Wikidata on both sides. Approximate dates: at least one side read from the text of Wikipedia."
                 disabled></select>
       </div>
       <!-- Folds the time bar on a phone (app.js, setupFoldedTimebar): folded, only play, the year and the place stay.

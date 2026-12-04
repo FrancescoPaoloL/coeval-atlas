@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.16.0";
+const UI_VERSION = "0.17.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -70,9 +70,15 @@ const START_YEAR = YEAR_PATTERN.test(askedYear) ? Number(askedYear) : null;
 // Levels asked to the API, chosen with ?level=<choice> in the address (the selector of the time bar sets it): one level
 // alone, or all of them. "all" is every level loaded: "possible" joins it when it is loaded.
 // Default all: Verdi, the default person, has no documented encounter.
+// The names of the levels on screen say what a level measures, how sure the dates are, never that two people met:
+// "documented" under a face read as "a documented meeting" (2026-12-04). The data and the API keep documented,
+// plausible, possible. LEVEL_SHORT_NAMES: under a face on the map, where the label is 110 px wide (style.css,
+// .figure-name) and "APPROXIMATE DATES" goes to a second line.
+const LEVEL_NAMES = { documented: "Certain dates", plausible: "Approximate dates", possible: "Possible" };
+const LEVEL_SHORT_NAMES = { documented: "Certain dates", plausible: "Approx. dates", possible: "Possible" };
 const LEVEL_CHOICES = {
-  documented: { levels: ["documented"], label: "Documented" },
-  plausible: { levels: ["plausible"], label: "Plausible" },
+  documented: { levels: ["documented"], label: LEVEL_NAMES.documented },
+  plausible: { levels: ["plausible"], label: LEVEL_NAMES.plausible },
   all: { levels: ["documented", "plausible"], label: "All" },
 };
 const DEFAULT_LEVEL_CHOICE = "all";
@@ -94,11 +100,12 @@ const ENCOUNTER_COLORS = { documented: "#1e7b4f", plausible: "#2e6da4", possible
 // The legend of the levels (setupLegend), strongest level first. What all levels share is said once, on top
 // (LEGEND_NOTE); each level says only what sets it apart: how sure the dates are. "possible" is in it but never shown
 // yet (not loaded).
-const LEGEND_NOTE = "Every encounter: both in the same place in the same years. No source says they met.";
+const LEGEND_NOTE = "Every encounter: both in the same place in the same years. The level says they could have met, "
+  + "not whether they did: read the sources.";
 const LEGEND = [
-  { level: "documented", label: "Documented", text: "Dates certain on both sides (Wikidata)." },
-  { level: "plausible", label: "Plausible", text: "Some dates approximate (Wikipedia text)." },
-  { level: "possible", label: "Possible", text: "The dates only allow it. Not shown yet." },
+  { level: "documented", label: LEVEL_NAMES.documented, text: "From Wikidata on both sides." },
+  { level: "plausible", label: LEVEL_NAMES.plausible, text: "At least one side read from the text of Wikipedia." },
+  { level: "possible", label: LEVEL_NAMES.possible, text: "The dates only allow it. Not shown yet." },
 ];
 const NOT_LOADED_TITLE = "Not loaded yet";
 // Sizes in pixels.
@@ -123,7 +130,7 @@ const SITE_NAME = "MeeTime";
 const TITLE_SEPARATOR = " \u00B7 "; // " · "
 // The people met on screen at one place sit in rows ABOVE it, so the person of the scene keeps the place itself and
 // no name label (under each face) falls on another face. Pixels, from the point of the place to the centre of a face.
-// Under the name of a person met, two short lines: the level ("PLAUSIBLE") and the year of the meeting ("1851").
+// Under the name of a person met, two short lines: the level ("APPROX. DATES") and the year of the meeting ("1851").
 // On one line they wrapped anyway and made the label wider than a seat.
 const META_LINE_PIXELS = 14;
 const META_LINES = 2;
@@ -509,7 +516,7 @@ function meetingMarkers(scene, qid, plan, places, portraits) {
     element.classList.add("figure-met", `figure-${meeting.level}`);
     const moment = meetingMoment(plan, meeting);
     const meta = makeElement("span", "figure-meta");
-    meta.append(makeElement("span", "figure-level", meeting.level));
+    meta.append(makeElement("span", "figure-level", LEVEL_SHORT_NAMES[meeting.level]));
     if (moment !== null) {
       meta.append(makeElement("span", "figure-date", clockLabel(moment)));
     }
@@ -912,7 +919,7 @@ function cardSide(side, placeName, qid, level) {
     section.append(credit);
   }
   const stayYears = years(side.stay.inner_start, side.stay.inner_end);
-  const levelText = level === undefined ? "" : `, ${level}`;
+  const levelText = level === undefined ? "" : `, ${LEVEL_NAMES[level].toLowerCase()}`;
   section.append(makeElement("div", "card-years", `in ${side.stay.place_text ?? placeName} ${stayYears}${levelText}`));
   const seen = new Set();
   for (const source of side.sources) {
@@ -933,8 +940,10 @@ function cardSide(side, placeName, qid, level) {
   return section;
 }
 
-// Under the place of every card: the level says both were there, never that they met (spec.md, Encounters).
-const NOT_PROOF_TEXT = "Same place, same years. No source says they met.";
+// Under the place of every card: the level says both were there, never that they met (spec.md, Encounters). Not "no
+// source says they met": sometimes one does (Mendelssohn "met ... Chopin for the first time", Paris 1831).
+const NOT_PROOF_TEXT = "Same place, same years. The level says they could have met, not whether they did: read the "
+  + "sources.";
 
 // "A, B and C": the names in the title of the card.
 const NAME_LIST_FORMAT = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
@@ -2182,7 +2191,7 @@ function showYearList(title, groups, stats, selected = null, show = true) {
             yearRowFace(otherQid, otherName, item.encounter.level, "year-sub-face"),
             yearRowText(
               `${PAIR_SEPARATOR.trim()} ${otherName}`,
-              `${commonYears(item.stayA, item.stayB)}, ${item.encounter.level}`,
+              `${commonYears(item.stayA, item.stayB)}, ${LEVEL_NAMES[item.encounter.level].toLowerCase()}`,
             ),
           );
           pair.addEventListener("click", () => showYearCard(item, place));
@@ -2289,12 +2298,12 @@ function showPlaceOnMap(group, personQid, select) {
   // Seated: [{qid, name, level, lines: [two short lines under the name], click}].
   const seated = person === null
     ? people.map((one) => ({
-      qid: one.qid, name: one.name, level: one.level, lines: [one.level, metText(one.pairs.length)],
+      qid: one.qid, name: one.name, level: one.level, lines: [LEVEL_SHORT_NAMES[one.level], metText(one.pairs.length)],
       click: () => select(place.qid, one.qid),
     }))
     : person.pairs.map(({ item, otherQid, otherName }) => ({
       qid: otherQid, name: otherName, level: item.encounter.level,
-      lines: [item.encounter.level, commonYears(item.stayA, item.stayB)],
+      lines: [LEVEL_SHORT_NAMES[item.encounter.level], commonYears(item.stayA, item.stayB)],
       click: () => select(place.qid, otherQid),
     }));
   // The leader lines first: a Marker added earlier lies under the later ones, so no line crosses a face or a label.
@@ -2479,10 +2488,11 @@ function showEmptyNotice(person, hidden) {
   const notice = document.getElementById("notice");
   const body = document.getElementById("notice-body");
   const buttons = document.getElementById("notice-buttons");
-  const label = LEVEL_CHOICE === "all" ? "" : `${LEVEL_CHOICES[LEVEL_CHOICE].label.toLowerCase()} `;
+  // " with certain dates": the level chosen, after the noun ("No encounters with certain dates for Verdi.").
+  const qualifier = LEVEL_CHOICE === "all" ? "" : ` with ${LEVEL_CHOICES[LEVEL_CHOICE].label.toLowerCase()}`;
   const text = hidden === 0
-    ? `No ${label}encounters for ${person.name}.`
-    : `${hidden} ${label}${hidden === 1 ? "encounter" : "encounters"} for ${person.name}, not on the track.`;
+    ? `No encounters${qualifier} for ${person.name}.`
+    : `${hidden} ${hidden === 1 ? "encounter" : "encounters"}${qualifier} for ${person.name}, not on the track.`;
   const hint = hidden === 0
     ? "Continue to see the journeys only, or show other encounters."
     : "The dates fall while the journey is elsewhere. Continue to see the journeys only, or show other encounters.";
