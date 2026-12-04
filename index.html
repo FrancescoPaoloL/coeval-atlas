@@ -224,8 +224,18 @@
       <div id="ticks"></div>
       <div id="thumb"></div>
     </div>
-    <!-- The legend of the levels (app.js, setupLegend): the colour and the ring line of each level. -->
-    <div id="legend"></div>
+  </div>
+  <!-- The legend of the levels (app.js, setupLegend): a small button always on screen, on a laptop and on a phone,
+       showing the three rings in miniature; a tap opens the panel with what each level means, the close button or a
+       second tap closes it. Out of the time bar: on a phone the bar starts folded and hid it. After #card on purpose:
+       with no z-index, a later element lies above, so the open panel is never under the card. -->
+  <button id="legend-open" type="button" title="Legend" aria-label="Legend" aria-expanded="false"
+          aria-controls="legend"></button>
+  <div id="legend" hidden>
+    <button id="legend-close" type="button" title="Close" aria-label="Close">&#x2715;</button>
+    <h2 class="legend-title">Levels</h2>
+    <p id="legend-note"></p>
+    <div id="legend-items"></div>
   </div>
 </body>
 </html>

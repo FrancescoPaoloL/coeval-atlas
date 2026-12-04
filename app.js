@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.15.0";
+const UI_VERSION = "0.16.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -91,11 +91,14 @@ const TRACK_COLOR = "#c0392b";
 // plausible, grey possible; none is the red of the track. Each is dark enough for white text (the name label,
 // style.css): contrast with white 5.3, 5.5 and 5.5 (WCAG AA asks 4.5).
 const ENCOUNTER_COLORS = { documented: "#1e7b4f", plausible: "#2e6da4", possible: "#5f6b6d" };
-// The legend under the time bar, strongest level first. "possible" is in it but never shown yet (not loaded).
+// The legend of the levels (setupLegend), strongest level first. What all levels share is said once, on top
+// (LEGEND_NOTE); each level says only what sets it apart: how sure the dates are. "possible" is in it but never shown
+// yet (not loaded).
+const LEGEND_NOTE = "Every encounter: both in the same place in the same years. No source says they met.";
 const LEGEND = [
-  { level: "documented", label: "Documented (certain)" },
-  { level: "plausible", label: "Plausible" },
-  { level: "possible", label: "Possible" },
+  { level: "documented", label: "Documented", text: "Dates certain on both sides (Wikidata)." },
+  { level: "plausible", label: "Plausible", text: "Some dates approximate (Wikipedia text)." },
+  { level: "possible", label: "Possible", text: "The dates only allow it. Not shown yet." },
 ];
 const NOT_LOADED_TITLE = "Not loaded yet";
 // Sizes in pixels.
@@ -884,8 +887,9 @@ function years(start, end) {
 // sources. A text source shows its sentence and a
 // link to the exact revision of the Wikipedia article (also the attribution of the quoted text, CC BY-SA); a Wikidata
 // source shows its kind and years with a link to the person on Wikidata. The same sentence twice (a known duplicate
-// of the dedupe, spec.md Open) is shown once. `qid`: the person of the side, for the credit of the portrait.
-function cardSide(side, qid, level) {
+// of the dedupe, spec.md Open) is shown once. `placeName`: the place of the encounter, written when the stay has no
+// place_text (a Wikidata stay has none). `qid`: the person of the side, for the credit of the portrait.
+function cardSide(side, placeName, qid, level) {
   const section = makeElement("section", "card-side");
   // The face next to the name, ringed as on the map: the red of the track for the person of the scene (no level), the
   // colour of the level for a person met, dashed when plausible (style.css, .card-face-plausible).
@@ -909,7 +913,7 @@ function cardSide(side, qid, level) {
   }
   const stayYears = years(side.stay.inner_start, side.stay.inner_end);
   const levelText = level === undefined ? "" : `, ${level}`;
-  section.append(makeElement("div", "card-years", `in ${side.stay.place_text ?? ""} ${stayYears}${levelText}`));
+  section.append(makeElement("div", "card-years", `in ${side.stay.place_text ?? placeName} ${stayYears}${levelText}`));
   const seen = new Set();
   for (const source of side.sources) {
     const key = source.sentence ?? source.url + source.kind;
@@ -928,6 +932,9 @@ function cardSide(side, qid, level) {
   }
   return section;
 }
+
+// Under the place of every card: the level says both were there, never that they met (spec.md, Encounters).
+const NOT_PROOF_TEXT = "Same place, same years. No source says they met.";
 
 // "A, B and C": the names in the title of the card.
 const NAME_LIST_FORMAT = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
@@ -953,12 +960,14 @@ async function showCard(group) {
     const ownName = [...ownSides.values()][0].person.name;
     const names = [ownName, ...otherSides.map(({ side }) => side.person.name)];
     const title = makeElement("h2", "card-title", NAME_LIST_FORMAT.format(names));
-    const where = makeElement("div", "card-where", cardsOfGroup[0].place.name);
+    const placeName = cardsOfGroup[0].place.name;
+    const where = makeElement("div", "card-where", placeName);
+    const note = makeElement("p", "card-attribution", NOT_PROOF_TEXT);
     const sections = [
-      ...[...ownSides.values()].map((side) => cardSide(side, PERSON_QID)),
-      ...otherSides.map(({ side, level, qid }) => cardSide(side, qid, level)),
+      ...[...ownSides.values()].map((side) => cardSide(side, placeName, PERSON_QID)),
+      ...otherSides.map(({ side, level, qid }) => cardSide(side, placeName, qid, level)),
     ];
-    cardBody.replaceChildren(title, where, ...sections, cardAttribution());
+    cardBody.replaceChildren(title, where, note, ...sections, cardAttribution());
   } catch (error) {
     console.error("Card:", error);
     cardBody.replaceChildren(makeElement("p", "card-loading", "The sources could not be loaded (see the console)."));
@@ -2343,8 +2352,9 @@ async function showYearCard(item, place) {
       back,
       makeElement("h2", "card-title", NAME_LIST_FORMAT.format([item.nameA, item.nameB])),
       makeElement("div", "card-where", place.name),
-      cardSide(data.side_a, qidOf(data.side_a), item.encounter.level),
-      cardSide(data.side_b, qidOf(data.side_b), item.encounter.level),
+      makeElement("p", "card-attribution", NOT_PROOF_TEXT),
+      cardSide(data.side_a, place.name, qidOf(data.side_a), item.encounter.level),
+      cardSide(data.side_b, place.name, qidOf(data.side_b), item.encounter.level),
       cardAttribution(),
     );
   } catch (error) {
@@ -2569,21 +2579,41 @@ function askToOpen(what, url) {
   notice.hidden = false;
 }
 
-// The legend under the time bar: one ring per level, in its colour and line (solid, dashed, dotted, as the faces), the
-// levels not shown dimmed. The colours come from ENCOUNTER_COLORS, the one place for them.
+// The legend of the levels (index.html, #legend-open and #legend): a small button always on screen with the three rings
+// in miniature, and a panel it opens and closes: what every level shares (LEGEND_NOTE), then one row per level (the
+// ring, the name, what sets it apart; the levels not shown dimmed). The colours come from ENCOUNTER_COLORS, the one place for them.
+const legendButton = document.getElementById("legend-open");
+const legendPanel = document.getElementById("legend");
+
+// A ring in the colour and line of a level (solid, dashed, dotted, as the faces).
+function legendRing(level) {
+  const ring = makeElement("span", `legend-ring legend-ring-${level}`);
+  ring.style.setProperty("--ring", ENCOUNTER_COLORS[level]);
+  return ring;
+}
+
+function setLegendOpen(open) {
+  legendPanel.hidden = !open;
+  legendButton.setAttribute("aria-expanded", String(open));
+}
+
 function setupLegend() {
-  const items = LEGEND.map(({ level, label }) => {
-    const item = makeElement("span", "legend-item");
+  legendButton.replaceChildren(...LEGEND.map(({ level }) => legendRing(level)));
+  const items = LEGEND.map(({ level, label, text }) => {
+    const item = makeElement("div", "legend-item");
     item.classList.toggle("legend-off", !LEVELS.includes(level));
     if (!Object.values(LEVEL_CHOICES).some((choice) => choice.levels.includes(level))) {
       item.title = NOT_LOADED_TITLE;
     }
-    const ring = makeElement("span", `legend-ring legend-ring-${level}`);
-    ring.style.setProperty("--ring", ENCOUNTER_COLORS[level]);
-    item.append(ring, makeElement("span", "legend-label", label));
+    const words = makeElement("span", "legend-words");
+    words.append(makeElement("span", "legend-label", label), makeElement("span", "legend-text", text));
+    item.append(legendRing(level), words);
     return item;
   });
-  document.getElementById("legend").replaceChildren(...items);
+  document.getElementById("legend-items").replaceChildren(...items);
+  document.getElementById("legend-note").textContent = LEGEND_NOTE;
+  legendButton.addEventListener("click", () => setLegendOpen(legendPanel.hidden));
+  document.getElementById("legend-close").addEventListener("click", () => setLegendOpen(false));
 }
 setupLegend();
 
