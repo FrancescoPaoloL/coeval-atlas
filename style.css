@@ -105,7 +105,8 @@ body {
   font-weight: bold;
 }
 
-/* The face of the person of the scene opens their Wikipedia article (app.js). */
+/* The face of the person of the scene opens their portrait, or asks to open their article without one (app.js,
+   makeCentreFace). */
 .figure-main {
   cursor: pointer;
 }
@@ -1310,8 +1311,15 @@ body {
   color: #ffffff;
 }
 
+/* "Wikipedia" and "Close" side by side. */
 #portrait .intro-buttons {
+  gap: 8px;
   margin-top: 12px;
+}
+
+/* "Wikipedia" is a link in the look of a button. */
+#portrait-article {
+  text-decoration: none;
 }
 
 /* A face that opens its portrait, in the card or in the year list (app.js, makeZoomable). */

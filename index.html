@@ -126,13 +126,15 @@
     </div>
   </dialog>
   <!-- The enlarged portrait (app.js, setupPortrait): a modal dialog opened by a click on a face in the card of an
-       encounter, closed by "Close", Escape or a click outside it. The image is the thumbnail served with the site, shown
-       whole (the face crops it), with the name and the credit of the portrait under it. -->
+       encounter, in the year list, or on the face at the centre of the map; closed by "Close", Escape or a click outside
+       it. The image is the thumbnail served with the site, shown whole (the face crops it), with the name and the credit
+       of the portrait under it. "Wikipedia" opens the article of the person in a new tab (href set by openPortrait). -->
   <dialog id="portrait" aria-label="Portrait">
     <div class="portrait-box">
       <img id="portrait-image" alt="">
       <div id="portrait-caption"></div>
       <div class="intro-buttons">
+        <a id="portrait-article" class="notice-button" target="_blank" rel="noopener noreferrer" hidden>Wikipedia</a>
         <button id="portrait-close" class="notice-button notice-continue" type="button">Close</button>
       </div>
     </div>

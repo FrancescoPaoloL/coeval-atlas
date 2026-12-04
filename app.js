@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.11.0";
+const UI_VERSION = "0.12.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -706,7 +706,8 @@ function cardAttribution() {
   return line;
 }
 
-// The people of the scene (set by drawPersonScene), for the credits of their portraits.
+// The people of the scene, for the credits of their portraits: set by drawPersonScene, and by showYear for the window
+// shown (empty when the window has no encounter).
 let scenePeople = [];
 // The map and its library: the same names as the attribution control at the bottom right of the map, with links.
 const MAP_CREDITS = [
@@ -794,21 +795,22 @@ function authorLine() {
 // lists only the people of the scene. github.com is in ALLOWED_LINK_HOSTS (AUTHOR_LINKS).
 const ALL_PORTRAITS_URL = "https://github.com/francescopaolol/meetime-web/blob/main/portraits/CREDITS.md";
 
-// The line under "Portraits": what the list holds, and the link to every credit. With no portrait listed (the year
-// view, or the scene not loaded yet) only the link.
+// The line under "Portraits": what the list holds, and the link to every credit. With no portrait listed (the scene
+// not loaded yet, or nobody of it with a portrait) only the link.
 function portraitsNote(listed) {
   const line = makeElement("p", "card-attribution", listed ? "The people of this scene. " : "");
   line.append(makeLink("card-link", "All the portraits", ALL_PORTRAITS_URL), ".");
   return line;
 }
 
-// The credits of the scene in the card panel: the portrait of every person of the scene (the person of the scene
-// first, then by name), the licences of texts and data, the map, the versions, the privacy notice, the links to the
-// author. Before the scene is loaded, no portrait is listed.
+// The credits of the scene in the card panel: the portrait of every person of the scene (in the person view the person
+// of the scene first; then by name), the licences of texts and data, the map, the versions, the privacy notice, the
+// links to the author. Before the scene is loaded, no portrait is listed.
 function showCredits() {
   card.hidden = false;
   const people = [...scenePeople].sort((one, two) => {
-    if (one.qid === PERSON_QID || two.qid === PERSON_QID) {
+    // The year view has no person of the scene: PERSON_QID there is only the default, never first.
+    if (!YEAR_VIEW && (one.qid === PERSON_QID || two.qid === PERSON_QID)) {
       return one.qid === PERSON_QID ? -1 : 1;
     }
     return one.name.localeCompare(two.name);
@@ -1338,11 +1340,9 @@ function drawPersonScene(scene, qid, portraits) {
   showSearchedPerson(person.name);
   const own = figureElement(person, portraits[qid], TRACK_COLOR);
   own.classList.add("figure-main");
-  // A click on the face of the person of the scene opens their Wikipedia article in a new tab: with no encounter on
-  // screen there is no card, and so no other way to the article.
-  // On the face, not the wrapper: the face has its own title (the name), which the browser would show instead.
-  own.querySelector(".face").title = `${person.name}: open the Wikipedia article`;
-  own.addEventListener("click", () => askToOpen(`the Wikipedia article of ${person.name}`, wikipediaUrl(qid)));
+  // A click on the face of the person of the scene opens the portrait with the link to the article (makeCentreFace):
+  // with no encounter on screen there is no card, and so no other way to the article.
+  makeCentreFace(own, qid, person.name);
   const marker = new Marker({ element: own })
     .setLngLat(positionAt(plan, places, plan.first))
     .addTo(map);
@@ -2100,8 +2100,8 @@ function clearYearFaces() {
 // of the person of a scene), the people met in rows above, each with the ring and line style of the level of the pair
 // and under the name the level and the years both were there. A click on a face always chooses that person (the same
 // rule as on the whole place), so the choice can change from the map; the sources of a pair open from the list (the
-// rows under the person). A click on the person asks to open their Wikipedia article, as in the person view (back to
-// the whole place: the list).
+// rows under the person). A click on the person opens their portrait with the link to the article, as in the person
+// view (makeCentreFace; back to the whole place: the list).
 // The camera glides to the place, then pans so the faces are clear of the panels (keepSeatsOnScreen).
 // `select(place, person)` updates the list and the map.
 function showPlaceOnMap(group, personQid, select) {
@@ -2145,8 +2145,7 @@ function showPlaceOnMap(group, personQid, select) {
   if (person !== null) {
     const own = figureElement({ name: person.name }, portraitIndex[person.qid], TRACK_COLOR);
     own.classList.add("figure-main");
-    own.querySelector(".face").title = `${person.name}: open the Wikipedia article`;
-    own.addEventListener("click", () => askToOpen(`the Wikipedia article of ${person.name}`, wikipediaUrl(person.qid)));
+    makeCentreFace(own, person.qid, person.name);
     yearFaces.push(new Marker({ element: own }).setLngLat(lngLat).addTo(map));
   }
   // Shown on the next frame: the fade and the pulse start from the hidden state, as when a face appears in the
@@ -2209,8 +2208,9 @@ async function showYear(year) {
         const [first, last] = windowOf(year, SPANS[SPANS.length - 1]);
         drawYearPlaceNames([]);
         card.hidden = true;
-        // No list for this year: nothing to open again.
+        // No list for this year: nothing to open again, and no portrait in Credits.
         yearList = null;
+        scenePeople = [];
         sheetOpen.hidden = true;
         clockPlace.textContent = `No encounters in ${first}-${last}`;
       }
@@ -2222,6 +2222,8 @@ async function showYear(year) {
       return;
     }
     const groups = encountersByPlace(scene);
+    // Credits lists the portraits of the people of this window, as in the person view.
+    scenePeople = scene.people;
     drawYearPlaceNames(groups);
     const summary = yearSummary(scene.encounters.length, groups.length);
     const windowText = span === 1 ? String(year) : `${scene.window.first}-${scene.window.last}`;
@@ -2519,18 +2521,22 @@ setupPrivacy();
 // --- Portrait -------------------------------------------------------------------------------------------------------
 
 // The enlarged portrait (index.html, #portrait): a modal dialog like the privacy notice, opened by a click (or a tap) on
-// a face in the card of an encounter or in the list of the year (a tap on the face, not on the rest of its row). Not on
-// the map: there a face already has its own click (the card, the Wikipedia article, the choice of a person). The clock
-// pauses while the portrait is open and plays again after, if it was playing.
+// a face in the card of an encounter or in the list of the year (a tap on the face, not on the rest of its row), and on
+// the map by the face at the centre (makeCentreFace). Not by the faces met on the map: they already have their own
+// click (the card, the choice of a person). Under the portrait a button opens the Wikipedia article in a new tab: the
+// dialog is already the question of askToOpen. The clock pauses while the portrait is open and plays again after, if it
+// was playing.
 const portraitPanel = document.getElementById("portrait");
 const portraitImage = document.getElementById("portrait-image");
 const portraitCaption = document.getElementById("portrait-caption");
+const portraitArticle = document.getElementById("portrait-article");
 // Keys that open the portrait from a face with the keyboard focus, as on a button.
 const ZOOM_KEYS = ["Enter", " "];
 // Whether the clock plays again when the portrait closes.
 let portraitResume = false;
 
-// Opens the portrait of `qid` enlarged: the whole image, the name, the credit line (the same as in the card).
+// Opens the portrait of `qid` enlarged: the whole image, the name, the credit line (the same as in the card) and the
+// button to the Wikipedia article (hidden when safeLinkUrl refuses the URL).
 function openPortrait(qid, name) {
   const portrait = portraitIndex[qid];
   if (portrait === undefined) {
@@ -2540,6 +2546,11 @@ function openPortrait(qid, name) {
   portraitImage.alt = name;
   const credit = portraitCredit(qid);
   portraitCaption.replaceChildren(makeElement("div", "portrait-name", name), ...(credit === null ? [] : [credit]));
+  const article = safeLinkUrl(wikipediaUrl(qid));
+  portraitArticle.hidden = article === null;
+  if (article !== null) {
+    portraitArticle.href = article;
+  }
   portraitResume = clockIsPlaying !== null && clockIsPlaying();
   playClock?.(false);
   portraitPanel.showModal();
@@ -2570,6 +2581,22 @@ function makeZoomable(face, qid, name, insideButton = false) {
       openPortrait(qid, name);
     }
   });
+}
+
+// The face at the centre of the map (the person of the scene, or the person chosen in the year view): a real portrait
+// opens enlarged, with the button to the article (openPortrait); initials have nothing to enlarge and ask to open the
+// article (askToOpen), as before. The click on the wrapper, the title on the face: the face has its own title (the
+// name), which the browser would show instead.
+function makeCentreFace(figure, qid, name) {
+  const face = figure.querySelector(".face");
+  if (portraitIndex[qid] !== undefined) {
+    face.classList.add("face-zoom");
+    face.title = `${name}: enlarge the portrait`;
+    figure.addEventListener("click", () => openPortrait(qid, name));
+    return;
+  }
+  face.title = `${name}: open the Wikipedia article`;
+  figure.addEventListener("click", () => askToOpen(`the Wikipedia article of ${name}`, wikipediaUrl(qid)));
 }
 
 function setupPortrait() {
