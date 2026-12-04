@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.13.0";
+const UI_VERSION = "0.14.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -1406,6 +1406,7 @@ function showSearchedPerson(name) {
   if (document.activeElement !== searchInput) {
     searchInput.value = name;
   }
+  showSearchLabel();
 }
 
 // Every person and place with at least one encounter (src/api/entries.py), asked once when the page opens.
@@ -1641,6 +1642,7 @@ async function filterByYear(year) {
 function chooseYear(year) {
   chosenYear = year;
   searchYear.value = year ?? "";
+  showSearchLabel();
   const address = new URL(window.location.href);
   address.searchParams.delete("year");
   // An old address may still carry a month (before the year view): it goes with the first change.
@@ -1777,6 +1779,72 @@ function setupYears(data) {
   searchYear.disabled = false;
   yearToggle.disabled = false;
 }
+
+// --- Folded search --------------------------------------------------------------------------------------------------
+
+// On a phone either way up (style.css, Folded search) the search folds into one button with the name of the scene
+// (the year in the year view), so the map gets the room of its rows. A tap opens it with the focus in the field, so
+// its list opens at once; a touch anywhere outside it, or Escape, folds it again. On a wider screen the class changes
+// nothing.
+// After the Year section on purpose: the label reads chosenYear, declared there.
+const searchPanel = document.getElementById("search");
+const searchOpen = document.getElementById("search-open");
+const SEARCH_FOLDED_CLASS = "search-folded";
+const SEARCH_OPEN_ARROW = " ▾"; // " ▾", the arrow of the combos
+// The label before the scene is there (or with nothing chosen yet).
+const SEARCH_EMPTY_LABEL = "Search";
+
+function searchLabel() {
+  if (YEAR_VIEW) {
+    return chosenYear === null ? SEARCH_EMPTY_LABEL : String(chosenYear);
+  }
+  return searchedName || SEARCH_EMPTY_LABEL;
+}
+
+// Called by showSearchedPerson and chooseYear: both run only after the page has been read (the scene, a choice), so the
+// button is always there.
+function showSearchLabel() {
+  searchOpen.textContent = `${searchLabel()}${SEARCH_OPEN_ARROW}`;
+}
+
+// The blur of a field closes its list and gives back the name or the year (setupSearch, setupYears), and on a phone
+// closes the keyboard.
+function foldSearch() {
+  if (searchPanel.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  searchPanel.classList.add(SEARCH_FOLDED_CLASS);
+  searchOpen.setAttribute("aria-expanded", "false");
+}
+
+// The person field, or the year field when the person one is off (the year view, or /entries not there yet).
+function unfoldSearch() {
+  searchPanel.classList.remove(SEARCH_FOLDED_CLASS);
+  searchOpen.setAttribute("aria-expanded", "true");
+  const field = searchInput.disabled ? searchYear : searchInput;
+  if (!field.disabled) {
+    field.focus();
+  }
+}
+
+// pointerdown, not a blur of the fields: a tap on a button of the search (Person | Year, the arrows) does not take the
+// focus on every phone, and a blur there would fold the search before the click lands.
+function setupFoldedSearch() {
+  searchOpen.addEventListener("click", unfoldSearch);
+  document.addEventListener("pointerdown", (event) => {
+    if (!searchPanel.classList.contains(SEARCH_FOLDED_CLASS) && !searchPanel.contains(event.target)) {
+      foldSearch();
+    }
+  });
+  searchPanel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      foldSearch();
+    }
+  });
+  showSearchLabel();
+  foldSearch();
+}
+setupFoldedSearch();
 
 // --- View flag ------------------------------------------------------------------------------------------------------
 

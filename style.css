@@ -907,6 +907,11 @@ body {
   display: none;
 }
 
+/* The button of the folded search (app.js, foldSearch): only on a phone, the Folded search block shows it. */
+#search-open {
+  display: none;
+}
+
 /* The name field takes the room left by the other fields. */
 .search-row {
   display: flex;
@@ -1481,13 +1486,14 @@ body {
 
 /* --- Short screens, the card (500 px of height or less) -------------------------------------------------------------
    A phone sideways (2026-11-27, about 260 px of map under the browser bars): the card under the search had no height
-   left. Here it takes the right side of the map from under the search to above the time bar, and works as on a phone
+   left. Here it takes the right side of the map from under the title bar to above the time bar, and works as on a phone
    upright: a choice in the list closes it, "Encounters" opens it again (app.js, MOBILE_LAYOUT matches this height too).
    After the middle-width block, so it wins over its card. */
 @media (max-height: 500px) {
   :root {
-    /* Top of the card: the title bar (36 px), the search row (42 px) and two gaps of 8 px. */
-    --short-card-top: 94px;
+    /* Top of the card: the title bar (36 px) and a gap of 8 px. The search is folded on the left (Folded search
+       below), so the card on the right starts right under the bar. */
+    --short-card-top: 44px;
     /* Distance of the time bar from the bottom of the map, as on a laptop (#timebar). */
     --short-timebar-bottom: 24px;
     /* Gap between the card and the time bar. */
@@ -1651,6 +1657,48 @@ body {
     bottom: -16px;
     margin-bottom: -16px;
     padding-bottom: 16px;
+  }
+}
+
+/* --- Folded search (a phone either way up: under 768 px of width, or 500 px of height or less) ---------------------
+   app.js, foldSearch: only the button with the name of the scene, against the left edge; tapped, the search opens in
+   its own place (two rows upright, centred sideways) over the card. The same media as MOBILE_LAYOUT in app.js. */
+@media (max-width: 767px), (max-height: 500px) {
+  :root {
+    /* Gap between the folded search and the left edge: the 8 px of the panels on a phone (--mobile-edge). */
+    --folded-edge: 8px;
+  }
+
+  /* right: auto and width: auto shrink the panel to the button, so the empty rest of the row does not catch the taps
+     meant for the map; transform: none undoes the centring of the laptop. */
+  #search.search-folded {
+    left: var(--folded-edge);
+    right: auto;
+    width: auto;
+    max-width: calc(100% - 2 * var(--folded-edge));
+    transform: none;
+  }
+
+  .search-folded .search-row,
+  .search-folded #search-results {
+    display: none;
+  }
+
+  /* The look of the fields; a long name ends with "...". */
+  .search-folded #search-open {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 7px 12px;
+    border: 1px solid #44474d;
+    border-radius: 6px;
+    background: rgba(30, 32, 36, 0.96);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    font: 16px Georgia, "DejaVu Serif", serif;
+    color: #ffffff;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
   }
 }
 

@@ -149,6 +149,9 @@
   <!-- The search, a combo box: the list of every person (from GET /entries) opens with the field or the arrow, and
        typing filters it in the browser (app.js). It shows the person of the scene; a choice opens another person. -->
   <div id="search">
+    <!-- The search folded on a phone (app.js, foldSearch): one button with the name of the scene (the year in the
+         year view); a tap opens the fields. Hidden on wider screens (style.css). -->
+    <button id="search-open" type="button" aria-expanded="false" title="Search">Search &#x25BE;</button>
     <div class="search-row">
       <!-- The flag of the view (app.js, setupViewFlag): the life of one person, animated, or the picture of one year.
            The pressed button is the view of the page; the other loads the page again with ?view=year or without. -->
