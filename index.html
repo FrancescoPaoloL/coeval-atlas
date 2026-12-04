@@ -193,7 +193,7 @@
     <div id="notice-buttons"></div>
   </div>
   <!-- The time bar: buttons, the date, and a track to drag with the mouse, with one tick per meeting. Striped while
-       the scene loads; the buttons are enabled by app.js when the scene is there. -->
+       the scene loads; the buttons are enabled by app.js when the scene is there. Folded on a phone (timebar-folded). -->
   <div id="timebar" class="loading">
     <div class="timebar-top">
       <div class="buttons">
@@ -215,6 +215,9 @@
                 title="Documented: both stays certain and overlapping. Plausible: both surely there in the same years, dates approximate."
                 disabled></select>
       </div>
+      <!-- Folds the time bar on a phone (app.js, setupFoldedTimebar): folded, only play, the year and the place stay.
+           Hidden on wider screens (style.css). -->
+      <button id="timebar-toggle" type="button" aria-expanded="false">&#x25B4;</button>
     </div>
     <div id="track">
       <div class="bar"><div id="clock-fill"></div></div>

@@ -912,6 +912,11 @@ body {
   display: none;
 }
 
+/* The button that folds the time bar (app.js, setupFoldedTimebar): only on a phone, the Folded time bar block shows it. */
+#timebar-toggle {
+  display: none;
+}
+
 /* The name field takes the room left by the other fields. */
 .search-row {
   display: flex;
@@ -1699,6 +1704,83 @@ body {
     text-overflow: ellipsis;
     white-space: nowrap;
     cursor: pointer;
+  }
+}
+
+/* --- Folded time bar (a phone either way up: the media of the Folded search and of MOBILE_LAYOUT) -------------------
+   app.js, setupFoldedTimebar: the bar starts folded, one row with play, the year and the place (the year always on
+   screen); the button at its top right unfolds it into the whole bar and folds it again. The map gets the room of the
+   track, the legend and the other buttons; the card follows the height of the bar (--timebar-height). */
+@media (max-width: 767px), (max-height: 500px) {
+  :root {
+    /* The toggle from the top and the right edge of the bar: about the padding of the bar on a phone. */
+    --timebar-toggle-top: 6px;
+    --timebar-toggle-edge: 8px;
+    /* Room kept for the toggle: its 34 px (.timebar-top button) plus the edge and a gap. */
+    --timebar-toggle-room: 44px;
+  }
+
+  /* The look of the other buttons of the bar (.timebar-top button); out of the grid, at the top right. */
+  #timebar-toggle {
+    display: block;
+    position: absolute;
+    top: var(--timebar-toggle-top);
+    right: var(--timebar-toggle-edge);
+  }
+
+  /* The same room on both sides, so the date stays centred and the place never runs under the toggle; min-width 0 lets
+     a long place end with "..." instead of widening the bar. */
+  #clock-label {
+    min-width: 0;
+    padding: 0 var(--timebar-toggle-room);
+  }
+
+  /* Folded: play, then the date and the place, on one row. */
+  #timebar.timebar-folded .timebar-top {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "buttons date";
+    margin-bottom: 0;
+  }
+
+  #timebar.timebar-folded .buttons {
+    grid-area: buttons;
+  }
+
+  #timebar.timebar-folded #clock-label {
+    grid-area: date;
+  }
+
+  #timebar.timebar-folded #previous-meeting,
+  #timebar.timebar-folded #next-meeting,
+  #timebar.timebar-folded .journeys,
+  #timebar.timebar-folded .levels,
+  #timebar.timebar-folded #track,
+  #timebar.timebar-folded #legend {
+    display: none;
+  }
+
+  /* The year view has no play: only the window and its summary. */
+  .year-view #timebar.timebar-folded .buttons {
+    display: none;
+  }
+
+  #timebar.timebar-folded #clock-place {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Folded, the toggle in the middle of the single row. */
+  #timebar.timebar-folded #timebar-toggle {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* A phone sideways (wide, short): the levels sit at the right end of the first row, under the toggle. */
+@media (min-width: 768px) and (max-height: 500px) {
+  .levels {
+    padding-right: var(--timebar-toggle-room);
   }
 }
 

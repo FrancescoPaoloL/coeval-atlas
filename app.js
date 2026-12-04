@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.14.0";
+const UI_VERSION = "0.15.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -551,6 +551,33 @@ const TIMEBAR_HEIGHT_VARIABLE = "--timebar-height";
 new ResizeObserver(() => {
   document.documentElement.style.setProperty(TIMEBAR_HEIGHT_VARIABLE, `${timebar.offsetHeight}px`);
 }).observe(timebar);
+
+// On a phone either way up (style.css, Folded time bar) the bar starts folded: play, the year and the place on one row,
+// the year always on screen. The button at its top right unfolds the whole bar (the other buttons, the levels, the track
+// and the legend) and folds it again. The height changes, so the observer above moves the card with it. On a wider
+// screen the class changes nothing and the button is hidden.
+const timebarToggle = document.getElementById("timebar-toggle");
+const TIMEBAR_FOLDED_CLASS = "timebar-folded";
+const UNFOLD_SYMBOL = "▴"; // "▴": the bar opens upwards
+const FOLD_SYMBOL = "▾"; // "▾"
+const UNFOLD_TITLE = "Show the controls";
+const FOLD_TITLE = "Hide the controls";
+
+function setTimebarFolded(folded) {
+  timebar.classList.toggle(TIMEBAR_FOLDED_CLASS, folded);
+  timebarToggle.textContent = folded ? UNFOLD_SYMBOL : FOLD_SYMBOL;
+  timebarToggle.title = folded ? UNFOLD_TITLE : FOLD_TITLE;
+  timebarToggle.setAttribute("aria-label", timebarToggle.title);
+  timebarToggle.setAttribute("aria-expanded", String(!folded));
+}
+
+function setupFoldedTimebar() {
+  timebarToggle.addEventListener("click", () => {
+    setTimebarFolded(!timebar.classList.contains(TIMEBAR_FOLDED_CLASS));
+  });
+  setTimebarFolded(true);
+}
+setupFoldedTimebar();
 
 // The card of an encounter: a panel with the sentences of the sources (src/api/card.py, GET /encounters/{a}/{b}).
 const card = document.getElementById("card");
