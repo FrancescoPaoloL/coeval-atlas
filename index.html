@@ -38,6 +38,13 @@
       <button id="intro-open" class="title-credits" type="button">About</button>
       <!-- Opens the credits of the scene in the card panel (app.js, showCredits): portraits, texts and data, map. -->
       <button id="credits-open" class="title-credits" type="button">Credits</button>
+      <!-- The light / dark switch of the base map (app.js, setupThemeSwitch): the pressed button is the map of the page,
+           the other swaps the map in place (no reload) and writes ?style in the address. Dark by default. U+FE0E: the sun
+           as text, not as a colour emoji. -->
+      <div class="theme-switch" role="group" aria-label="Map theme">
+        <button id="theme-light" type="button" title="Light map" aria-label="Light map">&#x2600;&#xFE0E;</button>
+        <button id="theme-dark" type="button" title="Dark map" aria-label="Dark map">&#x263E;</button>
+      </div>
     </div>
   </header>
   <!-- The introduction (app.js, setupIntro): opens by itself at the first visit on the bare address, again with

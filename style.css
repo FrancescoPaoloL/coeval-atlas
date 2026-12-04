@@ -624,8 +624,45 @@ body {
 .title-links {
   display: flex;
   justify-content: flex-end;
+  align-items: center; /* the links and the theme switch on one line */
   gap: 10px;
   margin-top: 4px;
+}
+
+/* The light / dark switch of the map, after the links: two small buttons joined, the pressed one in the light red of
+   the title, like the view flag. A real control, not a grey link: as a link the dark map was easy to miss
+   (2026-12-04). 20 px tall: it fits the title bar of narrow screens (36 px with its padding and red line). */
+.theme-switch {
+  display: flex;
+  flex: none;
+}
+
+.theme-switch button {
+  width: 26px; /* about square with the 20 px height: one symbol each */
+  height: 20px;
+  padding: 0;
+  border: 1px solid #44474d;
+  background: #2b2e33; /* the buttons of the notice */
+  font: 13px sans-serif;
+  line-height: 1;
+  color: #e8e6e3;
+  cursor: pointer;
+}
+
+.theme-switch button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.theme-switch button:last-child {
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+}
+
+.theme-switch button[aria-pressed="true"] {
+  background: #e8796e;
+  border-color: #e8796e;
+  color: #1e2024;
+  cursor: default;
 }
 
 /* A button that reads as a small grey link. */
@@ -1615,4 +1652,23 @@ body {
     margin-bottom: -16px;
     padding-bottom: 16px;
   }
+}
+
+/* --- Dark base map (the default, or ?style=fiord; app.js DARK_BASE_STYLES) ------------------------------------------
+   The labels drawn by the page are dark text with a white halo, made for a light map: on a dark one the halo glows and
+   the text fades. Here light text with a black halo (the same halo sizes), in the colours of the dark panels. */
+.theme-dark .stop-label-text,
+.theme-dark .year-place {
+  color: #e8e6e3; /* the text of the dark panels */
+  text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 3px #000000;
+}
+
+.theme-dark .life-mark-text {
+  color: #e8796e; /* the light red of the card: the dark red of the track is too dim on the dark map */
+  text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 3px #000000;
+}
+
+/* The open list of a shared label ("Milan +5"): the dark panel, not the light one. */
+.theme-dark .stop-label-open {
+  background: rgba(30, 32, 36, 0.96);
 }

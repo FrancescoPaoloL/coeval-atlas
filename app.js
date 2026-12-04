@@ -12,14 +12,16 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.12.0";
+const UI_VERSION = "0.13.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
-// page and not yet reworked by OpenFreeMap. While choosing, the page takes ?style=<name> (only names of this list).
+// page and not yet reworked by OpenFreeMap. The page takes ?style=<name> (only names of this list); the light / dark
+// switch of the title writes it. Dark by default (2026-12-04): it goes with the dark panels; bright is the light map.
 const BASE_STYLE_ROOT = "https://tiles.openfreemap.org/styles/";
 const BASE_STYLES = ["positron", "liberty", "bright", "dark", "fiord"];
-const DEFAULT_BASE_STYLE = "bright";
+const DEFAULT_BASE_STYLE = "dark";
+const LIGHT_BASE_STYLE = "bright";
 const pageParameters = new URLSearchParams(window.location.search);
 const askedStyle = pageParameters.get("style");
 
@@ -33,7 +35,13 @@ const TIMELESS_LAYERS = [
   "waterway-other-intermittent", "waterway_line_label", "water_name_point_label", "water_name_line_label",
 ];
 const SHOW_MODERN_MAP = pageParameters.has("modern");
-const BASE_STYLE_URL = BASE_STYLE_ROOT + (BASE_STYLES.includes(askedStyle) ? askedStyle : DEFAULT_BASE_STYLE);
+const BASE_STYLE_NAME = BASE_STYLES.includes(askedStyle) ? askedStyle : DEFAULT_BASE_STYLE;
+const BASE_STYLE_URL = BASE_STYLE_ROOT + BASE_STYLE_NAME;
+// The base styles with a dark background. On them the labels drawn by the page (stop names, life marks, places of the
+// year) turn light: dark text with a white halo, made for a light map, faded into the dark one (style.css, .theme-dark).
+const DARK_BASE_STYLES = ["dark", "fiord"];
+const DARK_THEME_CLASS = "theme-dark";
+document.documentElement.classList.toggle(DARK_THEME_CLASS, DARK_BASE_STYLES.includes(BASE_STYLE_NAME));
 
 // First view: Western Europe, where most of the encounters are (Paris holds 405 of 1,026).
 // MapLibre wants [longitude, latitude].
@@ -961,15 +969,17 @@ function drawTicks(plan, met) {
 // during the pause of a meeting and not while the mouse drags the track.
 // The date and the city in the time bar ("1851" over "Paris"; "Milan to Paris" during a trip), and the ring on
 // the city of the map. The ring source is updated only when the city changes, not at every frame.
+// The source is looked up at every change, not kept: the light / dark switch (switchBaseMap) builds a new one. While
+// the new style loads there is none: the city is kept as not drawn, and drawn at the next frame with the source there.
 function cityTracker(plan, places) {
-  const ring = map.getSource("current-stop");
   let lastHere = null;
   return (clock) => {
     const { here, next } = legPlacesAt(plan, clock);
     const where = next === null ? places.get(here).name : `${places.get(here).name} to ${places.get(next).name}`;
     clockDate.textContent = clockLabel(clock);
     clockPlace.textContent = where;
-    if (here !== lastHere) {
+    const ring = map.getSource("current-stop");
+    if (here !== lastHere && ring !== undefined) {
       ring.setData(point(places.get(here), {}));
       lastHere = here;
     }
@@ -1792,6 +1802,68 @@ function setupViewFlag() {
   }
 }
 setupViewFlag();
+
+// --- Theme ----------------------------------------------------------------------------------------------------------
+
+// The light / dark switch in the title, two buttons joined like the view flag: the pressed one is the map of the page.
+// The other one swaps the base map in place (setStyle), with no reload: the clock, the faces and the card stay where
+// they are (a reload started the life again, 2026-12-04). The faces, labels and marks are HTML Markers and survive the
+// swap; our own layers (OWN_LAYERS) and the timeless filter are carried into the new style by keepOwnLayers. The
+// address is updated (?style=bright for the light map, no ?style for the dark default), so a shared link opens in the
+// same map; no storage, so a new visit on the bare address opens dark.
+const STYLE_PARAMETER = "style";
+// The layers the page adds to the map (drawPersonScene), each with the source of the same name.
+const OWN_LAYERS = ["track-stops", "current-stop"];
+const themeButtons = [[document.getElementById("theme-light"), false], [document.getElementById("theme-dark"), true]];
+
+// The new base style as the page shows it: the layers not in TIMELESS_LAYERS hidden (unless ?modern), then our own
+// layers and their sources from the style before, on top. `previous` is undefined at the first style of the map.
+function keepOwnLayers(previous, next) {
+  const base = next.layers.map((layer) => (SHOW_MODERN_MAP || TIMELESS_LAYERS.includes(layer.id)
+    ? layer
+    : { ...layer, layout: { ...layer.layout, visibility: "none" } }));
+  const own = (previous?.layers ?? []).filter((layer) => OWN_LAYERS.includes(layer.id));
+  const sources = { ...next.sources };
+  for (const layer of own) {
+    sources[layer.source] = previous.sources[layer.source];
+  }
+  return { ...next, sources, layers: [...base, ...own] };
+}
+
+// The pressed button, the class of the labels (style.css, .theme-dark) and the address follow the map shown.
+function showTheme(dark) {
+  for (const [button, forDark] of themeButtons) {
+    button.setAttribute("aria-pressed", String(forDark === dark));
+  }
+  document.documentElement.classList.toggle(DARK_THEME_CLASS, dark);
+  const address = new URL(window.location.href);
+  if (dark) {
+    address.searchParams.delete(STYLE_PARAMETER);
+  } else {
+    address.searchParams.set(STYLE_PARAMETER, LIGHT_BASE_STYLE);
+  }
+  window.history.replaceState(null, "", address);
+}
+
+function switchBaseMap(dark) {
+  const name = dark ? DEFAULT_BASE_STYLE : LIGHT_BASE_STYLE;
+  map.setStyle(BASE_STYLE_ROOT + name, { transformStyle: keepOwnLayers });
+  showTheme(dark);
+}
+
+function setupThemeSwitch() {
+  for (const [button, forDark] of themeButtons) {
+    button.setAttribute("aria-pressed", String(forDark === DARK_BASE_STYLES.includes(BASE_STYLE_NAME)));
+    button.addEventListener("click", () => {
+      // Before the first style is there, there is nothing to swap; the pressed one is already shown.
+      if (!styleLoaded || button.getAttribute("aria-pressed") === "true") {
+        return;
+      }
+      switchBaseMap(forDark);
+    });
+  }
+}
+setupThemeSwitch();
 
 // --- Year view ------------------------------------------------------------------------------------------------------
 
