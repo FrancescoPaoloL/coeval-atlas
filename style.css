@@ -1260,6 +1260,70 @@ body {
   font-size: 15px;
 }
 
+/* The enlarged portrait (app.js, openPortrait): a modal dialog in the middle of the window, dark like the introduction.
+   No padding on the dialog itself: the box inside fills it, so a click on the dialog is a click on the backdrop (app.js
+   closes it). 362 px: the thumbnail (330 px wide, spec.md "Portraits") plus the 16 px of the box on each side, so the
+   image is shown at its own size, never stretched (wider it would blur). 92% on a phone narrower than that. */
+#portrait {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  border: none;
+  padding: 0;
+  width: min(362px, 92%);
+  max-height: calc(100% - 32px); /* 16 px from the top and the bottom of the window */
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #1e2024;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  font: 14px sans-serif;
+  color: #e8e6e3;
+  color-scheme: dark; /* dark scroll bar */
+}
+
+/* Darker than behind the introduction: the portrait is the only thing to look at. */
+#portrait::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.portrait-box {
+  padding: 14px 16px 12px;
+}
+
+/* The whole portrait, not the round crop of the face. 70dvh: a tall portrait on a phone sideways still leaves room for
+   the name and "Close" (dvh: the height without the address bar). */
+#portrait-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70dvh;
+  margin: 0 auto;
+  border-radius: 3px;
+}
+
+/* The name under the portrait, in the book face of the card title. */
+.portrait-name {
+  margin: 10px 0 4px;
+  font: 18px Georgia, "DejaVu Serif", serif;
+  color: #ffffff;
+}
+
+#portrait .intro-buttons {
+  margin-top: 12px;
+}
+
+/* A face that opens its portrait, in the card or in the year list (app.js, makeZoomable). */
+.face-zoom {
+  cursor: zoom-in;
+}
+
+.face-zoom:focus-visible {
+  outline: 2px solid #8ab4e8; /* the light blue of the links */
+  outline-offset: 2px;
+}
+
 /* The button that opens the list of the year again: only on a phone, upright or sideways (the mobile and short-screen
    blocks below show it and place it). The look here, the same dark look as the panels. */
 #sheet-open {

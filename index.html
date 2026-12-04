@@ -125,6 +125,18 @@
       <button id="privacy-close" class="notice-button notice-continue" type="button">Close</button>
     </div>
   </dialog>
+  <!-- The enlarged portrait (app.js, setupPortrait): a modal dialog opened by a click on a face in the card of an
+       encounter, closed by "Close", Escape or a click outside it. The image is the thumbnail served with the site, shown
+       whole (the face crops it), with the name and the credit of the portrait under it. -->
+  <dialog id="portrait" aria-label="Portrait">
+    <div class="portrait-box">
+      <img id="portrait-image" alt="">
+      <div id="portrait-caption"></div>
+      <div class="intro-buttons">
+        <button id="portrait-close" class="notice-button notice-continue" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
   <!-- The search, a combo box: the list of every person (from GET /entries) opens with the field or the arrow, and
        typing filters it in the browser (app.js). It shows the person of the scene; a choice opens another person. -->
   <div id="search">

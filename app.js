@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.9.0";
+const UI_VERSION = "0.10.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -844,6 +844,10 @@ function cardSide(side, qid, level) {
   face.classList.add("card-face");
   if (level !== undefined) {
     face.classList.add(`card-face-${level}`);
+  }
+  // A real portrait opens enlarged (openPortrait); initials have nothing to enlarge.
+  if (portraitIndex[qid] !== undefined) {
+    makeZoomable(face, qid, side.person.name);
   }
   // The name opens the person's Wikipedia article in a new tab.
   const heading = makeElement("h3", "card-person");
@@ -1918,6 +1922,10 @@ function metText(count) {
 function yearRowFace(qid, name, level, className) {
   const face = faceElement(name, portraitIndex[qid], ENCOUNTER_COLORS[level]);
   face.classList.add(className, `year-face-${level}`);
+  // A real portrait opens enlarged; the face sits inside the button of its row (makeZoomable, insideButton).
+  if (portraitIndex[qid] !== undefined) {
+    makeZoomable(face, qid, name, true);
+  }
   return face;
 }
 
@@ -2494,6 +2502,80 @@ function setupPrivacy() {
   });
 }
 setupPrivacy();
+
+// --- Portrait -------------------------------------------------------------------------------------------------------
+
+// The enlarged portrait (index.html, #portrait): a modal dialog like the privacy notice, opened by a click (or a tap) on
+// a face in the card of an encounter or in the list of the year (a tap on the face, not on the rest of its row). Not on
+// the map: there a face already has its own click (the card, the Wikipedia article, the choice of a person). The clock
+// pauses while the portrait is open and plays again after, if it was playing.
+const portraitPanel = document.getElementById("portrait");
+const portraitImage = document.getElementById("portrait-image");
+const portraitCaption = document.getElementById("portrait-caption");
+// Keys that open the portrait from a face with the keyboard focus, as on a button.
+const ZOOM_KEYS = ["Enter", " "];
+// Whether the clock plays again when the portrait closes.
+let portraitResume = false;
+
+// Opens the portrait of `qid` enlarged: the whole image, the name, the credit line (the same as in the card).
+function openPortrait(qid, name) {
+  const portrait = portraitIndex[qid];
+  if (portrait === undefined) {
+    return;
+  }
+  portraitImage.src = PORTRAITS_DIR + portrait.file;
+  portraitImage.alt = name;
+  const credit = portraitCredit(qid);
+  portraitCaption.replaceChildren(makeElement("div", "portrait-name", name), ...(credit === null ? [] : [credit]));
+  portraitResume = clockIsPlaying !== null && clockIsPlaying();
+  playClock?.(false);
+  portraitPanel.showModal();
+  document.getElementById("portrait-close").focus();
+}
+
+// A face that opens its portrait: a click or a tap, or Enter and Space with the focus on it (a div, so it is made
+// focusable and announced as a button by hand). `insideButton`: the face is part of a row button of the year list. There
+// the click stops at the face (the row would choose the person), and the face gets no focus and no role: a button
+// inside a button is not allowed, and the keyboard keeps the row; the same portrait opens from the card of the pair.
+function makeZoomable(face, qid, name, insideButton = false) {
+  const label = `${name}: enlarge the portrait`;
+  face.classList.add("face-zoom");
+  face.title = label;
+  face.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openPortrait(qid, name);
+  });
+  if (insideButton) {
+    return;
+  }
+  face.tabIndex = 0;
+  face.setAttribute("role", "button");
+  face.setAttribute("aria-label", label);
+  face.addEventListener("keydown", (event) => {
+    if (ZOOM_KEYS.includes(event.key)) {
+      event.preventDefault();
+      openPortrait(qid, name);
+    }
+  });
+}
+
+function setupPortrait() {
+  document.getElementById("portrait-close").addEventListener("click", () => portraitPanel.close());
+  // A click outside the box lands on the dialog itself (it has no padding, the box fills it): the backdrop. A tap there
+  // closes it too, the natural gesture on a phone.
+  portraitPanel.addEventListener("click", (event) => {
+    if (event.target === portraitPanel) {
+      portraitPanel.close();
+    }
+  });
+  // "Close", Escape and the backdrop all end here.
+  portraitPanel.addEventListener("close", () => {
+    if (portraitResume) {
+      playClock?.(true);
+    }
+  });
+}
+setupPortrait();
 
 // The scene does not wait for the map either: asked at once, so a blocked API shows its notice even when the map never
 // loads; drawn when the map is there. A fetch that never reaches the API throws a TypeError ("NetworkError" in Firefox,
