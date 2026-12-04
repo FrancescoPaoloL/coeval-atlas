@@ -1,0 +1,496 @@
+# Portrait credits
+
+Every portrait in this folder is a thumbnail of a file on Wikimedia Commons, taken from the Wikidata image (P18) of
+the person. The site shows the credit of a portrait next to it; this file lists all of them.
+
+Format: local file: Commons file (link) · author · licence (link).
+
+- `Q101286.jpeg`: [Jacob Ferdinand Voet Portrait of Innocenzo XI Odescalchi.jpeg](<https://commons.wikimedia.org/wiki/File:Jacob_Ferdinand_Voet_Portrait_of_Innocenzo_XI_Odescalchi.jpeg>) · Jacob Ferdinand Voet · Public domain
+- `Q101294.jpg`: [Portrait of Pope Alexander VIII – Roman School of 17th Century – (unframed).jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Alexander_VIII_%E2%80%93_Roman_School_of_17th_Century_%E2%80%93_(unframed).jpg>) · Unidentified painter · Public domain
+- `Q101638.jpg`: [Mary Wollstonecraft by John Opie (c. 1797).jpg](<https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg>) · John Opie · Public domain
+- `Q101698.png`: [Fotoreproductie van Gaetano Donizetti.png](<https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_Gaetano_Donizetti.png>) · Rijksmuseum · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q102490.jpg`: [Evangelista Torricelli by Lorenzo Lippi (circa 1647, Galleria Silvano Lodi & Due).jpg](<https://commons.wikimedia.org/wiki/File:Evangelista_Torricelli_by_Lorenzo_Lippi_(circa_1647,_Galleria_Silvano_Lodi_%26_Due).jpg>) · Lorenzo Lippi · Public domain
+- `Q102513.jpg`: [Beecher-Stowe.jpg](<https://commons.wikimedia.org/wiki/File:Beecher-Stowe.jpg>) · not specified · Public domain
+- `Q102527.jpg`: [Scott of the Antarctic (bw) (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Scott_of_the_Antarctic_(bw)_(cropped).jpg>) · Henry Maull (1829–1914) and John Fox (1832–1907) · Public domain
+- `Q102870.jpg`: [Harriet Tubman (circa 1885).jpg](<https://commons.wikimedia.org/wiki/File:Harriet_Tubman_(circa_1885).jpg>) · Horatio Seymour Squyer · Public domain
+- `Q1035.jpg`: [Charles Darwin portrait.jpg](<https://commons.wikimedia.org/wiki/File:Charles_Darwin_portrait.jpg>) · Herbert Rose Barraud · Public domain
+- `Q104109.jpg`: [Mary Pickford cph.3c17995u.jpg](<https://commons.wikimedia.org/wiki/File:Mary_Pickford_cph.3c17995u.jpg>) · Rufus Porter Moody · Public domain
+- `Q104183.jpg`: [Lillian Gish-edit1.jpg](<https://commons.wikimedia.org/wiki/File:Lillian_Gish-edit1.jpg>) · Bain News Service; Uploaded by Calliopejen; Edited by jjron. · Public domain
+- `Q104190.jpg`: [Retuched Painting of Robert Walpole.jpg](<https://commons.wikimedia.org/wiki/File:Retuched_Painting_of_Robert_Walpole.jpg>) · Jean-Baptiste van Loo · Public domain
+- `Q1043.jpg`: [Carl von Linné.jpg](<https://commons.wikimedia.org/wiki/File:Carl_von_Linn%C3%A9.jpg>) · Alexander Roslin · Public domain
+- `Q104884.jpg`: [Caspar David Friedrich, Selvportræt, 1800, KKSgb5006, Statens Museum for Kunst.jpg](<https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich,_Selvportr%C3%A6t,_1800,_KKSgb5006,_Statens_Museum_for_Kunst.jpg>) · Caspar David Friedrich · Public domain
+- `Q105180.jpg`: [Sojourner Truth 01.jpg](<https://commons.wikimedia.org/wiki/File:Sojourner_Truth_01.jpg>) · Sojourner Truth · Public domain
+- `Q105320.jpg`: [Morisot berthe photo.jpg](<https://commons.wikimedia.org/wiki/File:Morisot_berthe_photo.jpg>) · Unknown author · Public domain
+- `Q10633.jpg`: [Queen Elizabeth the Queen Mother portrait.jpg](<https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_the_Queen_Mother_portrait.jpg>) · Richard Stone · Public domain
+- `Q107288.jpg`: [Liliʻuokalani.jpg](<https://commons.wikimedia.org/wiki/File:Lili%CA%BBuokalani.jpg>) · James J. Williams / Adam Cuerden · Public domain
+- `Q110181.jpg`: [Henrietta Swan Leavitt.jpg](<https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg>) · Unknown author · Public domain
+- `Q112258.jpg`: [Karl Leonhard Reinhold.jpg](<https://commons.wikimedia.org/wiki/File:Karl_Leonhard_Reinhold.jpg>) · The original uploader was Jimaingram at English Wikipedia. · Public domain
+- `Q115525.gif`: [H-B de Saussure.gif](<https://commons.wikimedia.org/wiki/File:H-B_de_Saussure.gif>) · Ambroise Tardieu · Public domain
+- `Q11806.jpg`: [John Adams A18236.jpg](<https://commons.wikimedia.org/wiki/File:John_Adams_A18236.jpg>) · Gilbert Stuart · Public domain
+- `Q11812.jpg`: [Official Presidential portrait of Thomas Jefferson (by Rembrandt Peale, 1800)(cropped).jpg](<https://commons.wikimedia.org/wiki/File:Official_Presidential_portrait_of_Thomas_Jefferson_(by_Rembrandt_Peale,_1800)(cropped).jpg>) · Rembrandt Peale · Public domain
+- `Q11813.jpg`: [James Madison.jpg](<https://commons.wikimedia.org/wiki/File:James_Madison.jpg>) · John Vanderlyn · Public domain
+- `Q11815.jpg`: [James Monroe by Gilbert Stuart c1817.jpg](<https://commons.wikimedia.org/wiki/File:James_Monroe_by_Gilbert_Stuart_c1817.jpg>) · Gilbert Stuart · Public domain
+- `Q11816.jpg`: [John Q. Adams-edit.jpg](<https://commons.wikimedia.org/wiki/File:John_Q._Adams-edit.jpg>) · jklamo Cleaned and enhanced by Julielangford · Public domain
+- `Q11869.jpg`: [William Henry Harrison by James Reid Lambdin, 1835.jpg](<https://commons.wikimedia.org/wiki/File:William_Henry_Harrison_by_James_Reid_Lambdin,_1835.jpg>) · James Lambdin · Public domain
+- `Q11881.jpg`: [WHOportTyler.jpg](<https://commons.wikimedia.org/wiki/File:WHOportTyler.jpg>) · George Peter Alexander Healy · Public domain
+- `Q11887.jpg`: [William Rowan Hamilton painting.jpg](<https://commons.wikimedia.org/wiki/File:William_Rowan_Hamilton_painting.jpg>) · Unknown author · Public domain
+- `Q11891.jpg`: [James K. Polk restored (3x4 cropped).jpg](<https://commons.wikimedia.org/wiki/File:James_K._Polk_restored_(3x4_cropped).jpg>) · James\_Polk.jpg: Brady, Mathew B., 1823 (ca.)-1896, photographer. derivative work: Superwikifan (talk) · Public domain
+- `Q119702.jpg`: [Dahl, Michael - Queen Anne - NPG 6187.jpg](<https://commons.wikimedia.org/wiki/File:Dahl,_Michael_-_Queen_Anne_-_NPG_6187.jpg>) · Michael Dahl · Public domain
+- `Q122382.jpg`: [Henry fuseli por James Northcote 1778.jpg](<https://commons.wikimedia.org/wiki/File:Henry_fuseli_por_James_Northcote_1778.jpg>) · James Northcote · Public domain
+- `Q122392.jpg`: [Jakob Bernoulli.jpg](<https://commons.wikimedia.org/wiki/File:Jakob_Bernoulli.jpg>) · Niklaus Bernoulli (1662-1716) · Public domain
+- `Q122553.jpg`: [Sir Peter Lely (1618-80) - Charles II (1630-1685) - RCIN 405672 - Royal Collection.jpg](<https://commons.wikimedia.org/wiki/File:Sir_Peter_Lely_(1618-80)_-_Charles_II_(1630-1685)_-_RCIN_405672_-_Royal_Collection.jpg>) · Peter Lely · Public domain
+- `Q122701.jpg`: [Sir William Thomson, Baron Kelvin by T. & R. Annan & Sons.jpg](<https://commons.wikimedia.org/wiki/File:Sir_William_Thomson,_Baron_Kelvin_by_T._%26_R._Annan_%26_Sons.jpg>) · T. & R. Annan & Sons; restored by Adam Cuerden\[1\] · Public domain
+- `Q122972.jpg`: [Louis Agassiz H6.jpg](<https://commons.wikimedia.org/wiki/File:Louis_Agassiz_H6.jpg>) · William Shaw Warren · Public domain
+- `Q123041.jpg`: [Marie Eléonore Godefroid - Portrait of Mme de Staël.jpg](<https://commons.wikimedia.org/wiki/File:Marie_El%C3%A9onore_Godefroid_-_Portrait_of_Mme_de_Sta%C3%ABl.jpg>) · After François Gérard / Marie-Éléonore Godefroid · Public domain
+- `Q123053.jpg`: [Zentralbibliothek Zürich - Johanna Spyri - 000006279 2.tif](<https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Johanna_Spyri_-_000006279_2.tif>) · Ganz, Johannes, Fotograf, Schweiz, 1821-1886 · Public domain
+- `Q123057.jpg`: [Augustin-Pyramus de Candolle (1778-1841), botaniste genevois, professeur à l'Académie, recteur de 1830 à 1832.jpg](<https://commons.wikimedia.org/wiki/File:Augustin-Pyramus_de_Candolle_(1778-1841),_botaniste_genevois,_professeur_%C3%A0_l%27Acad%C3%A9mie,_recteur_de_1830_%C3%A0_1832.jpg>) · Joseph Hornung · Public domain
+- `Q123098.jpg`: [Angelika Kauffmann - Self Portrait - 1784.jpg](<https://commons.wikimedia.org/wiki/File:Angelika_Kauffmann_-_Self_Portrait_-_1784.jpg>) · Angelica Kauffmann · Public domain
+- `Q12312.jpg`: [Franklin Pierce.jpg](<https://commons.wikimedia.org/wiki/File:Franklin_Pierce.jpg>) · Mathew Benjamin Brady · Public domain
+- `Q123225.jpg`: [Albrecht von Haller 1736.jpg](<https://commons.wikimedia.org/wiki/File:Albrecht_von_Haller_1736.jpg>) · Johann Rudolf Huber · Public domain
+- `Q12325.jpg`: [James Buchanan (cropped).jpg](<https://commons.wikimedia.org/wiki/File:James_Buchanan_(cropped).jpg>) · From Brady daguerreotype (Mathew Brady) (1822-1896) · Public domain
+- `Q123386.jpg`: [Isabelle Agneta van Tuyll van Serooskerken, by Maurice Quentin de La Tour.jpg](<https://commons.wikimedia.org/wiki/File:Isabelle_Agneta_van_Tuyll_van_Serooskerken,_by_Maurice_Quentin_de_La_Tour.jpg>) · Maurice Quentin de La Tour · Public domain
+- `Q124115.jpg`: [Niels Henrik Abel.jpg](<https://commons.wikimedia.org/wiki/File:Niels_Henrik_Abel.jpg>) · Johan Gørbitz · Public domain
+- `Q124754.jpg`: [Jacques-Louis David 018.jpg](<https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_018.jpg>) · Jacques-Louis David · Public domain
+- `Q126711.jpg`: [Pierre Subleyras Portrait of Benedict XIV 1746. Metropolitan Museum of Art.jpg](<https://commons.wikimedia.org/wiki/File:Pierre_Subleyras_Portrait_of_Benedict_XIV_1746._Metropolitan_Museum_of_Art.jpg>) · Pierre Subleyras · Public domain
+- `Q1268.jpeg`: [Frederic Chopin photo.jpeg](<https://commons.wikimedia.org/wiki/File:Frederic_Chopin_photo.jpeg>) · Louis-Auguste Bisson · Public domain
+- `Q127171.jpg`: [Jean-Honoré Fragonard self-portrait.jpg](<https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_self-portrait.jpg>) · Jean-Honoré Fragonard · Public domain
+- `Q12718.jpg`: [Portrait dAuguste Comte (maison dA. Comte, Paris) (2424895050).jpg](<https://commons.wikimedia.org/wiki/File:Portrait_dAuguste_Comte_(maison_dA._Comte,_Paris)_(2424895050).jpg>) · Jean-Pierre Dalbéra from Paris, France · [CC BY 2.0](<https://creativecommons.org/licenses/by/2.0>)
+- `Q127234.jpg`: [Albert Abraham Michelson2.jpg](<https://commons.wikimedia.org/wiki/File:Albert_Abraham_Michelson2.jpg>) · The original uploader was Bunzil at English Wikipedia. · Public domain
+- `Q127332.png`: [CBRichmond.png](<https://commons.wikimedia.org/wiki/File:CBRichmond.png>) · George Richmond · Public domain
+- `Q127417.jpg`: [MacArthur Manila (cropped2).jpg](<https://commons.wikimedia.org/wiki/File:MacArthur_Manila_(cropped2).jpg>) · Photographer not credited. · Public domain
+- `Q127641.jpg`: [Vitus Bering Reconstruction (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Vitus_Bering_Reconstruction_(cropped).jpg>) · Институт Археологии РАН (Institute of Archaeology in Russian Academy of Sciences) · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q128019.jpg`: [Pompeo Batoni - Ritratto di Papa Pio VI (National Gallery of Ireland).jpg](<https://commons.wikimedia.org/wiki/File:Pompeo_Batoni_-_Ritratto_di_Papa_Pio_VI_(National_Gallery_of_Ireland).jpg>) · Pompeo Batoni · Public domain
+- `Q1290.jpg`: [Blaise Pascal Versailles.JPG](<https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG>) · unknown; a copy of the painting of François II Quesnel, which was made for Gérard Edelinck en 1691\[réf. nécessaire\]. · Public domain
+- `Q129199.jpg`: [Lobachevsky.jpg](<https://commons.wikimedia.org/wiki/File:Lobachevsky.jpg>) · Lev Kryukov · Public domain
+- `Q1294046.jpg`: [James Barry.jpg](<https://commons.wikimedia.org/wiki/File:James_Barry.jpg>) · Unknown author · Public domain
+- `Q129967.jpg`: [Pope Clement XI – Pier Leone Ghezzi (c. 1708).jpg](<https://commons.wikimedia.org/wiki/File:Pope_Clement_XI_%E2%80%93_Pier_Leone_Ghezzi_(c._1708).jpg>) · Pier Leone Ghezzi · Public domain
+- `Q129987.jpg`: [G. Kneller - Willem III (1650-1702), prins van Oranje, koning van Engeland - C252 - Cultural Heritage Agency of the Netherlands Art Collection.jpg](<https://commons.wikimedia.org/wiki/File:G._Kneller_-_Willem_III_(1650-1702),_prins_van_Oranje,_koning_van_Engeland_-_C252_-_Cultural_Heritage_Agency_of_the_Netherlands_Art_Collection.jpg>) · Godfrey Kneller · Public domain
+- `Q130752.jpg`: [Elizabeth of Russia by V.Eriksen.jpg](<https://commons.wikimedia.org/wiki/File:Elizabeth_of_Russia_by_V.Eriksen.jpg>) · Vigilius Eriksen · Public domain
+- `Q130759.jpg`: [Joseph Siffred Duplessis - Christoph Willibald Gluck - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Joseph_Siffred_Duplessis_-_Christoph_Willibald_Gluck_-_Google_Art_Project.jpg>) · Joseph-Siffred Duplessis · Public domain
+- `Q130812.jpg`: [Sir Godfrey Kneller (1646-1723) - Mary II (1662-1694) - RCIN 405674 - Royal Collection.jpg](<https://commons.wikimedia.org/wiki/File:Sir_Godfrey_Kneller_(1646-1723)_-_Mary_II_(1662-1694)_-_RCIN_405674_-_Royal_Collection.jpg>) · Godfrey Kneller · Public domain
+- `Q131117.jpg`: [Maria Montessori (portrait).jpg](<https://commons.wikimedia.org/wiki/File:Maria_Montessori_(portrait).jpg>) · Unknown author · Public domain
+- `Q131333.jpg`: [George Eliot, por François D'Albert Durade.jpg](<https://commons.wikimedia.org/wiki/File:George_Eliot,_por_Fran%C3%A7ois_D%27Albert_Durade.jpg>) · replica by François D’Albert Durade (1804–1886) · Public domain
+- `Q131587.jpg`: [Giovanni Domenico Porta – Ritratto di papa Clemente XIV (c. 1770).jpg](<https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Porta_%E2%80%93_Ritratto_di_papa_Clemente_XIV_(c._1770).jpg>) · Original uploaded by: Museodellacittacquapendente · Public domain
+- `Q131691.jpg`: [Sir Arthur Wellesley, 1st Duke of Wellington.jpg](<https://commons.wikimedia.org/wiki/File:Sir_Arthur_Wellesley,_1st_Duke_of_Wellington.jpg>) · Thomas Lawrence · Public domain
+- `Q131706.jpg`: [Kaiserin Maria Theresia (HRR).jpg](<https://commons.wikimedia.org/wiki/File:Kaiserin_Maria_Theresia_(HRR).jpg>) · Martin van Meytens · Public domain
+- `Q131733.jpg`: [Cavendish Henry signature.jpg](<https://commons.wikimedia.org/wiki/File:Cavendish_Henry_signature.jpg>) · George Wilson · Public domain
+- `Q131761.jpg`: [Sir Humphry Davy, Bt by Thomas Phillips.jpg](<https://commons.wikimedia.org/wiki/File:Sir_Humphry_Davy,_Bt_by_Thomas_Phillips.jpg>) · Thomas Phillips · Public domain
+- `Q132232.jpg`: [Franz Hanfstaengl - Clara Schumann (1857).jpg](<https://commons.wikimedia.org/wiki/File:Franz_Hanfstaengl_-_Clara_Schumann_(1857).jpg>) · Franz Hanfstaengl · Public domain
+- `Q132708.jpg`: [Antonio Zanchi – Papa Innocenzo XII.jpg](<https://commons.wikimedia.org/wiki/File:Antonio_Zanchi_%E2%80%93_Papa_Innocenzo_XII.jpg>) · Antonio Zanchi · Public domain
+- `Q133100.jpg`: [InnocientXIII.jpg](<https://commons.wikimedia.org/wiki/File:InnocientXIII.jpg>) · Possibly Agostino Masucci · Public domain
+- `Q133108.jpg`: [Agostino Masucci – Portrait of Pope Clement XII, seated.jpg](<https://commons.wikimedia.org/wiki/File:Agostino_Masucci_%E2%80%93_Portrait_of_Pope_Clement_XII,_seated.jpg>) · Agostino Masucci · Public domain
+- `Q133121.jpg`: [Anton Raphael Mengs (1728-1779) - Portret van paus Clemens XIII (1758) - Bologna Pinacoteca Nazionale - 26-04-2012 9-53-03.jpg](<https://commons.wikimedia.org/wiki/File:Anton_Raphael_Mengs_(1728-1779)_-_Portret_van_paus_Clemens_XIII_(1758)_-_Bologna_Pinacoteca_Nazionale_-_26-04-2012_9-53-03.jpg>) · Anton Raphael Mengs · Public domain
+- `Q133232.jpg`: [Gabriel Lippmann2.jpg](<https://commons.wikimedia.org/wiki/File:Gabriel_Lippmann2.jpg>) · Nobel Foundation · Public domain
+- `Q1339.png`: [Johann Sebastian Bach.png](<https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.png>) · Elias Gottlob Haussmann · Public domain
+- `Q1340.jpg`: [Onbekend - Antonio Vivaldi - Bologna Museo Internationale e biblioteca della musica di bologna 28-04-2012 9-21-050.jpg](<https://commons.wikimedia.org/wiki/File:Onbekend_-_Antonio_Vivaldi_-_Bologna_Museo_Internationale_e_biblioteca_della_musica_di_bologna_28-04-2012_9-21-050.jpg>) · Unknown author · Public domain
+- `Q1394.jpg`: [Vladímir Lenin (fotografía coloreada).jpg](<https://commons.wikimedia.org/wiki/File:Vlad%C3%ADmir_Lenin_(fotograf%C3%ADa_coloreada).jpg>) · Pavel Zhukov · Public domain
+- `Q14060.jpg`: [Bundesarchiv Bild 183-J16362, Erwin Rommel.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J16362,_Erwin_Rommel.jpg>) · Winkelmann · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q140694.jpg`: [Alexis de Tocqueville (Théodore Chassériau - Versailles).jpg](<https://commons.wikimedia.org/wiki/File:Alexis_de_Tocqueville_(Th%C3%A9odore_Chass%C3%A9riau_-_Versailles).jpg>) · Théodore Chassériau · Public domain
+- `Q14277.jpg`: [William Herschel01.jpg](<https://commons.wikimedia.org/wiki/File:William_Herschel01.jpg>) · Lemuel Francis Abbott · Public domain
+- `Q148475.png`: [Jean-Baptiste-Camille Corot c1850.png](<https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Camille_Corot_c1850.png>) · Victor Lainé · Public domain
+- `Q150575.jpg`: [Frans Luycx 002 - Emperor Ferdinand III.jpg](<https://commons.wikimedia.org/wiki/File:Frans_Luycx_002_-_Emperor_Ferdinand_III.jpg>) · Frans Luycx · Public domain
+- `Q150747.jpg`: [Jacob Merkelbach, Afb 010164033120.jpg](<https://commons.wikimedia.org/wiki/File:Jacob_Merkelbach,_Afb_010164033120.jpg>) · Studio of Jacob Merkelbach · Public domain
+- `Q150782.jpg`: [Isabel da Áustria 1867.jpg](<https://commons.wikimedia.org/wiki/File:Isabel_da_%C3%81ustria_1867.jpg>) · Emil Rabending · Public domain
+- `Q150989.jpg`: [Frédéric Joliot-Curie ArM.jpg](<https://commons.wikimedia.org/wiki/File:Fr%C3%A9d%C3%A9ric_Joliot-Curie_ArM.jpg>) · The original uploader was ABlockedUser at English Wikipedia. (Original text: Post office of the GDR) · Public domain
+- `Q151173.jpg`: [Murat2.jpg](<https://commons.wikimedia.org/wiki/File:Murat2.jpg>) · François Gérard · Public domain
+- `Q151364.jpg`: [Portrett av Vidkun Quisling i sivile klær, ukjent datering (3x4 cropped).jpg](<https://commons.wikimedia.org/wiki/File:Portrett_av_Vidkun_Quisling_i_sivile_kl%C3%A6r,_ukjent_datering_(3x4_cropped).jpg>) · Riksarkivet (National Archives of Norway) from Oslo, Norway · [No restrictions](<https://www.flickr.com/commons/usage/>)
+- `Q151722.png`: [Niels stensen.png](<https://commons.wikimedia.org/wiki/File:Niels_stensen.png>) · Niels\_stensen.jpg: J. P. Trap 1868 derivative work: nagualdesign (talk) · Public domain
+- `Q151759.jpg`: [Schinkel1.jpg](<https://commons.wikimedia.org/wiki/File:Schinkel1.jpg>) · Carl Joseph Begas · Public domain
+- `Q151789.jpg`: [Coronation portrait of Peter III of Russia -1761.JPG](<https://commons.wikimedia.org/wiki/File:Coronation_portrait_of_Peter_III_of_Russia_-1761.JPG>) · Lucas Conrad Pfandzelt · Public domain
+- `Q151874.jpg`: [Anna pavlova -c. 1905.jpg](<https://commons.wikimedia.org/wiki/File:Anna_pavlova_-c._1905.jpg>) · Photography studio of the Imperial Mariinsky Theatre. St. Petersburg, Russian Empire. · Public domain
+- `Q15189.jpg`: [Borovikovskiy PtPavla1GRM.jpg](<https://commons.wikimedia.org/wiki/File:Borovikovskiy_PtPavla1GRM.jpg>) · Vladimir Borovikovsky · Public domain
+- `Q151911.png`: [Jöns Jacob Berzelius from Familj-Journalen1873.png](<https://commons.wikimedia.org/wiki/File:J%C3%B6ns_Jacob_Berzelius_from_Familj-Journalen1873.png>) · unknown · Public domain
+- `Q15193.png`: [Emperor Alexander I of Russia by Alexander Molinari 1813.png](<https://commons.wikimedia.org/wiki/File:Emperor_Alexander_I_of_Russia_by_Alexander_Molinari_1813.png>) · Alexander Molinari · Public domain
+- `Q152094.jpg`: [Alexandra Fyodorovna LOC 01137u.jpg](<https://commons.wikimedia.org/wiki/File:Alexandra_Fyodorovna_LOC_01137u.jpg>) · Boasson and Eggler St. Petersburg Nevsky 24.Bain News Service, publisher · Public domain
+- `Q152260.jpg`: [Alexandra of Denmark02.jpg](<https://commons.wikimedia.org/wiki/File:Alexandra_of_Denmark02.jpg>) · W. & D. Downey · Public domain
+- `Q152306.jpg`: [Mannerheim1940.jpg](<https://commons.wikimedia.org/wiki/File:Mannerheim1940.jpg>) · sa-kuva · Public domain
+- `Q153159.jpg`: [Elias Lönnrot portrait.jpg](<https://commons.wikimedia.org/wiki/File:Elias_L%C3%B6nnrot_portrait.jpg>) · Unknown author · Public domain
+- `Q153185.jpg`: [Gaylussac.jpg](<https://commons.wikimedia.org/wiki/File:Gaylussac.jpg>) · François-Séraphin Delpech · Public domain
+- `Q153232.jpg`: [Jean Le Rond d'Alembert, by French school.jpg](<https://commons.wikimedia.org/wiki/File:Jean_Le_Rond_d%27Alembert,_by_French_school.jpg>) · After Maurice Quentin de La Tour · Public domain
+- `Q153500.jpg`: [Portrait of Field Marshal Johann Josef Wenzel Graf Radetzky von Radetz (by Georg Decker) - Heeresgeschichtliches Museum.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Field_Marshal_Johann_Josef_Wenzel_Graf_Radetzky_von_Radetz_(by_Georg_Decker)_-_Heeresgeschichtliches_Museum.jpg>) · Georg Decker · Public domain
+- `Q154232.jpg`: [Alexander Wassiljewitsch Suworow Petersburg Eremitag.JPG](<https://commons.wikimedia.org/wiki/File:Alexander_Wassiljewitsch_Suworow_Petersburg_Eremitag.JPG>) · Nicolas Sébastien Frosté · Public domain
+- `Q154782.png`: [Chamisso Adelbert von 1781-1838.png](<https://commons.wikimedia.org/wiki/File:Chamisso_Adelbert_von_1781-1838.png>) · unknown · Public domain
+- `Q155786.jpg`: [Dennis Gabor 1971.jpg](<https://commons.wikimedia.org/wiki/File:Dennis_Gabor_1971.jpg>) · Associated Press · Public domain
+- `Q155971.jpg`: [Benedetto XIII.jpg](<https://commons.wikimedia.org/wiki/File:Benedetto_XIII.jpg>) · Unidentified painter · Public domain
+- `Q156205.png`: [Fabricius Johann Christian 1745-1808.png](<https://commons.wikimedia.org/wiki/File:Fabricius_Johann_Christian_1745-1808.png>) · unknown · Public domain
+- `Q157040.jpg`: [Portrait of Lajos Kossuth, 1852.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Lajos_Kossuth,_1852.jpg>) · Southworth & Hawes · Public domain
+- `Q157491.jpg`: [L'impératriceMarie-Louise.jpg](<https://commons.wikimedia.org/wiki/File:L%27imp%C3%A9ratriceMarie-Louise.jpg>) · François Gérard · Public domain
+- `Q1585.jpg`: [Georg Simon Ohm (1789-1854).jpg](<https://commons.wikimedia.org/wiki/File:Georg_Simon_Ohm_(1789-1854).jpg>) · Original: unknown · Public domain
+- `Q158838.jpg`: [Le maréchal de Mac Mahon, duc de Magenta – unframed.jpg](<https://commons.wikimedia.org/wiki/File:Le_mar%C3%A9chal_de_Mac_Mahon,_duc_de_Magenta_%E2%80%93_unframed.jpg>) · Mayer et Pierson · Public domain
+- `Q159542.jpg`: [Jan Evangelista Purkyne 2 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Jan_Evangelista_Purkyne_2_(cropped).jpg>) · Rudolph Hoffmann · Public domain
+- `Q159636.jpg`: [Priestley.jpg](<https://commons.wikimedia.org/wiki/File:Priestley.jpg>) · Ellen Sharples · Public domain
+- `Q160061.jpg`: [Diabelli by Kriehuber.jpg](<https://commons.wikimedia.org/wiki/File:Diabelli_by_Kriehuber.jpg>) · Josef Kriehuber · Public domain
+- `Q160165.jpg`: [Louis Caravaque, Portrait of Empress Anna Ioannovna (1730).jpg](<https://commons.wikimedia.org/wiki/File:Louis_Caravaque,_Portrait_of_Empress_Anna_Ioannovna_(1730).jpg>) · Louis Caravaque · Public domain
+- `Q160187.jpg`: [Rømer, Ole (ur Berømte danske maend).jpg](<https://commons.wikimedia.org/wiki/File:R%C3%B8mer,_Ole_(ur_Ber%C3%B8mte_danske_maend).jpg>) · Jacob Coning · Public domain
+- `Q160270.jpg`: [Portrait of David Ricardo by Thomas Phillips.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_David_Ricardo_by_Thomas_Phillips.jpg>) · Thomas Phillips · Public domain
+- `Q160627.jpg`: [Alfred-Russel-Wallace-c1895.jpg](<https://commons.wikimedia.org/wiki/File:Alfred-Russel-Wallace-c1895.jpg>) · London Stereoscopic and Photographic Company (active 1855-1922) · Public domain
+- `Q160852.jpg`: [William Ewart Gladstone, 1892 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:William_Ewart_Gladstone,_1892_(cropped).jpg>) · Samuel Alexander Walker · Public domain
+- `Q164735.jpg`: [Carl Christian Vogel von Vogelstein - Johan Christian Clausen Dahl.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Christian_Vogel_von_Vogelstein_-_Johan_Christian_Clausen_Dahl.jpg>) · Carl Christian Vogel von Vogelstein · Public domain
+- `Q165557.jpg`: [Robert Edward Lee.jpg](<https://commons.wikimedia.org/wiki/File:Robert_Edward_Lee.jpg>) · Julian Vannerson · Public domain
+- `Q16571.jpg`: [Justus von Liebig. Stipple engraving. Wellcome V0003559.jpg](<https://commons.wikimedia.org/wiki/File:Justus_von_Liebig._Stipple_engraving._Wellcome_V0003559.jpg>) · unknown · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0>)
+- `Q166056.jpg`: [Cardinal Mazarin (Pierre Mignard).jpg](<https://commons.wikimedia.org/wiki/File:Cardinal_Mazarin_(Pierre_Mignard).jpg>) · Pierre Mignard I · Public domain
+- `Q171480.jpg`: [Baron François Gérard - Joséphine in coronation costume - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Baron_Fran%C3%A7ois_G%C3%A9rard_-_Jos%C3%A9phine_in_coronation_costume_-_Google_Art_Project.jpg>) · Baron François Gérard (1770 - 1837) – Painter (French) Born in Rome. Died in Paris. Details on Google Art Project · Public domain
+- `Q171969.jpg`: [Georges Cuvier 3.jpg](<https://commons.wikimedia.org/wiki/File:Georges_Cuvier_3.jpg>) · François-André Vincent · Public domain
+- `Q173223.jpg`: [1914 Mary Cassatt.jpg](<https://commons.wikimedia.org/wiki/File:1914_Mary_Cassatt.jpg>) · Unknown author · Public domain
+- `Q173540.jpg`: [Margaret Mitchell NYWTS (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Margaret_Mitchell_NYWTS_(cropped).jpg>) · New York World-Telegram and the Sun staff photographer: Aumuller, Al, photographer. · Public domain
+- `Q178823.jpg`: [Forslund, Linnaeus filius.jpg](<https://commons.wikimedia.org/wiki/File:Forslund,_Linnaeus_filius.jpg>) · Jonas Forsslund (1754–1809) · Public domain
+- `Q179558.jpg`: [Alexandra Kollontai 1946.jpg](<https://commons.wikimedia.org/wiki/File:Alexandra_Kollontai_1946.jpg>) · Unknown (Sovfoto) · Public domain
+- `Q179858.jpg`: [Urho-Kekkonen-1977-c.jpg](<https://commons.wikimedia.org/wiki/File:Urho-Kekkonen-1977-c.jpg>) · AnonymousUnknown author / Kuvasiskot studio · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0>)
+- `Q180932.jpg`: [Boucher par Gustav Lundberg 1741.jpg](<https://commons.wikimedia.org/wiki/File:Boucher_par_Gustav_Lundberg_1741.jpg>) · Gustaf Lundberg · Public domain
+- `Q180989.jpg`: [ADDAMS, JANE 21664v (cropped2).jpg](<https://commons.wikimedia.org/wiki/File:ADDAMS,_JANE_21664v_(cropped2).jpg>) · Harris Ewing, publisher · Public domain
+- `Q181715.jpg`: [Teresa-de-Lisieux.jpg](<https://commons.wikimedia.org/wiki/File:Teresa-de-Lisieux.jpg>) · Céline Martin · Public domain
+- `Q181995.jpg`: [Adolphe Sax 1860s.jpg](<https://commons.wikimedia.org/wiki/File:Adolphe_Sax_1860s.jpg>) · Unknown author · Public domain
+- `Q182260.jpg`: [JeanneCalmentaged40.jpg](<https://commons.wikimedia.org/wiki/File:JeanneCalmentaged40.jpg>) · Gustave Ouvière · Public domain
+- `Q182664.jpg`: [Giovanni Antonio Canal.jpg](<https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal.jpg>) · Antonio Visentini · Public domain
+- `Q182730.jpg`: [Morten Thrane Brunnich.jpg](<https://commons.wikimedia.org/wiki/File:Morten_Thrane_Brunnich.jpg>) · Jens Juel · Public domain
+- `Q182804.jpg`: [Karen Blixen cropped from larger original (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Karen_Blixen_cropped_from_larger_original_(cropped).jpg>) · By SAS Scandinavian Airlines (http://images.flysas.com) \[Public domain\], via Wikimedia Commons · Public domain
+- `Q183085.jpg`: [Isabel de Borbón y Borbón-Dos Sicilias.jpg](<https://commons.wikimedia.org/wiki/File:Isabel_de_Borb%C3%B3n_y_Borb%C3%B3n-Dos_Sicilias.jpg>) · Jean Laurent · Public domain
+- `Q183221.jpg`: [(Treviso) The painter Antoine Watteau by Rosalba Carriera - Museo civico di Santa Caterina.jpg](<https://commons.wikimedia.org/wiki/File:(Treviso)_The_painter_Antoine_Watteau_by_Rosalba_Carriera_-_Museo_civico_di_Santa_Caterina.jpg>) · Rosalba Carriera · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q183579.jpg`: [Kaiser Ferdinand I.jpg](<https://commons.wikimedia.org/wiki/File:Kaiser_Ferdinand_I.jpg>) · Eduard Edlinger · Public domain
+- `Q184212.jpg`: [Horace Vernet, Jean-Louis-André-Théodore Gericault, probably 1822 or 1823, 1998.84, MET.jpg](<https://commons.wikimedia.org/wiki/File:Horace_Vernet,_Jean-Louis-Andr%C3%A9-Th%C3%A9odore_Gericault,_probably_1822_or_1823,_1998.84,_MET.jpg>) · Horace Vernet · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q184366.jpg`: [T.H.Huxley(Woodburytype).jpg](<https://commons.wikimedia.org/wiki/File:T.H.Huxley(Woodburytype).jpg>) · Lock & Whitfield · Public domain
+- `Q184535.jpg`: [Sofja Wassiljewna Kowalewskaja 1.jpg](<https://commons.wikimedia.org/wiki/File:Sofja_Wassiljewna_Kowalewskaja_1.jpg>) · Unknown author · Public domain
+- `Q18456.jpg`: [Bertha von Suttner nobel.jpg](<https://commons.wikimedia.org/wiki/File:Bertha_von_Suttner_nobel.jpg>) · Unknown author · Public domain
+- `Q184735.jpg`: [BBolzano.jpg](<https://commons.wikimedia.org/wiki/File:BBolzano.jpg>) · Unknown author · Public domain
+- `Q185696.jpg`: [Louisa May Alcott, c. 1870 - Warren's Portraits, Boston.jpg](<https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren%27s_Portraits,_Boston.jpg>) · Adam Cuerden · Public domain
+- `Q185718.jpg`: [Kolchak07.jpg](<https://commons.wikimedia.org/wiki/File:Kolchak07.jpg>) · unknown · Public domain
+- `Q185832.jpg`: [Emanuel Swedenborg, 1688-1772, ämbetsman (Per Krafft d.ä.) - Nationalmuseum - 15710.tif](<https://commons.wikimedia.org/wiki/File:Emanuel_Swedenborg,_1688-1772,_%C3%A4mbetsman_(Per_Krafft_d.%C3%A4.)_-_Nationalmuseum_-_15710.tif>) · Attributed to Per Krafft the Elder · Public domain
+- `Q186202.jpg`: [Tiepolo, Giovanni Battista - Fresken Treppenhaus des Würzburger Residenzschlosses, Szenen zur Apotheose des Fürstbischofs, Detail Giovanni Battista Tiepolo - 1750-1753.jpg](<https://commons.wikimedia.org/wiki/File:Tiepolo,_Giovanni_Battista_-_Fresken_Treppenhaus_des_W%C3%BCrzburger_Residenzschlosses,_Szenen_zur_Apotheose_des_F%C3%BCrstbischofs,_Detail_Giovanni_Battista_Tiepolo_-_1750-1753.jpg>) · Giovanni Battista Tiepolo · Public domain
+- `Q186203.jpg`: [Lazarev MP by Schwede rectangle.jpg](<https://commons.wikimedia.org/wiki/File:Lazarev_MP_by_Schwede_rectangle.jpg>) · Robert Schwede · Public domain
+- `Q186652.jpg`: [Gilbert du Motier Marquis de Lafayette.jpg](<https://commons.wikimedia.org/wiki/File:Gilbert_du_Motier_Marquis_de_Lafayette.jpg>) · Joseph-Désiré Court · Public domain
+- `Q188385.jpg`: [Gertrude Stein 1934 (facecrop).jpg](<https://commons.wikimedia.org/wiki/File:Gertrude_Stein_1934_(facecrop).jpg>) · Carl Van Vechten · Public domain
+- `Q188526.jpg`: [Марина Цветаева (1925) (cropped).jpg](<https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_%D0%A6%D0%B2%D0%B5%D1%82%D0%B0%D0%B5%D0%B2%D0%B0_(1925)_(cropped).jpg>) · Pierre Choumoff · Public domain
+- `Q188936.jpg`: [William Tecumseh Sherman.jpg](<https://commons.wikimedia.org/wiki/File:William_Tecumseh_Sherman.jpg>) · Mathew Benjamin Brady · Public domain
+- `Q188965.jpg`: [Jeanne-Antoinette Poisson, Marquise de Pompadour (1721-1764), by François-Hubert Drouais.jpg](<https://commons.wikimedia.org/wiki/File:Jeanne-Antoinette_Poisson,_Marquise_de_Pompadour_(1721-1764),_by_Fran%C3%A7ois-Hubert_Drouais.jpg>) · François-Hubert Drouais · Public domain
+- `Q191789.jpg`: [Martha Washington.jpg](<https://commons.wikimedia.org/wiki/File:Martha_Washington.jpg>) · unknown · Public domain
+- `Q192062.jpg`: [Autorretrato de Murillo.jpg](<https://commons.wikimedia.org/wiki/File:Autorretrato_de_Murillo.jpg>) · Bartolomé Esteban Murillo · Public domain
+- `Q192069.jpg`: [Enid Blyton c. 1923.jpg](<https://commons.wikimedia.org/wiki/File:Enid_Blyton_c._1923.jpg>) · Unknown author · Public domain
+- `Q192245.jpg`: [SB Anthony from WoC.jpg](<https://commons.wikimedia.org/wiki/File:SB_Anthony_from_WoC.jpg>) · Unknown author · Public domain
+- `Q200392.jpg`: [Maria Gaetana Agnesi.jpg](<https://commons.wikimedia.org/wiki/File:Maria_Gaetana_Agnesi.jpg>) · Unknown author · Public domain
+- `Q202049.jpg`: [Auguste Beernaert(03).jpg](<https://commons.wikimedia.org/wiki/File:Auguste_Beernaert(03).jpg>) · Unknown author · Public domain
+- `Q202878.jpg`: [Mae West - 1936.jpg](<https://commons.wikimedia.org/wiki/File:Mae_West_-_1936.jpg>) · Paramount Pictures · Public domain
+- `Q203036.jpg`: [Rafael Riego.jpg](<https://commons.wikimedia.org/wiki/File:Rafael_Riego.jpg>) · Unknown author · Public domain
+- `Q204733.jpg`: [Gerty Theresa Cori.jpg](<https://commons.wikimedia.org/wiki/File:Gerty_Theresa_Cori.jpg>) · National Library of Medicine, Images from the History of Medicine, B05353 · Public domain
+- `Q205863.jpg`: [1670 Jan Havicksz. Steen - zelfportret.jpg](<https://commons.wikimedia.org/wiki/File:1670_Jan_Havicksz._Steen_-_zelfportret.jpg>) · Jan Steen · Public domain
+- `Q206191.jpg`: [Abigail Adams.jpg](<https://commons.wikimedia.org/wiki/File:Abigail_Adams.jpg>) · Benjamin Blyth · Public domain
+- `Q206972.jpg`: [Marie-Olympe-de-Gouges.jpg](<https://commons.wikimedia.org/wiki/File:Marie-Olympe-de-Gouges.jpg>) · Alexander Kucharsky · Public domain
+- `Q20721.jpg`: [Jean-Auguste-Dominique Ingres - Luigi Cherubini - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Luigi_Cherubini_-_Google_Art_Project.jpg>) · Jean-Auguste-Dominique Ingres · Public domain
+- `Q209417.jpg`: [Vincenzo Laviosa - Duke and Duchess of Windsor - Google Art Project (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Vincenzo_Laviosa_-_Duke_and_Duchess_of_Windsor_-_Google_Art_Project_(cropped).jpg>) · Attributed to Angelo Laviosa / Formerly attributed to Vincenzo Laviosa · Public domain
+- `Q211519.jpg`: [Emmeline Pankhurst, seated (1913).jpg](<https://commons.wikimedia.org/wiki/File:Emmeline_Pankhurst,_seated_(1913).jpg>) · Adam Cuerden · Public domain
+- `Q213163.jpg`: [Self-portrait in a Straw Hat by Elisabeth-Louise Vigée-Lebrun.jpg](<https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun.jpg>) · Élisabeth Louise Vigée Le Brun · Public domain
+- `Q213302.jpg`: [Helen Hayes 1949.jpg](<https://commons.wikimedia.org/wiki/File:Helen_Hayes_1949.jpg>) · CBS Radio · Public domain
+- `Q213351.jpg`: [Portret van bioloog Lazzaro Spallanzani, RP-P-1909-5206 (cropped) (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Portret_van_bioloog_Lazzaro_Spallanzani,_RP-P-1909-5206_(cropped)_(cropped).jpg>) · Rijksmuseum · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q213518.jpg`: [Blackbeard the Pirate.jpg](<https://commons.wikimedia.org/wiki/File:Blackbeard_the_Pirate.jpg>) · Engraved by Benjamin Cole\[1\] (1695–1766) · Public domain
+- `Q213570.jpg`: [Forster.jpg](<https://commons.wikimedia.org/wiki/File:Forster.jpg>) · Halle Berh · Public domain
+- `Q214565.jpg`: [Beatrix Potter by King cropped.jpg](<https://commons.wikimedia.org/wiki/File:Beatrix_Potter_by_King_cropped.jpg>) · Charles G.Y. King (1854-1937) · Public domain
+- `Q215139.jpg`: [EmilyGreeneBalch.jpg](<https://commons.wikimedia.org/wiki/File:EmilyGreeneBalch.jpg>) · Unknown author · Public domain
+- `Q215637.jpg`: [Nadezhda Krupskaya portrait.JPG](<https://commons.wikimedia.org/wiki/File:Nadezhda_Krupskaya_portrait.JPG>) · Unknown author · Public domain
+- `Q215786.jpg`: [EJ Smith2.jpg](<https://commons.wikimedia.org/wiki/File:EJ_Smith2.jpg>) · EJ\_Smith.jpg: unknown derivative work: Materialscientist (talk) · Public domain
+- `Q216092.jpg`: [Louise Michel, grayscale.jpg](<https://commons.wikimedia.org/wiki/File:Louise_Michel,_grayscale.jpg>) · Unknown author · Public domain
+- `Q217119.jpg`: [George Everest - Maull & Polyblank.jpg](<https://commons.wikimedia.org/wiki/File:George_Everest_-_Maull_%26_Polyblank.jpg>) · Maull & Polyblank · Public domain
+- `Q217645.jpg`: [Adm Chester Nimitz-1942.jpg](<https://commons.wikimedia.org/wiki/File:Adm_Chester_Nimitz-1942.jpg>) · USN · Public domain
+- `Q217722.jpg`: [Ragnar Granit2.jpg](<https://commons.wikimedia.org/wiki/File:Ragnar_Granit2.jpg>) · Unknown author · Public domain
+- `Q218679.jpg`: [Colette - photo.jpg](<https://commons.wikimedia.org/wiki/File:Colette_-_photo.jpg>) · Henri Manuel · Public domain
+- `Q220480.jpg`: [Hurston, Zora Neale 4 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Hurston,_Zora_Neale_4_(cropped).jpg>) · Carl Van Vechten · Public domain
+- `Q220550.jpg`: [Jan Vilímek - Jan Kollár.jpg](<https://commons.wikimedia.org/wiki/File:Jan_Vil%C3%ADmek_-_Jan_Koll%C3%A1r.jpg>) · Jan Vilímek · Public domain
+- `Q223723.jpg`: [Cesare Beccaria.jpg](<https://commons.wikimedia.org/wiki/File:Cesare_Beccaria.jpg>) · Eliseo Sala · Public domain
+- `Q223725.jpg`: [Autoritratto a 57 anni by Francesco Hayez.jpg](<https://commons.wikimedia.org/wiki/File:Autoritratto_a_57_anni_by_Francesco_Hayez.jpg>) · Francesco Hayez · Public domain
+- `Q223797.jpg`: [Alexander Selkirk Statue.jpg](<https://commons.wikimedia.org/wiki/File:Alexander_Selkirk_Statue.jpg>) · SylviaStanley · [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0>)
+- `Q228494.jpg`: [ElizabethBarrettBrowning.jpg](<https://commons.wikimedia.org/wiki/File:ElizabethBarrettBrowning.jpg>) · unknown · Public domain
+- `Q228822.jpg`: [Ruth Benedict.jpg](<https://commons.wikimedia.org/wiki/File:Ruth_Benedict.jpg>) · World Telegram staff photographer · Public domain
+- `Q228904.jpg`: [Studio publicity Hattie McDaniel.jpg](<https://commons.wikimedia.org/wiki/File:Studio_publicity_Hattie_McDaniel.jpg>) · Unknown author · Public domain
+- `Q229226.jpg`: [Elizabeth Gaskell.jpg](<https://commons.wikimedia.org/wiki/File:Elizabeth_Gaskell.jpg>) · George Richmond · Public domain
+- `Q229232.jpg`: [Gloria Swanson 1941.jpg](<https://commons.wikimedia.org/wiki/File:Gloria_Swanson_1941.jpg>) · RKO Studio · Public domain
+- `Q229264.jpg`: [François Hubert Drouais - Portrait of Buffon.jpg](<https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Hubert_Drouais_-_Portrait_of_Buffon.jpg>) · François-Hubert Drouais · Public domain
+- `Q229480.jpg`: [Willa Cather ca. 1912 wearing necklace from Sarah Orne Jewett (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Willa_Cather_ca._1912_wearing_necklace_from_Sarah_Orne_Jewett_(cropped).jpg>) · Photographer: Aime Dupont Studio, New York · Public domain
+- `Q230299.jpg`: [Nellie Bly 2.jpg](<https://commons.wikimedia.org/wiki/File:Nellie_Bly_2.jpg>) · H. J. Myers, photographer · Public domain
+- `Q230650.jpg`: [Annie Jump Cannon 1922 Portrait.jpg](<https://commons.wikimedia.org/wiki/File:Annie_Jump_Cannon_1922_Portrait.jpg>) · New York World-Telegram and the Sun Newspaper · Public domain
+- `Q231549.jpg`: [Female pirate Anne Bonny.jpg](<https://commons.wikimedia.org/wiki/File:Female_pirate_Anne_Bonny.jpg>) · Unknown author · Public domain
+- `Q231886.jpg`: [Peter Lely - Aphra Behn - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Peter_Lely_-_Aphra_Behn_-_Google_Art_Project.jpg>) · Peter Lely · Public domain
+- `Q232404.jpg`: [Astanielsen portræt, ca. 1910.tif](<https://commons.wikimedia.org/wiki/File:Astanielsen_portr%C3%A6t,_ca._1910.tif>) · Unknown author · Public domain
+- `Q232423.jpg`: [Self-portrait by Judith Leyster.jpg](<https://commons.wikimedia.org/wiki/File:Self-portrait_by_Judith_Leyster.jpg>) · Judith Leyster · Public domain
+- `Q232583.jpg`: [Marcello Malpighi large.jpg](<https://commons.wikimedia.org/wiki/File:Marcello_Malpighi_large.jpg>) · User Magnus Manske on en.wikipedia · Public domain
+- `Q23380.jpg`: [Ingres, Self-portrait.jpg](<https://commons.wikimedia.org/wiki/File:Ingres,_Self-portrait.jpg>) · Jean-Auguste-Dominique Ingres · Public domain
+- `Q234385.jpg`: [Portrait of Rachel Ruysch by Godfried Schalcken.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Rachel_Ruysch_by_Godfried_Schalcken.jpg>) · Godfried Schalcken · Public domain
+- `Q234572.jpg`: [Elizabeth Blackwell NLM 02.jpg](<https://commons.wikimedia.org/wiki/File:Elizabeth_Blackwell_NLM_02.jpg>) · Unknown artist · Public domain
+- `Q236596.jpg`: [Christina Rossetti 4.jpg](<https://commons.wikimedia.org/wiki/File:Christina_Rossetti_4.jpg>) · Dante Gabriel Rossetti · Public domain
+- `Q237726.jpg`: [Rosalba Carriera Self-portrait.jpg](<https://commons.wikimedia.org/wiki/File:Rosalba_Carriera_Self-portrait.jpg>) · Rosalba Carriera · Public domain
+- `Q23810.jpg`: [AlfredNobel2.jpg](<https://commons.wikimedia.org/wiki/File:AlfredNobel2.jpg>) · Unknown author · Public domain
+- `Q238955.jpg`: [Dolores002.jpg](<https://commons.wikimedia.org/wiki/File:Dolores002.jpg>) · Nemo · [CC BY-SA 3.0](<http://creativecommons.org/licenses/by-sa/3.0/>)
+- `Q238960.jpg`: [Sacagawea Detail Lewis & Clark at Three Forks (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Sacagawea_Detail_Lewis_%26_Clark_at_Three_Forks_(cropped).jpg>) · Edgar Samuel Paxson · Public domain
+- `Q25328.jpg`: [Gaudí (1878).jpg](<https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_(1878).jpg>) · Pau Audouard Deglaire · Public domain
+- `Q253282.jpg`: [Marie Dressler - 1930.jpg](<https://commons.wikimedia.org/wiki/File:Marie_Dressler_-_1930.jpg>) · MGM · Public domain
+- `Q254.jpg`: [Wolfgang-amadeus-mozart 1.jpg](<https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg>) · Barbara Krafft · Public domain
+- `Q255.jpg`: [Beethoven.jpg](<https://commons.wikimedia.org/wiki/File:Beethoven.jpg>) · Joseph Karl Stieler · Public domain
+- `Q25820.jpg`: [Thomas Young by Briggs.jpg](<https://commons.wikimedia.org/wiki/File:Thomas_Young_by_Briggs.jpg>) · Henry Perronet Briggs · Public domain
+- `Q260.jpg`: [Leon Cogniet - Jean-Francois Champollion.jpg](<https://commons.wikimedia.org/wiki/File:Leon_Cogniet_-_Jean-Francois_Champollion.jpg>) · Léon Cogniet · Public domain
+- `Q2667.jpg`: [Paul von Hindenburg in 1933.jpg](<https://commons.wikimedia.org/wiki/File:Paul_von_Hindenburg_in_1933.jpg>) · Codexbox1 · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q2677.jpg`: [Kaiser Wilhelm II of Germany - 1902.jpg](<https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902.jpg>) · Studio of Thomas Heinrich Voigt · Public domain
+- `Q270707.jpg`: [Young Dorothy Parker.jpg](<https://commons.wikimedia.org/wiki/File:Young_Dorothy_Parker.jpg>) · Unknown author · Public domain
+- `Q272119.png`: [Etienne Bonnot de Condillac by Pierre-Michel Alix after Giuseppe Baldrighi.png](<https://commons.wikimedia.org/wiki/File:Etienne_Bonnot_de_Condillac_by_Pierre-Michel_Alix_after_Giuseppe_Baldrighi.png>) · Pierre-Michel Alix / After Giuseppe Baldrighi · Public domain
+- `Q273034.jpg`: [LMM signed photo.jpg](<https://commons.wikimedia.org/wiki/File:LMM_signed_photo.jpg>) · Unknown author · Public domain
+- `Q276028.jpg`: [Frances Burnett.jpg](<https://commons.wikimedia.org/wiki/File:Frances_Burnett.jpg>) · Herbert Rose Barraud (1845-1896) · Public domain
+- `Q276032.jpg`: [Edith Newbold Jones Wharton (cropped 03).jpg](<https://commons.wikimedia.org/wiki/File:Edith_Newbold_Jones_Wharton_(cropped_03).jpg>) · E. F. Cooper, Newport, Rhode Island · Public domain
+- `Q27684.jpg`: [Peter Forsskaal year1760.jpg](<https://commons.wikimedia.org/wiki/File:Peter_Forsskaal_year1760.jpg>) · unknown · Public domain
+- `Q283121.jpg`: [Portrait of Josef Dobrovský.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Josef_Dobrovsk%C3%BD.jpg>) · František Tkadlík · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q285514.jpg`: [Margaret Sanger talks about birth control, Los Angeles, 1936.jpg](<https://commons.wikimedia.org/wiki/File:Margaret_Sanger_talks_about_birth_control,_Los_Angeles,_1936.jpg>) · Los Angeles Times, restored by Adam Cuerden · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0>)
+- `Q29193.jpg`: [Dirichlet.jpg](<https://commons.wikimedia.org/wiki/File:Dirichlet.jpg>) · Unknown author · Public domain
+- `Q296.jpg`: [Claude Monet 1899 Nadar crop.jpg](<https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg>) · Nadar · Public domain
+- `Q298156.jpg`: [Cavelier de la salle.jpg](<https://commons.wikimedia.org/wiki/File:Cavelier_de_la_salle.jpg>) · Charles André Waltner (1846-1925) · Public domain
+- `Q30693.jpg`: [Clausius.jpg](<https://commons.wikimedia.org/wiki/File:Clausius.jpg>) · Unknown · Public domain
+- `Q30755.jpg`: [Auguste Rodin fotografato da Nadar nel 1891.jpg](<https://commons.wikimedia.org/wiki/File:Auguste_Rodin_fotografato_da_Nadar_nel_1891.jpg>) · Nadar · Public domain
+- `Q30875.jpg`: [Oscar Wilde by Napoleon Sarony. Three-quarter-length photograph, seated.jpg](<https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated.jpg>) · Napoleon Sarony / Adam Cuerden · Public domain
+- `Q310213.jpg`: [Anton Graff Selbstbildnis.jpg](<https://commons.wikimedia.org/wiki/File:Anton_Graff_Selbstbildnis.jpg>) · Anton Graff · Public domain
+- `Q311187.jpg`: [Francesco Redi, founder of experimental biology.jpg](<https://commons.wikimedia.org/wiki/File:Francesco_Redi,_founder_of_experimental_biology.jpg>) · Jacob Ferdinand Voet · Public domain
+- `Q311387.jpg`: [Anton Reicha (portrait attributed to Eleonore Anne Steuben).jpg](<https://commons.wikimedia.org/wiki/File:Anton_Reicha_(portrait_attributed_to_Eleonore_Anne_Steuben).jpg>) · Éléonore Anne de Steuben · Public domain
+- `Q311604.jpg`: [George Mallory.jpg](<https://commons.wikimedia.org/wiki/File:George_Mallory.jpg>) · Sandy Wollaston · Public domain
+- `Q313093.jpg`: [Herman Boerhaave, by Cornelis Troost.jpg](<https://commons.wikimedia.org/wiki/File:Herman_Boerhaave,_by_Cornelis_Troost.jpg>) · Cornelis Troost · Public domain
+- `Q313430.png`: [Bartholomew Roberts.png](<https://commons.wikimedia.org/wiki/File:Bartholomew_Roberts.png>) · unknown · Public domain
+- `Q313974.jpg`: [Josef Mysliveček – Jan Vilímek – České album (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Josef_Myslive%C4%8Dek_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album_(cropped).jpg>) · Jan Vilímek (1860–1938) · Public domain
+- `Q314164.jpg`: [Johann Georg Albrechtsberger.jpg](<https://commons.wikimedia.org/wiki/File:Johann_Georg_Albrechtsberger.jpg>) · Leopold Kupelwieser · Public domain
+- `Q314814.jpg`: [Philippe de Champaigne.jpg](<https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne.jpg>) · After Philippe de Champaigne · Public domain
+- `Q314889.jpg`: [Portrait of a 19-year-old man, possibly a self portrait, attributed to Pieter de Hooch.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_a_19-year-old_man,_possibly_a_self_portrait,_attributed_to_Pieter_de_Hooch.jpg>) · Attributed to Pieter de Hooch · Public domain
+- `Q31621.jpg`: [Portret van Coenraad Jacob Temminck, directeur van het Rijksmuseumvan natuurlijke Historie BN 1380, BN 320.jpg](<https://commons.wikimedia.org/wiki/File:Portret_van_Coenraad_Jacob_Temminck,_directeur_van_het_Rijksmuseumvan_natuurlijke_Historie_BN_1380,_BN_320.jpg>) · Springer, Leendert (1789-1871); Kruseman, Jan Adam · Public domain
+- `Q316307.jpg`: [Pietro Labruzzi portrait of Giovanni Battista Piranesi.jpg](<https://commons.wikimedia.org/wiki/File:Pietro_Labruzzi_portrait_of_Giovanni_Battista_Piranesi.jpg>) · Pietro Labruzzi · Public domain
+- `Q319386.jpg`: [Dokuchaev 1888.jpg](<https://commons.wikimedia.org/wiki/File:Dokuchaev_1888.jpg>) · Constantin Shapiro · Public domain
+- `Q319854.jpg`: [Der Maler Nicolai A. Abildgaard (1772, Jens Juel).jpg](<https://commons.wikimedia.org/wiki/File:Der_Maler_Nicolai_A._Abildgaard_(1772,_Jens_Juel).jpg>) · Jens Juel · Public domain
+- `Q321261.jpg`: [Otto Sverdrup - F. Nansen.jpg](<https://commons.wikimedia.org/wiki/File:Otto_Sverdrup_-_F._Nansen.jpg>) · Fridtjof Nansen (Norway 1861-1930) · Public domain
+- `Q321275.jpg`: [Sigurðsson by Þorláksson.jpg](<https://commons.wikimedia.org/wiki/File:Sigur%C3%B0sson_by_%C3%9Eorl%C3%A1ksson.jpg>) · Þórarinn B. Þorláksson · Public domain
+- `Q331893.jpg`: [N-f-s-grundtvig-portræt.jpg](<https://commons.wikimedia.org/wiki/File:N-f-s-grundtvig-portr%C3%A6t.jpg>) · Christian Albrecht Jensen · Public domain
+- `Q333210.jpg`: [RU060 09.jpg](<https://commons.wikimedia.org/wiki/File:RU060_09.jpg>) · Stamp issuing authority - MARKA Publishing & Trading Centre. Printer - Association GOZNAK of the Ministry of Finance of the Russian Federation · Public domain
+- `Q33477.jpg`: [Autoportrait - Eugène Delacroix - Musée du Louvre Peintures RF 25.jpg](<https://commons.wikimedia.org/wiki/File:Autoportrait_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_25.jpg>) · Eugène Delacroix · Public domain
+- `Q335022.jpg`: [Portrait of David Teniers.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_David_Teniers.jpg>) · Philip Fruytiers · Public domain
+- `Q3355.jpg`: [Amelia Earhart 1935.jpg](<https://commons.wikimedia.org/wiki/File:Amelia_Earhart_1935.jpg>) · NBC Photo-NBC Radio · Public domain
+- `Q33550.jpg`: [Friedrich der Große (1781 or 1786) - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Friedrich_der_Gro%C3%9Fe_(1781_or_1786)_-_Google_Art_Project.jpg>) · Anton Graff · Public domain
+- `Q336794.jpg`: [Jan Swammerdam.jpg](<https://commons.wikimedia.org/wiki/File:Jan_Swammerdam.jpg>) · The original uploader was DALIBRI at German Wikipedia. · Public domain
+- `Q34286.jpg`: [Alexander Graham Bell by Harris & Ewing.jpg](<https://commons.wikimedia.org/wiki/File:Alexander_Graham_Bell_by_Harris_%26_Ewing.jpg>) · Harris & Ewing · Public domain
+- `Q34296.jpg`: [President Woodrow Wilson Harris & Ewing (3x4 cropped b).jpg](<https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_(3x4_cropped_b).jpg>) · Harris & Ewing, photographer · Public domain
+- `Q343065.jpg`: [James Weddell.jpg](<https://commons.wikimedia.org/wiki/File:James_Weddell.jpg>) · Unknown author · Public domain
+- `Q345654.jpg`: [Agardh 1853.jpg](<https://commons.wikimedia.org/wiki/File:Agardh_1853.jpg>) · Maria Röhl (1801-1875) · Public domain
+- `Q34597.jpg`: [James Abram Garfield, photo portrait seated.jpg](<https://commons.wikimedia.org/wiki/File:James_Abram_Garfield,_photo_portrait_seated.jpg>) · Unknown; part of Brady-Handy Photograph Collection. · Public domain
+- `Q34787.jpg`: [Friedrich Engels portrait (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Friedrich_Engels_portrait_(cropped).jpg>) · William Hall (1826–ca. 1898) (cropped and sepia tone removed) · Public domain
+- `Q347903.jpg`: [Västgöta nation portr Adam Afzelius NH s 120.jpg](<https://commons.wikimedia.org/wiki/File:V%C3%A4stg%C3%B6ta_nation_portr_Adam_Afzelius_NH_s_120.jpg>) · Carl Frederik von Breda · Public domain
+- `Q34969.jpg`: [Joseph Siffrein Duplessis - Benjamin Franklin - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg>) · Joseph-Siffred Duplessis · Public domain
+- `Q350198.jpg`: [Olaus Rudbeck Sr (portrait by Martin Mijtens Sr, 1696).jpg](<https://commons.wikimedia.org/wiki/File:Olaus_Rudbeck_Sr_(portrait_by_Martin_Mijtens_Sr,_1696).jpg>) · Martin Mytens · Public domain
+- `Q35064.jpg`: [Agatha Christie in Nederland (detectiveschrijfster), bij aankomst op Schiphol me, Bestanddeelnr 916-8898 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Agatha_Christie_in_Nederland_(detectiveschrijfster),_bij_aankomst_op_Schiphol_me,_Bestanddeelnr_916-8898_(cropped).jpg>) · Joop van Bilsen for Anefo · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q35149.jpg`: [Wilhelm Conrad Röntgen (1888-1900), 88374 p.jpg](<https://commons.wikimedia.org/wiki/File:Wilhelm_Conrad_R%C3%B6ntgen_(1888-1900),_88374_p.jpg>) · Erwin Hanfstaengl · Public domain
+- `Q35171.jpg`: [Grover Cleveland - NARA - 518139 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Grover_Cleveland_-_NARA_-_518139_(cropped).jpg>) · Unknown authorUnknown author or not provided · Public domain
+- `Q352.jpg`: [Adolf Hitler cropped restored 3x4.jpg](<https://commons.wikimedia.org/wiki/File:Adolf_Hitler_cropped_restored_3x4.jpg>) · Unknown author · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q352954.jpg`: [Carel Fabritius - Self-Portrait - Alte Pinakothek.jpg](<https://commons.wikimedia.org/wiki/File:Carel_Fabritius_-_Self-Portrait_-_Alte_Pinakothek.jpg>) · Carel Fabritius · Public domain
+- `Q353283.jpg`: [Martin Vahl31.jpg](<https://commons.wikimedia.org/wiki/File:Martin_Vahl31.jpg>) · Ambroise Tardieu (1788-1841) · Public domain
+- `Q35498.jpg`: [Chester A. Arthur by Abraham Bogardus.jpg](<https://commons.wikimedia.org/wiki/File:Chester_A._Arthur_by_Abraham_Bogardus.jpg>) · Abraham Bogardus / Adam Cuerden · Public domain
+- `Q355406.jpg`: [Bartholomeus van der Helst - Paul Potter.jpg](<https://commons.wikimedia.org/wiki/File:Bartholomeus_van_der_Helst_-_Paul_Potter.jpg>) · Bartholomeus van der Helst · Public domain
+- `Q35548.jpg`: [Paul-Cezanne.jpg](<https://commons.wikimedia.org/wiki/File:Paul-Cezanne.jpg>) · Unknown; Cézanne was born in 1839 and died in 1906 · Public domain
+- `Q35648.jpg`: [Cabinet card of William Howard Taft by Pach Brothers - Cropped to image.jpg](<https://commons.wikimedia.org/wiki/File:Cabinet_card_of_William_Howard_Taft_by_Pach_Brothers_-_Cropped_to_image.jpg>) · Pach Brothers, restored by Adam Cuerden · Public domain
+- `Q35678.jpg`: [Benjamin Harrison, head and shoulders bw photo, 1896.jpg](<https://commons.wikimedia.org/wiki/File:Benjamin_Harrison,_head_and_shoulders_bw_photo,_1896.jpg>) · Pach Brothers · Public domain
+- `Q35686.jpg`: [President Rutherford Hayes 1870 - 1880 Restored.jpg](<https://commons.wikimedia.org/wiki/File:President_Rutherford_Hayes_1870_-_1880_Restored.jpg>) · Mathew Benjamin Brady · Public domain
+- `Q35802.jpg`: [Spinoza.jpg](<https://commons.wikimedia.org/wiki/File:Spinoza.jpg>) · anonymous · Public domain
+- `Q359421.jpg`: [Self-portrait by Salvator Rosa.jpg](<https://commons.wikimedia.org/wiki/File:Self-portrait_by_Salvator_Rosa.jpg>) · Salvator Rosa · Public domain
+- `Q36023.jpeg`: [President Calvin Coolidge, 1924 portrait photograph (3x4 cropped).jpeg](<https://commons.wikimedia.org/wiki/File:President_Calvin_Coolidge,_1924_portrait_photograph_(3x4_cropped).jpeg>) · Harris & Ewing · Public domain
+- `Q36322.jpg`: [CassandraAusten-JaneAusten(c.1810) hires.jpg](<https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg>) · Cassandra Austen · Public domain
+- `Q363823.jpg`: [Self portrait, by Christoffer Wilhelm Eckersberg.jpg](<https://commons.wikimedia.org/wiki/File:Self_portrait,_by_Christoffer_Wilhelm_Eckersberg.jpg>) · Christoffer Wilhelm Eckersberg · Public domain
+- `Q364139.jpg`: [Portrait of Adriaen Brouwer by Anthony van Dyck.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Adriaen_Brouwer_by_Anthony_van_Dyck.jpg>) · Anthony van Dyck · Public domain
+- `Q36450.jpg`: [Catherine II after Roslin, Rokotov (1780s, Kunsthistorisches Museum).jpg](<https://commons.wikimedia.org/wiki/File:Catherine_II_after_Roslin,_Rokotov_(1780s,_Kunsthistorisches_Museum).jpg>) · After Alexander Roslin · Public domain
+- `Q36488.jpg`: [Guglielmo Marconi.jpg](<https://commons.wikimedia.org/wiki/File:Guglielmo_Marconi.jpg>) · Pach Brothers · Public domain
+- `Q365909.jpg`: [Portret van Thomas Bartholinus, RP-P-OB-60.701.jpg](<https://commons.wikimedia.org/wiki/File:Portret_van_Thomas_Bartholinus,_RP-P-OB-60.701.jpg>) · Rijksmuseum · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q365923.jpg`: [Erik Acharius.jpg](<https://commons.wikimedia.org/wiki/File:Erik_Acharius.jpg>) · unknown · Public domain
+- `Q37103.jpg`: [Florence Nightingale (H Hering NPG x82368).jpg](<https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg>) · Henry Hering (1814-1893) · Public domain
+- `Q37160.jpg`: [David Hume Ramsay.jpg](<https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg>) · Allan Ramsay · Public domain
+- `Q37193.jpg`: [Robert Koch.jpg](<https://commons.wikimedia.org/wiki/File:Robert_Koch.jpg>) · Wilhelm Fechner · Public domain
+- `Q37463.jpg`: [Pierre Curie by Dujardin c1906.jpg](<https://commons.wikimedia.org/wiki/File:Pierre_Curie_by_Dujardin_c1906.jpg>) · Dujardin · Public domain
+- `Q37693.png`: [Paul Gauguin 1891.png](<https://commons.wikimedia.org/wiki/File:Paul_Gauguin_1891.png>) · Louis-Maurice Boutet de Monvel · Public domain
+- `Q378783.jpg`: [Alonso Cano.jpg](<https://commons.wikimedia.org/wiki/File:Alonso_Cano.jpg>) · José Vázquez (grabado), José Maea (dibujo) · Public domain
+- `Q37970.jpg`: [Gregor Mendel 2.jpg](<https://commons.wikimedia.org/wiki/File:Gregor_Mendel_2.jpg>) · Unknown author · Public domain
+- `Q381005.jpg`: [Jean-Baptiste Charles Bouvet de Lozier-Hubert mg 8473.jpg](<https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Charles_Bouvet_de_Lozier-Hubert_mg_8473.jpg>) · by Hubert, Engraving after a drawing by Dumentier · Public domain
+- `Q3816.png`: [George Sand.PNG](<https://commons.wikimedia.org/wiki/File:George_Sand.PNG>) · Auguste Charpentier · Public domain
+- `Q38203.jpg`: [Helen Keller circa 1920 - restored.jpg](<https://commons.wikimedia.org/wiki/File:Helen_Keller_circa_1920_-_restored.jpg>) · Los Angeles Times; restored by User:Rhododendrites · Public domain
+- `Q38873.jpg`: [Lou Andreas-Salomé - Foto Atelier Elvira.jpg](<https://commons.wikimedia.org/wiki/File:Lou_Andreas-Salom%C3%A9_-_Foto_Atelier_Elvira.jpg>) · Hofatelier Elvira · Public domain
+- `Q39599.jpg`: [Christiaan-huygens4.jpg](<https://commons.wikimedia.org/wiki/File:Christiaan-huygens4.jpg>) · Bernard Vaillant · Public domain
+- `Q39607.jpg`: [David - Portrait of Monsieur Lavoisier (cropped).jpg](<https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_(cropped).jpg>) · Jacques-Louis David · Public domain
+- `Q39658.jpg`: [Carl Peter Thunberg x Jacob Fredrik Ek.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Peter_Thunberg_x_Jacob_Fredrik_Ek.jpg>) · Jacob Fredrik Ek · Public domain
+- `Q40224.jpg`: [Carl Benz c. 1889.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Benz_c._1889.jpg>) · Unknown author · Public domain
+- `Q40599.jpg`: [Édouard Manet, en buste, de face - Nadar.jpg](<https://commons.wikimedia.org/wiki/File:%C3%89douard_Manet,_en_buste,_de_face_-_Nadar.jpg>) · Nadar / Adam Cuerden · Public domain
+- `Q40787.jpg`: [Nicolas II de russie.jpg](<https://commons.wikimedia.org/wiki/File:Nicolas_II_de_russie.jpg>) · Boissonnas & Eggler · Public domain
+- `Q40852.jpg`: [Edward Jenner by James Northcote.jpg](<https://commons.wikimedia.org/wiki/File:Edward_Jenner_by_James_Northcote.jpg>) · James Northcote · Public domain
+- `Q40909.jpg`: [Virginia Woolf 1927.jpg](<https://commons.wikimedia.org/wiki/File:Virginia_Woolf_1927.jpg>) · Unknown author · Public domain
+- `Q41257.jpg`: [HEINRICH HERTZ.JPG](<https://commons.wikimedia.org/wiki/File:HEINRICH_HERTZ.JPG>) · Robert Krewaldt, Kaiserplatz 16, Bonn · Public domain
+- `Q41284.jpg`: [John Dalton. Line engraving by W. H. Worthington, 1823, afte Wellcome V0006489.jpg](<https://commons.wikimedia.org/wiki/File:John_Dalton._Line_engraving_by_W._H._Worthington,_1823,_afte_Wellcome_V0006489.jpg>) · unknown · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0>)
+- `Q41309.jpg`: [FLisztFXD.jpg](<https://commons.wikimedia.org/wiki/File:FLisztFXD.jpg>) · Franz Hanfstaengl · Public domain
+- `Q41513.jpg`: [William Blake by Thomas Phillips.jpg](<https://commons.wikimedia.org/wiki/File:William_Blake_by_Thomas_Phillips.jpg>) · Thomas Phillips · Public domain
+- `Q41555.jpg`: [Jacques Offenbach by Félix Nadar (restored).jpg](<https://commons.wikimedia.org/wiki/File:Jacques_Offenbach_by_F%C3%A9lix_Nadar_(restored).jpg>) · Nadar · Public domain
+- `Q41585.jpg`: [Hilbert.jpg](<https://commons.wikimedia.org/wiki/File:Hilbert.jpg>) · Unknown author · Public domain
+- `Q41688.jpg`: [H A Lorentz (Nobel).jpg](<https://commons.wikimedia.org/wiki/File:H_A_Lorentz_(Nobel).jpg>) · Unknown author · Public domain
+- `Q42156.jpg`: [Henri Bergson 02.jpg](<https://commons.wikimedia.org/wiki/File:Henri_Bergson_02.jpg>) · Henri Manuel · Public domain
+- `Q42299.jpeg`: [Georg Friedrich Bernhard Riemann.jpeg](<https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg>) · unknown · Public domain
+- `Q42323.jpg`: [Pius XI, by Nicola Perscheid, circa 1922 (retouched).jpg](<https://commons.wikimedia.org/wiki/File:Pius_XI,_by_Nicola_Perscheid,_circa_1922_(retouched).jpg>) · Nicola Perscheid · Public domain
+- `Q42985.jpg`: [Ivan Pavlov NLM3.jpg](<https://commons.wikimedia.org/wiki/File:Ivan_Pavlov_NLM3.jpg>) · Unknown author · Public domain
+- `Q43067.jpg`: [Bundesarchiv Bild 183-S72707, Heinrich Himmler.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S72707,_Heinrich_Himmler.jpg>) · Friedrich Franz Bauer · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q43393.jpg`: [The Shannon Portrait of the Hon Robert Boyle.jpg](<https://commons.wikimedia.org/wiki/File:The_Shannon_Portrait_of_the_Hon_Robert_Boyle.jpg>) · Johann Kerseboom · Public domain
+- `Q433993.jpg`: [Portrait of Samuel Wallis.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Samuel_Wallis.jpg>) · Henry Stubble · Public domain
+- `Q434561.jpg`: [Tropinin-self - cropped and downsized.jpg](<https://commons.wikimedia.org/wiki/File:Tropinin-self_-_cropped_and_downsized.jpg>) · Vasily Andreevich Tropinin · Public domain
+- `Q43522.jpg`: [Portret van Antonie van Leeuwenhoek, RP-P-1903-A-23563.jpg](<https://commons.wikimedia.org/wiki/File:Portret_van_Antonie_van_Leeuwenhoek,_RP-P-1903-A-23563.jpg>) · Rijksmuseum · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q43720.jpg`: [Pius IX, by Adolphe Braun, 1875.jpg](<https://commons.wikimedia.org/wiki/File:Pius_IX,_by_Adolphe_Braun,_1875.jpg>) · unknown · Public domain
+- `Q43727.jpg`: [Charles Picqué – Portrait de Léon XII (1828).jpg](<https://commons.wikimedia.org/wiki/File:Charles_Picqu%C3%A9_%E2%80%93_Portrait_de_L%C3%A9on_XII_(1828).jpg>) · Charles Picqué · Public domain
+- `Q43734.jpg`: [Gregory XVI.jpg](<https://commons.wikimedia.org/wiki/File:Gregory_XVI.jpg>) · Paul Delaroche · Public domain
+- `Q43739.jpg`: [Pius X, by Ernest Walter Histed (retouched).jpg](<https://commons.wikimedia.org/wiki/File:Pius_X,_by_Ernest_Walter_Histed_(retouched).jpg>) · unknown · Public domain
+- `Q44197.jpg`: [Robespierre.jpg](<https://commons.wikimedia.org/wiki/File:Robespierre.jpg>) · Unidentified painter · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q4441.jpg`: [Emily Dickinson daguerreotype (Restored, cropped, blown up, sepia).jpg](<https://commons.wikimedia.org/wiki/File:Emily_Dickinson_daguerreotype_(Restored,_cropped,_blown_up,_sepia).jpg>) · Unknown author · Public domain
+- `Q44412.jpg`: [Ørsted, Hans Christian (av Christian Albrecht Jensen 1842).jpg](<https://commons.wikimedia.org/wiki/File:%C3%98rsted,_Hans_Christian_(av_Christian_Albrecht_Jensen_1842).jpg>) · Christian Albrecht Jensen · Public domain
+- `Q4443.jpg`: [Ritratto di Papa Pio VIII, by Clemente Alberi.jpg](<https://commons.wikimedia.org/wiki/File:Ritratto_di_Papa_Pio_VIII,_by_Clemente_Alberi.jpg>) · Clemente Alberi · Public domain
+- `Q44481.jpg`: [Pierre-Simon, marquis de Laplace (1745-1827) - Guérin.jpg](<https://commons.wikimedia.org/wiki/File:Pierre-Simon,_marquis_de_Laplace_(1745-1827)_-_Gu%C3%A9rin.jpg>) · Jean-Baptiste Paulin Guérin · Public domain
+- `Q44519.jpg`: [Selma Lagerlöf.jpg](<https://commons.wikimedia.org/wiki/File:Selma_Lagerl%C3%B6f.jpg>) · unknown · Public domain
+- `Q44520.jpg`: [Anne Brontë by Patrick Branwell Brontë restored.jpg](<https://commons.wikimedia.org/wiki/File:Anne_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg>) · Branwell Brontë · Public domain
+- `Q44961.jpg`: [Anton Hickel (workshop) Karl Theodor.jpg](<https://commons.wikimedia.org/wiki/File:Anton_Hickel_(workshop)_Karl_Theodor.jpg>) · Workshop of Anton Hickel · Public domain
+- `Q452200.jpg`: [Prince Alois I von Liechtenstein, by Peter Eduard Ströhling.jpg](<https://commons.wikimedia.org/wiki/File:Prince_Alois_I_von_Liechtenstein,_by_Peter_Eduard_Str%C3%B6hling.jpg>) · Peter Edward Stroehling · Public domain
+- `Q45661.jpg`: [Coco Chanel in Los Angeles, 1931 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Coco_Chanel_in_Los_Angeles,_1931_(cropped).jpg>) · Los Angeles Times · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0>)
+- `Q45662.jpg`: [Klemens von Metternich by Lawrence.jpg](<https://commons.wikimedia.org/wiki/File:Klemens_von_Metternich_by_Lawrence.jpg>) · Thomas Lawrence · Public domain
+- `Q45682.jpg`: [Jean Sibelius 1939.jpg](<https://commons.wikimedia.org/wiki/File:Jean_Sibelius_1939.jpg>) · The original uploader was -Majestic- at English Wikipedia. · Public domain
+- `Q456882.jpg`: [Every,Henry.JPG](<https://commons.wikimedia.org/wiki/File:Every,Henry.JPG>) · unknown · Public domain
+- `Q4605.png`: [Face detail, Sarah Bernhardt as Doña Sol in Hernani (cropped).png](<https://commons.wikimedia.org/wiki/File:Face_detail,_Sarah_Bernhardt_as_Do%C3%B1a_Sol_in_Hernani_(cropped).png>) · Nadar · Public domain
+- `Q46096.jpg`: [Felix Mendelssohn Bartholdy by Eduard Magnus (1833).jpg](<https://commons.wikimedia.org/wiki/File:Felix_Mendelssohn_Bartholdy_by_Eduard_Magnus_(1833).jpg>) · Eduard Magnus · Public domain
+- `Q46373.jpg`: [Edgar Degas self portrait 1855FXD.jpg](<https://commons.wikimedia.org/wiki/File:Edgar_Degas_self_portrait_1855FXD.jpg>) · Edgar Degas · Public domain
+- `Q46408.jpg`: [Georgia O'Keeffe MET DP230868.jpg](<https://commons.wikimedia.org/wiki/File:Georgia_O%27Keeffe_MET_DP230868.jpg>) · Alfred Stieglitz · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q464318.jpg`: [Annie Besant, LoC.jpg](<https://commons.wikimedia.org/wiki/File:Annie_Besant,_LoC.jpg>) · Unknown author · Public domain
+- `Q465335.jpg`: [Elizabeth Stanton.jpg](<https://commons.wikimedia.org/wiki/File:Elizabeth_Stanton.jpg>) · Unknown author · Public domain
+- `Q46633.jpg`: [Charles Babbage - 1860.jpg](<https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg>) · Unknown author · Public domain
+- `Q46830.jpg`: [Portrait of a Mathematician 1680c.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_a_Mathematician_1680c.jpg>) · Mary Beale · Public domain
+- `Q469780.jpg`: [Stepan Krasheninnikov.jpg](<https://commons.wikimedia.org/wiki/File:Stepan_Krasheninnikov.jpg>) · unknown · Public domain
+- `Q47152.jpg`: [Richard Rothwell (1800-1868) - Mary Wollstonecraft Shelley - NPG 1235 - National Portrait Gallery.jpg](<https://commons.wikimedia.org/wiki/File:Richard_Rothwell_(1800-1868)_-_Mary_Wollstonecraft_Shelley_-_NPG_1235_-_National_Portrait_Gallery.jpg>) · Richard Rothwell · Public domain
+- `Q47365.jpg`: [Louise Elisabeth Vigée-Lebrun - Marie-Antoinette dit « à la Rose » - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg>) · Élisabeth Louise Vigée Le Brun · Public domain
+- `Q47434.jpg`: [Edmund Halley.jpg](<https://commons.wikimedia.org/wiki/File:Edmund_Halley.jpg>) · Thomas Murray · Public domain
+- `Q4768.jpg`: [Brjullov.jpg](<https://commons.wikimedia.org/wiki/File:Brjullov.jpg>) · Karl Bryullov · Public domain
+- `Q47812.jpg`: [Bertel Thorvaldsen by Karl Begas 1820.jpg](<https://commons.wikimedia.org/wiki/File:Bertel_Thorvaldsen_by_Karl_Begas_1820.jpg>) · Carl Joseph Begas · Public domain
+- `Q48173.jpg`: [FriedrichSmetana.jpg](<https://commons.wikimedia.org/wiki/File:FriedrichSmetana.jpg>) · Unknown author · Public domain
+- `Q48246.jpg`: [Ernst Haeckel 1860.jpg](<https://commons.wikimedia.org/wiki/File:Ernst_Haeckel_1860.jpg>) · Unknown author · Public domain
+- `Q49747.jpg`: [Picture of Maurice Maeterlinck.jpg](<https://commons.wikimedia.org/wiki/File:Picture_of_Maurice_Maeterlinck.jpg>) · Gerschel · Public domain
+- `Q508939.jpg`: [Antonín Machek - Portrait of Josef Jungmann.jpg](<https://commons.wikimedia.org/wiki/File:Anton%C3%ADn_Machek_-_Portrait_of_Josef_Jungmann.jpg>) · Antonín Machek · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q51545.jpg`: [Luis Buñuel.JPG](<https://commons.wikimedia.org/wiki/File:Luis_Bu%C3%B1uel.JPG>) · Unknown author · Public domain
+- `Q517.jpg`: [Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg>) · Jacques-Louis David · Public domain
+- `Q522107.jpg`: [Engraving of Junípero Serra (1787) (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Engraving_of_Jun%C3%ADpero_Serra_(1787)_(cropped).jpg>) · Unknown author · Public domain
+- `Q529.jpg`: [Louis Pasteur (1822 - 1895), microbiologist and chemist Wellcome V0026980.jpg](<https://commons.wikimedia.org/wiki/File:Louis_Pasteur_(1822_-_1895),_microbiologist_and_chemist_Wellcome_V0026980.jpg>) · Paul Nadar · Public domain
+- `Q52926.jpg`: [Erik (Wahlberg) Wahlbergson - Oscar I, King of Sweden and Norway 1844-1859 - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Erik_(Wahlberg)_Wahlbergson_-_Oscar_I,_King_of_Sweden_and_Norway_1844-1859_-_Google_Art_Project.jpg>) · Erik Wahlbergson · Public domain
+- `Q52934.jpg`: [Karl XII 1706.jpg](<https://commons.wikimedia.org/wiki/File:Karl_XII_1706.jpg>) · David von Krafft · Public domain
+- `Q52937.jpg`: [Queen Christina (Sébastien Bourdon) - Nationalmuseum - 18075FXD.jpg](<https://commons.wikimedia.org/wiki/File:Queen_Christina_(S%C3%A9bastien_Bourdon)_-_Nationalmuseum_-_18075FXD.jpg>) · Sébastien Bourdon · Public domain
+- `Q5432.jpg`: [Vicente López Portaña - el pintor Francisco de Goya.jpg](<https://commons.wikimedia.org/wiki/File:Vicente_L%C3%B3pez_Porta%C3%B1a_-_el_pintor_Francisco_de_Goya.jpg>) · Vicente López Portaña · Public domain
+- `Q55398.jpg`: [Bernadette Soubirous.jpg](<https://commons.wikimedia.org/wiki/File:Bernadette_Soubirous.jpg>) · abbé P. Bernadou · Public domain
+- `Q5547.jpg`: [Antonio Canova Selfportrait 1792.jpg](<https://commons.wikimedia.org/wiki/File:Antonio_Canova_Selfportrait_1792.jpg>) · Antonio Canova · Public domain
+- `Q5582.jpg`: [Self-portrait - Vincent van Gogh.jpg](<https://commons.wikimedia.org/wiki/File:Self-portrait_-_Vincent_van_Gogh.jpg>) · Vincent van Gogh · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q5589.jpg`: [Portrait of Henri Matisse 1933 May 20.jpg](<https://commons.wikimedia.org/wiki/File:Portrait_of_Henri_Matisse_1933_May_20.jpg>) · Carl Van Vechten · Public domain
+- `Q5598.jpg`: [Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg](<https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg>) · Rembrandt · Public domain
+- `Q5604.jpg`: [Frank Lloyd Wright LC-USZ62-36384.jpg](<https://commons.wikimedia.org/wiki/File:Frank_Lloyd_Wright_LC-USZ62-36384.jpg>) · Unknown author · Public domain
+- `Q56189.jpg`: [Lise Meitner (1878-1968), lecturing at Catholic University, Washington, D.C., 1946.jpg](<https://commons.wikimedia.org/wiki/File:Lise_Meitner_(1878-1968),_lecturing_at_Catholic_University,_Washington,_D.C.,_1946.jpg>) · Smithsonian Institution · Public domain
+- `Q5673.jpg`: [Hans Christian Andersen by Thora Hallager 1869.jpg](<https://commons.wikimedia.org/wiki/File:Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg>) · Thora Hallager · Public domain
+- `Q57063.jpg`: [Phillipp Lenard in 1900.jpg](<https://commons.wikimedia.org/wiki/File:Phillipp_Lenard_in_1900.jpg>) · Not mentioned in any source · Public domain
+- `Q57073.jpg`: [Fahrenheit small.jpg](<https://commons.wikimedia.org/wiki/File:Fahrenheit_small.jpg>) · AnonymousUnknown author · Public domain
+- `Q57074.jpg`: [Nelly Sachs 1966.jpg](<https://commons.wikimedia.org/wiki/File:Nelly_Sachs_1966.jpg>) · Nobel Foundation · Public domain
+- `Q57085.jpg`: [Erich Fromm 1974 (cropped)2.jpg](<https://commons.wikimedia.org/wiki/File:Erich_Fromm_1974_(cropped)2.jpg>) · Müller-May · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q57103.jpg`: [Karl Weierstrass.jpg](<https://commons.wikimedia.org/wiki/File:Karl_Weierstrass.jpg>) · unknown · Public domain
+- `Q57135.jpg`: [Bundesarchiv Bild 183-H01758, Erich v. Manstein.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H01758,_Erich_v._Manstein.jpg>) · Unknown · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q57160.jpg`: [Bundesarchiv Bild 183-B24575, Friedrich Paulus.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B24575,_Friedrich_Paulus.jpg>) · Mittelstaedt, Heinz · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q57191.jpg`: [Hans Adolf Krebs.jpg](<https://commons.wikimedia.org/wiki/File:Hans_Adolf_Krebs.jpg>) · Unknown author · Public domain
+- `Q57393.jpg`: [Anna Seghers (Bundesarchiv-Bild 183-F0114-0204-003) – retouched by Carschten.jpg](<https://commons.wikimedia.org/wiki/File:Anna_Seghers_(Bundesarchiv-Bild_183-F0114-0204-003)_%E2%80%93_retouched_by_Carschten.jpg>) · Hochneder, Christa · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q574014.jpg`: [Amaro Pargo.jpg](<https://commons.wikimedia.org/wiki/File:Amaro_Pargo.jpg>) · AnonymousUnknown author · Public domain
+- `Q58059.jpg`: [Johann K E Kegel.jpg](<https://commons.wikimedia.org/wiki/File:Johann_K_E_Kegel.jpg>) · Unknown author · Public domain
+- `Q581361.jpg`: [Jens Juel 1.jpg](<https://commons.wikimedia.org/wiki/File:Jens_Juel_1.jpg>) · Jens Juel · Public domain
+- `Q58583.jpg`: [Bundesarchiv Bild 102-15282A, Ernst Röhm.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-15282A,_Ernst_R%C3%B6hm.jpg>) · Georg Pahl · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q58720.jpg`: [M.V. Lomonosov by L.Miropolskiy after G.C.Prenner (1787, RAN).jpg](<https://commons.wikimedia.org/wiki/File:M.V._Lomonosov_by_L.Miropolskiy_after_G.C.Prenner_(1787,_RAN).jpg>) · After Georg Caspar Prenner · Public domain
+- `Q58751.jpg`: [Abraham Gottlob Werner.jpg](<https://commons.wikimedia.org/wiki/File:Abraham_Gottlob_Werner.jpg>) · Christian Leberecht Vogel · Public domain
+- `Q59736.jpg`: [Borsos & Doctor Semmelweis Ignác cropped.jpg](<https://commons.wikimedia.org/wiki/File:Borsos_%26_Doctor_Semmelweis_Ign%C3%A1c_cropped.jpg>) · József Borsos / Albert Doctor · Public domain
+- `Q60024.jpg`: [Hermann von Helmholtz.jpg](<https://commons.wikimedia.org/wiki/File:Hermann_von_Helmholtz.jpg>) · unknown · Public domain
+- `Q60586.jpg`: [Barthold Georg Niebuhr, Portrait, Dithmarscher Landesmuseum.jpg](<https://commons.wikimedia.org/wiki/File:Barthold_Georg_Niebuhr,_Portrait,_Dithmarscher_Landesmuseum.jpg>) · Gemälde von Julius Fürst, 1931, nach Louise Seidler, 1828, im Schlossmuseum Weimar; Foto: Hermann Junghans · Public domain
+- `Q60887.jpg`: [Jeremy Bentham by Henry William Pickersgill detail.jpg](<https://commons.wikimedia.org/wiki/File:Jeremy_Bentham_by_Henry_William_Pickersgill_detail.jpg>) · Henry William Pickersgill · Public domain
+- `Q62530.jpg`: [Bildnis der Maria Sibylla Merian, 1679.jpg](<https://commons.wikimedia.org/wiki/File:Bildnis_der_Maria_Sibylla_Merian,_1679.jpg>) · Jacob Marrel · Public domain
+- `Q632088.jpg`: [Olof Peter Swartz00.jpg](<https://commons.wikimedia.org/wiki/File:Olof_Peter_Swartz00.jpg>) · Unknown author · Public domain
+- `Q63232.jpg`: [Kunic-lawka.JPG](<https://commons.wikimedia.org/wiki/File:Kunic-lawka.JPG>) · Sueroski · [CC BY 3.0](<https://creativecommons.org/licenses/by/3.0>)
+- `Q6527.jpg`: [Jean-Jacques Rousseau (painted portrait).jpg](<https://commons.wikimedia.org/wiki/File:Jean-Jacques_Rousseau_(painted_portrait).jpg>) · Maurice Quentin de La Tour · Public domain
+- `Q65989.jpg`: [ETH-BIB-Pauli, Wolfgang.tif](<https://commons.wikimedia.org/wiki/File:ETH-BIB-Pauli,_Wolfgang.tif>) · Bettina Katzenstein · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0>)
+- `Q6694.jpg`: [Stieler, Joseph Karl - Alexander von Humboldt - 1843.jpg](<https://commons.wikimedia.org/wiki/File:Stieler,_Joseph_Karl_-_Alexander_von_Humboldt_-_1843.jpg>) · Joseph Karl Stieler · Public domain
+- `Q6701.png`: [Jacob Grimm Friedlaender.png](<https://commons.wikimedia.org/wiki/File:Jacob_Grimm_Friedlaender.png>) · Siegmund Friedlaender · Public domain
+- `Q6722.jpg`: [Carl Friedrich Gauss.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss.jpg>) · Gottlieb Biermann / After Christian Albrecht Jensen · Public domain
+- `Q675.jpg`: [Ampere portrait at the Musee Poleymieux.jpg](<https://commons.wikimedia.org/wiki/File:Ampere_portrait_at_the_Musee_Poleymieux.jpg>) · AnonymousUnknown author · Public domain
+- `Q691402.jpg`: [Philip IV of Spain.jpg](<https://commons.wikimedia.org/wiki/File:Philip_IV_of_Spain.jpg>) · Diego Velázquez · Public domain
+- `Q704356.jpg`: [Carlo Fontana.jpg](<https://commons.wikimedia.org/wiki/File:Carlo_Fontana.jpg>) · Unknown author · Public domain
+- `Q70538.jpg`: [Carl Wilhelm Scheele.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Wilhelm_Scheele.jpg>) · Unidentified painter · Public domain
+- `Q70560.jpg`: [Heinz Guderian portrait.jpg](<https://commons.wikimedia.org/wiki/File:Heinz_Guderian_portrait.jpg>) · Unknown author · Public domain
+- `Q7091.jpg`: [E. Galois Portrait No.2.jpg](<https://commons.wikimedia.org/wiki/File:E._Galois_Portrait_No.2.jpg>) · Alfred Galois · Public domain
+- `Q7099.jpg`: [EmmyNoether MFO3096.jpg](<https://commons.wikimedia.org/wiki/File:EmmyNoether_MFO3096.jpg>) · Konrad Jacobs, Erlangen · [CC BY-SA 2.0 de](<https://creativecommons.org/licenses/by-sa/2.0/de/deed.en>)
+- `Q71020.jpg`: [Karen Horney 1938.jpg](<https://commons.wikimedia.org/wiki/File:Karen_Horney_1938.jpg>) · unknown · [CC BY-SA 3.0](<http://creativecommons.org/licenses/by-sa/3.0/>)
+- `Q7103.jpg`: [Germain - Œuvres philosophiques, 1896 (Illustration page 4).jpg](<https://commons.wikimedia.org/wiki/File:Germain_-_%C5%92uvres_philosophiques,_1896_(Illustration_page_4).jpg>) · s:fr:Auteur:Sophie Germain · Public domain
+- `Q7186.jpg`: [Marie Curie (1900) (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Marie_Curie_(1900)_(cropped).jpg>) · Unknown author · Public domain
+- `Q7231.jpg`: [Rosa Luxemburg.jpg](<https://commons.wikimedia.org/wiki/File:Rosa_Luxemburg.jpg>) · Unknown author · Public domain
+- `Q7259.png`: [Ada Byron daguerreotype by Antoine Claudet 1843 or 1850 - cropped.png](<https://commons.wikimedia.org/wiki/File:Ada_Byron_daguerreotype_by_Antoine_Claudet_1843_or_1850_-_cropped.png>) · Antoine Claudet · Public domain
+- `Q7294.jpg`: [JohannesBrahms.jpg](<https://commons.wikimedia.org/wiki/File:JohannesBrahms.jpg>) · C. Brasch, Berlin (biography) · Public domain
+- `Q7298.jpg`: [Dvorak.jpg](<https://commons.wikimedia.org/wiki/File:Dvorak.jpg>) · Unknown author · Public domain
+- `Q7302.jpg`: [George Frideric Handel by Balthasar Denner.jpg](<https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg>) · Attributed to Balthasar Denner · Public domain
+- `Q7304.jpg`: [Photo of Gustav Mahler by Moritz Nähr 01.jpg](<https://commons.wikimedia.org/wiki/File:Photo_of_Gustav_Mahler_by_Moritz_N%C3%A4hr_01.jpg>) · Moritz Nähr · Public domain
+- `Q7311.jpg`: [GiacomoPuccini.jpg](<https://commons.wikimedia.org/wiki/File:GiacomoPuccini.jpg>) · Unknown author · Public domain
+- `Q7312.png`: [Franz Schubert by Wilhelm August Rieder 1875 larger version.png](<https://commons.wikimedia.org/wiki/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875_larger_version.png>) · Wilhelm August Rieder · Public domain
+- `Q7315.jpg`: [Porträt des Komponisten Pjotr I. Tschaikowski (1840-1893).jpg](<https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_des_Komponisten_Pjotr_I._Tschaikowski_(1840-1893).jpg>) · Nikolai Kuznetsov · Public domain
+- `Q7317.jpg`: [Giuseppi Verdi by Ferdinand Mulnier c1870.jpg](<https://commons.wikimedia.org/wiki/File:Giuseppi_Verdi_by_Ferdinand_Mulnier_c1870.jpg>) · Ferdinand Mulnier · Public domain
+- `Q7324.jpg`: [Captainjamescookportrait.jpg](<https://commons.wikimedia.org/wiki/File:Captainjamescookportrait.jpg>) · Nathaniel Dance-Holland · Public domain
+- `Q7351.jpg`: [Robert-schumann.jpg](<https://commons.wikimedia.org/wiki/File:Robert-schumann.jpg>) · Williamtosun · Public domain
+- `Q7374.jpg`: [Hitchcock, Alfred 02.jpg](<https://commons.wikimedia.org/wiki/File:Hitchcock,_Alfred_02.jpg>) · Ante Brkan · Public domain
+- `Q7504.jpg`: [Joliot-curie.jpg](<https://commons.wikimedia.org/wiki/File:Ir%C3%A8ne_Joliot-Curie_(1897-1956)_in_1932.jpg>) · K. G. D. Horovitz (1894-1959) · Public domain
+- `Q75814.jpg`: [Wilhelm Wundt.jpg](<https://commons.wikimedia.org/wiki/File:Wilhelm_Wundt.jpg>) · Unknown author · Public domain
+- `Q75823.jpg`: [C Zetkin 1.jpg](<https://commons.wikimedia.org/wiki/File:C_Zetkin_1.jpg>) · Unknown author · Public domain
+- `Q75845.jpg`: [Friedrich Wilhelm Bessel (1839 painting).jpg](<https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_Bessel_(1839_painting).jpg>) · Christian Albrecht Jensen · Public domain
+- `Q75854.jpg`: [Telemann.jpg](<https://commons.wikimedia.org/wiki/File:Telemann.jpg>) · Valentin Daniel Preisler · Public domain
+- `Q7604.jpg`: [Leonhard Euler.jpg](<https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg>) · Jakob Emanuel Handmann · Public domain
+- `Q76356.png`: [Hans Gadamer.png](<https://commons.wikimedia.org/wiki/File:Hans_Gadamer.png>) · Oto Vega Ponce · [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0>)
+- `Q76361.jpg`: [Bundesarchiv Bild 183-H30220, Wilhelm Keitel.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H30220,_Wilhelm_Keitel.jpg>) · Unknown · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q76367.jpg`: [Bundesarchiv Bild 183-R14128A, Martin Bormann.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R14128A,_Martin_Bormann.jpg>) · Unknown · [CC BY-SA 3.0 de](<https://creativecommons.org/licenses/by-sa/3.0/de/deed.en>)
+- `Q76422.jpg`: [Ludwig Feuerbach (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Ludwig_Feuerbach_(cropped).jpg>) · Unknown author · Public domain
+- `Q76428.jpg`: [Carl Philipp Emanuel Bach.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Philipp_Emanuel_Bach.jpg>) · After Johann Philipp Bach · Public domain
+- `Q76430.jpg`: [Clausewitz.jpg](<https://commons.wikimedia.org/wiki/File:Clausewitz.jpg>) · Wilhelm Wach · Public domain
+- `Q76432.jpg`: [Rudolf Ludwig Karl Virchow. Photograph by J. C. Schaarwächte Wellcome V0027292.jpg](<https://commons.wikimedia.org/wiki/File:Rudolf_Ludwig_Karl_Virchow._Photograph_by_J._C._Schaarw%C3%A4chte_Wellcome_V0027292.jpg>) · Julius Cornelius Schaarwächter · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0>)
+- `Q76718.jpg`: [Mengs, Selbstbildnis.jpg](<https://commons.wikimedia.org/wiki/File:Mengs,_Selbstbildnis.jpg>) · Anton Raphael Mengs · Public domain
+- `Q76736.jpg`: [Carl Albrecht VII by workshop of George Desmarees, Münchner Residenz.jpg](<https://commons.wikimedia.org/wiki/File:Carl_Albrecht_VII_by_workshop_of_George_Desmarees,_M%C3%BCnchner_Residenz.jpg>) · Workshop of Georg Desmarées · [CC0](<http://creativecommons.org/publicdomain/zero/1.0/deed.en>)
+- `Q76749.jpg`: [Edith Stein (ca. 1938-1939).jpg](<https://commons.wikimedia.org/wiki/File:Edith_Stein_(ca._1938-1939).jpg>) · Unknown author · Public domain
+- `Q76791.jpg`: [(Ferdinand von Richthofen) - Ernst (...)Milster Ernst btv1b84510245 (cropped).jpg](<https://commons.wikimedia.org/wiki/File:(Ferdinand_von_Richthofen)_-_Ernst_(...)Milster_Ernst_btv1b84510245_(cropped).jpg>) · Milster, Ernst · Public domain
+- `Q76948.jpg`: [1829 Melchior Gommar Tieleman, Ölgemälde Caroline Herschel Hannover.tif](<https://commons.wikimedia.org/wiki/File:1829_Melchior_Gommar_Tieleman,_%C3%96lgem%C3%A4lde_Caroline_Herschel_Hannover.tif>) · Ölgemälde: Melchior Gommar Tieleman; Foto des gemeinfreien Gemäldes: unbekannt · Public domain
+- `Q7721.png`: [Napoleon III by Mayer & Pierson c1860 (cropped).png](<https://commons.wikimedia.org/wiki/File:Napoleon_III_by_Mayer_%26_Pierson_c1860_(cropped).png>) · Mayer & Peirson, France · Public domain
+- `Q7726.jpg`: [Joseph Bonaparte (by Wicar).jpg](<https://commons.wikimedia.org/wiki/File:Joseph_Bonaparte_(by_Wicar).jpg>) · Jean-Baptiste Wicar · Public domain
+- `Q7728.jpg`: [Grazia Deledda 1926.jpg](<https://commons.wikimedia.org/wiki/File:Grazia_Deledda_1926.jpg>) · Nobel Foundation · Public domain
+- `Q7738.jpg`: [Louis-Michel van Loo (School of) - Portrait of Louis XV - Louvre - INV 6319.jpg](<https://commons.wikimedia.org/wiki/File:Louis-Michel_van_Loo_(School_of)_-_Portrait_of_Louis_XV_-_Louvre_-_INV_6319.jpg>) · Manner of Louis-Michel van Loo · Public domain
+- `Q77888.jpg`: [W.v.Humboldt.jpg](<https://commons.wikimedia.org/wiki/File:W.v.Humboldt.jpg>) · Lithographie von Friedrich Oldermann nach einem Gemälde von Franz Krüger (https://www.sammlungen.hu-berlin.de/dokumente/6012/) · Public domain
+- `Q80137.jpg`: [Emily Brontë cropped.jpg](<https://commons.wikimedia.org/wiki/File:Emily_Bront%C3%AB_cropped.jpg>) · Branwell Brontë · Public domain
+- `Q8016.jpg`: [Sir Winston Churchill - 19086236948 (restored).jpg](<https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg>) · unknown · Public domain
+- `Q80222.jpg`: [Лагранж.jpg](<https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B3%D1%80%D0%B0%D0%BD%D0%B6.jpg>) · Unknown author · Public domain
+- `Q80889.jpg`: [Sigrid Undset 1928.jpg](<https://commons.wikimedia.org/wiki/File:Sigrid_Undset_1928.jpg>) · Aage Remfeldt / Aage Rasmussen (1889-1983) · Public domain
+- `Q80900.jpg`: [Pearl Buck (Nobel).jpg](<https://commons.wikimedia.org/wiki/File:Pearl_Buck_(Nobel).jpg>) · Unknown (see print without name · Public domain
+- `Q80956.jpg`: [Arrhenius2.jpg](<https://commons.wikimedia.org/wiki/File:Arrhenius2.jpg>) · Photogravure Meisenbach Riffarth & Co. Leipzig. · Public domain
+- `Q81130.jpg`: [Anders-Celsius-Head.jpg](<https://commons.wikimedia.org/wiki/File:Anders-Celsius-Head.jpg>) · Olof Arenius · Public domain
+- `Q81716.png`: [Charles de Coulomb.png](<https://commons.wikimedia.org/wiki/File:Charles_de_Coulomb.png>) · Louis Hierle · Public domain
+- `Q81752.jpg`: [Joseph Anton Bruckner (1868).jpg](<https://commons.wikimedia.org/wiki/File:Joseph_Anton_Bruckner_(1868).jpg>) · Unknown author · Public domain
+- `Q82006.png`: [Benjamin Disraeli (1804–1881) cropped.png](<https://commons.wikimedia.org/wiki/File:Benjamin_Disraeli_(1804%E2%80%931881)_cropped.png>) · Cornelius Jabez Hughes · Public domain
+- `Q82180.jpg`: [Margaretha Geertruida MacLeod-Zelle in the Dutch East Indies - 1900.jpg](<https://commons.wikimedia.org/wiki/File:Margaretha_Geertruida_MacLeod-Zelle_in_the_Dutch_East_Indies_-_1900.jpg>) · Koene & Com / Batavia-Amsterdam · Public domain
+- `Q83155.jpg`: [David Self Portrait.jpg](<https://commons.wikimedia.org/wiki/File:David_Self_Portrait.jpg>) · Jacques-Louis David · Public domain
+- `Q83171.jpg`: [Zar Alexander II (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Zar_Alexander_II_(cropped).jpg>) · Attributed to W. & D. Downey · Public domain
+- `Q83235.jpg`: [HoratioNelson1.jpg](<https://commons.wikimedia.org/wiki/File:HoratioNelson1.jpg>) · Lemuel Francis Abbott · Public domain
+- `Q83396.jpg`: [Eleanor Roosevelt at the United Nations, circa 1946-1947 (3x4 cropped).jpg](<https://commons.wikimedia.org/wiki/File:Eleanor_Roosevelt_at_the_United_Nations,_circa_1946-1947_(3x4_cropped).jpg>) · FDR Presidential Library & Museum · [CC BY 2.0](<https://creativecommons.org/licenses/by/2.0>)
+- `Q84181.jpg`: [Portret Giovannija Antonija Scopoli.jpg](<https://commons.wikimedia.org/wiki/File:Portret_Giovannija_Antonija_Scopoli.jpg>) · Jan Kleinhardt, Johann Balzer · Public domain
+- `Q84284.jpg`: [Christian Doppler.jpg](<https://commons.wikimedia.org/wiki/File:Christian_Doppler.jpg>) · Unknown author · Public domain
+- `Q84305.jpg`: [Johann Bernhard Fischer von Erlach by Ádám Mányoki.jpg](<https://commons.wikimedia.org/wiki/File:Johann_Bernhard_Fischer_von_Erlach_by_%C3%81d%C3%A1m_M%C3%A1nyoki.jpg>) · Ádám Mányoki · Public domain
+- `Q8442.jpg`: [Bundesarchiv Bild 146-2005-0057, Otto von Bismarck.jpg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-2005-0057,_Otto_von_Bismarck.jpg>) · Jacques Pilartz · Public domain
+- `Q84497.jpg`: [Nikolaus Josef Freiherr von Jacquin (Botaniker und Chemiker) (1811), Joseph Krafft.jpg](<https://commons.wikimedia.org/wiki/File:Nikolaus_Josef_Freiherr_von_Jacquin_(Botaniker_und_Chemiker)_(1811),_Joseph_Krafft.jpg>) · Joseph Krafft · Public domain
+- `Q84507.jpg`: [Johann Lucas von Hildebrandt.jpg](<https://commons.wikimedia.org/wiki/File:Johann_Lucas_von_Hildebrandt.jpg>) · Jacob van Schuppen · Public domain
+- `Q8479.jpg`: [Inconnu d'après J.-M. Nattier, Portrait de Pierre Ier (musée de l’Ermitage).jpg](<https://commons.wikimedia.org/wiki/File:Inconnu_d%27apr%C3%A8s_J.-M._Nattier,_Portrait_de_Pierre_Ier_(mus%C3%A9e_de_l%E2%80%99Ermitage).jpg>) · Attributed to Jean-Marc Nattier · Public domain
+- `Q8743.jpg`: [Thomas Edison2.jpg](<https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg>) · Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke · Public domain
+- `Q8772.jpg`: [Fourier2.jpg](<https://commons.wikimedia.org/wiki/File:Fourier2.jpg>) · Julien-Léopold Boilly · Public domain
+- `Q8814.jpg`: [French School - Portrait of Augustin-Louis Cauchy (1789-1857).jpg](<https://commons.wikimedia.org/wiki/File:French_School_-_Portrait_of_Augustin-Louis_Cauchy_(1789-1857).jpg>) · Jean Roller (1798–1866) · Public domain
+- `Q9021.png`: [Max Planck.png](<https://commons.wikimedia.org/wiki/File:Max_Planck.png>) · Courtesy of the Clendening History of Medicine Library, University of Kansas Medical Center. · [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0>)
+- `Q9041.jpg`: [James Watt by Henry Howard.jpg](<https://commons.wikimedia.org/wiki/File:James_Watt_by_Henry_Howard.jpg>) · Henry Howard · Public domain
+- `Q9061.jpg`: [Karl Marx 001 restored.jpg](<https://commons.wikimedia.org/wiki/File:Karl_Marx_001_restored.jpg>) · John Jabez Edwin Mayall · Public domain
+- `Q9095.jpg`: [James-Clerk-Maxwell-1831-1879.jpg](<https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg>) · Unknown author · Public domain
+- `Q91.jpg`: [Abraham Lincoln O-77 matte collodion print.jpg](<https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg>) · Alexander Gardner · Public domain
+- `Q9106.jpg`: [Dmitri Mendeleev.jpg](<https://commons.wikimedia.org/wiki/File:Dmitri_Mendeleev.jpg>) · Original: Unknown authorUnknown author Upload: Germansociety2014 · Public domain
+- `Q9215.jpg`: [Sigmund Freud, by Max Halberstadt (cropped).jpg](<https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg>) · Max Halberstadt · Public domain
+- `Q926.jpg`: [Amundsen in fur skins.jpg](<https://commons.wikimedia.org/wiki/File:Amundsen_in_fur_skins.jpg>) · AnonymousUnknown author · Public domain
+- `Q935.jpg`: [GodfreyKneller-IsaacNewton-1689.jpg](<https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg>) · Godfrey Kneller · Public domain
+- `Q93525.jpg`: [Blaas – Marie von Ebner-Eschenbach.jpg](<https://commons.wikimedia.org/wiki/File:Blaas_%E2%80%93_Marie_von_Ebner-Eschenbach.jpg>) · Karl von Blaas · Public domain
+- `Q937.jpg`: [Albert Einstein Head cleaned.jpg](<https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg>) · Oren Jack Turner · Public domain
+- `Q9381.jpg`: [AdamSmith.jpg](<https://commons.wikimedia.org/wiki/File:AdamSmith.jpg>) · Etching created by Cadell and Davies (1811), John Horsburgh (1828) or R.C. Bell (1872). · Public domain
+- `Q9387.png`: [Max Weber in 1918.png](<https://commons.wikimedia.org/wiki/File:Max_Weber_in_1918.png>) · Ernst Gottmann · Public domain
+- `Q9439.jpg`: [Queen Victoria by Bassano.jpg](<https://commons.wikimedia.org/wiki/File:Queen_Victoria_by_Bassano.jpg>) · Alexander Bassano · Public domain
+- `Q957543.jpg`: [Ernest Henry Shackleton Nadar.jpg](<https://commons.wikimedia.org/wiki/File:Ernest_Henry_Shackleton_Nadar.jpg>) · Nadar · Public domain
+- `Q9916.jpg`: [Dwight D. Eisenhower, official photo portrait, May 29, 1959.jpg](<https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg>) · White House · Public domain

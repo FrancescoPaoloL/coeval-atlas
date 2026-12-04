@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.10.0";
+const UI_VERSION = "0.11.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -790,6 +790,18 @@ function authorLine() {
   return line;
 }
 
+// Every portrait credit, in the public repository next to the files (CREDITS.md, written by portraits.py): the panel
+// lists only the people of the scene. github.com is in ALLOWED_LINK_HOSTS (AUTHOR_LINKS).
+const ALL_PORTRAITS_URL = "https://github.com/francescopaolol/meetime-web/blob/main/portraits/CREDITS.md";
+
+// The line under "Portraits": what the list holds, and the link to every credit. With no portrait listed (the year
+// view, or the scene not loaded yet) only the link.
+function portraitsNote(listed) {
+  const line = makeElement("p", "card-attribution", listed ? "The people of this scene. " : "");
+  line.append(makeLink("card-link", "All the portraits", ALL_PORTRAITS_URL), ".");
+  return line;
+}
+
 // The credits of the scene in the card panel: the portrait of every person of the scene (the person of the scene
 // first, then by name), the licences of texts and data, the map, the versions, the privacy notice, the links to the
 // author. Before the scene is loaded, no portrait is listed.
@@ -809,6 +821,7 @@ function showCredits() {
   cardBody.replaceChildren(
     makeElement("h2", "card-title", "Credits"),
     makeElement("h3", "credits-heading", "Portraits"),
+    portraitsNote(portraits.length > 0),
     ...portraits,
     makeElement("h3", "credits-heading", "Texts and data"),
     cardAttribution(),
