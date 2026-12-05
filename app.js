@@ -12,16 +12,21 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.17.0";
+const UI_VERSION = "0.18.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
 // page and not yet reworked by OpenFreeMap. The page takes ?style=<name> (only names of this list); the light / dark
-// switch of the title writes it. Dark by default (2026-12-04): it goes with the dark panels; bright is the light map.
+// switch of the title writes it. The dark map is fiord (2026-12-05): dark was black on black on a phone in daylight.
+// Default by layout: bright on a phone (MOBILE_LAYOUT), fiord on a wider screen, where it goes with the dark panels.
 const BASE_STYLE_ROOT = "https://tiles.openfreemap.org/styles/";
 const BASE_STYLES = ["positron", "liberty", "bright", "dark", "fiord"];
-const DEFAULT_BASE_STYLE = "dark";
+const DARK_BASE_STYLE = "fiord";
 const LIGHT_BASE_STYLE = "bright";
+// The mobile layout, the same width as the @media of style.css: there the card is a sheet at the bottom of the map,
+// right above the time bar, so when it is open it covers the bottom too. Up here: the default map depends on it.
+const MOBILE_LAYOUT = window.matchMedia("(max-width: 767px), (max-height: 500px)");
+const DEFAULT_BASE_STYLE = MOBILE_LAYOUT.matches ? LIGHT_BASE_STYLE : DARK_BASE_STYLE;
 const pageParameters = new URLSearchParams(window.location.search);
 const askedStyle = pageParameters.get("style");
 
@@ -42,6 +47,17 @@ const BASE_STYLE_URL = BASE_STYLE_ROOT + BASE_STYLE_NAME;
 const DARK_BASE_STYLES = ["dark", "fiord"];
 const DARK_THEME_CLASS = "theme-dark";
 document.documentElement.classList.toggle(DARK_THEME_CLASS, DARK_BASE_STYLES.includes(BASE_STYLE_NAME));
+// Colours that replace the ones of a base style, per style, layer id and paint property. Fiord as served: land
+// (background) #45516E, sea (water) #38435C, read 2026-12-05: too close, land and sea did not part on a phone. The land
+// lighter and the sea darker, same blue-grey hue. Tune these two on the phone, in daylight.
+const FIORD_LAND_COLOR = "#5a6787";
+const FIORD_WATER_COLOR = "#1f2638";
+const STYLE_COLOR_OVERRIDES = {
+  fiord: {
+    background: { "background-color": FIORD_LAND_COLOR },
+    water: { "fill-color": FIORD_WATER_COLOR },
+  },
+};
 
 // First view: Western Europe, where most of the encounters are (Paris holds 405 of 1,026).
 // MapLibre wants [longitude, latitude].
@@ -125,6 +141,10 @@ const LABEL_SEPARATOR = " \u00B7 "; // " · ", between the names of the tooltip
 // A phone has no hover, so no tooltip: a tap (or a click) on a shared label opens the list of its names, one per line
 // (style.css, .stop-label-open), and a second tap closes it.
 const OPEN_LABEL_SEPARATOR = "\n";
+// The label of the place where the person of the scene is now (person view), or of the place chosen (year view): the
+// faces met sit above it, and next to another label they looked as if they were in that other city (2026-12-05).
+// style.css, .stop-label-current.
+const CURRENT_LABEL_CLASS = "stop-label-current";
 // The title of the browser tab: "<person> · MeeTime" (the page title on screen is the site only, index.html).
 const SITE_NAME = "MeeTime";
 const TITLE_SEPARATOR = " \u00B7 "; // " · "
@@ -136,8 +156,11 @@ const META_LINE_PIXELS = 14;
 const META_LINES = 2;
 // A face (36 px), its name label (up to two lines, about 30 px) and a gap.
 const FACE_AND_NAME_PIXELS = 72;
-// First row: a face with its name, meta line and gap stays above the face on the point.
-const FIRST_ROW_OFFSET = FACE_AND_NAME_PIXELS + META_LINES * META_LINE_PIXELS;
+// Extra distance of the first row from the place: the name labels of the faces and of the person on the point covered
+// most of the short leader lines (2026-12-05, Verdi in Paris 1867); this much of line stays free between them.
+const LEADER_FREE_PIXELS = 40;
+// First row: a face with its name, meta line and gap stays above the face on the point, plus the free leader line.
+const FIRST_ROW_OFFSET = FACE_AND_NAME_PIXELS + META_LINES * META_LINE_PIXELS + LEADER_FREE_PIXELS;
 // Distance between two rows: the same height.
 const ROW_SPACING = FACE_AND_NAME_PIXELS + META_LINES * META_LINE_PIXELS;
 // Distance between two faces of a row: the widest name label (110 px, style.css) plus a gap of 10 px, so the labels
@@ -330,10 +353,6 @@ function sceneBounds(places) {
 // the map but not on screen for the eye (Mozart in Vienna under the time bar).
 const topPanels = [document.getElementById("title"), document.getElementById("search")];
 const bottomPanel = document.getElementById("timebar");
-
-// The mobile layout, the same width as the @media of style.css: there the card is a sheet at the bottom of the map,
-// right above the time bar, so when it is open it covers the bottom too.
-const MOBILE_LAYOUT = window.matchMedia("(max-width: 767px), (max-height: 500px)");
 
 // Pixels covered by the panels at the top and at the bottom of the map, measured now (the window can change size).
 function coveredEdges() {
@@ -1016,8 +1035,9 @@ function drawTicks(plan, met) {
 // the city of the map. The ring source is updated only when the city changes, not at every frame.
 // The source is looked up at every change, not kept: the light / dark switch (switchBaseMap) builds a new one. While
 // the new style loads there is none: the city is kept as not drawn, and drawn at the next frame with the source there.
-function cityTracker(plan, places) {
+function cityTracker(plan, places, stopAnchors) {
   let lastHere = null;
+  let lastLabel = null;
   return (clock) => {
     const { here, next } = legPlacesAt(plan, clock);
     const where = next === null ? places.get(here).name : `${places.get(here).name} to ${places.get(next).name}`;
@@ -1028,11 +1048,15 @@ function cityTracker(plan, places) {
       ring.setData(point(places.get(here), {}));
       lastHere = here;
     }
+    if (here !== lastLabel) {
+      stopAnchors.setCurrent(here);
+      lastLabel = here;
+    }
   };
 }
 
-function runClock(plan, places, marker, met, marks) {
-  const showCity = cityTracker(plan, places);
+function runClock(plan, places, marker, met, marks, stopAnchors) {
+  const showCity = cityTracker(plan, places, stopAnchors);
   // journeys: play the whole life, trips included (the box "Journeys" of the time bar); off by default, the clock then
   // jumps from meeting to meeting.
   const state = { clock: plan.first, playing: true, dragging: false, pause: 0, journeys: journeysBox.checked };
@@ -1330,6 +1354,15 @@ function stopLabels(plan, places, stays) {
   // QID of a place -> the place whose label shows it now; filled at every grouping.
   const shownFor = new Map();
   const listeners = [];
+  // The place where the person is now (setCurrent): its label, or the label of its group, is marked.
+  let currentQid = null;
+
+  function markCurrent() {
+    const shown = currentQid === null ? undefined : shownFor.get(currentQid);
+    for (const label of labels) {
+      label.element.classList.toggle(CURRENT_LABEL_CLASS, shown !== undefined && label.place.qid === shown.qid);
+    }
+  }
 
   function arrange() {
     const groups = [];
@@ -1351,6 +1384,7 @@ function stopLabels(plan, places, stays) {
       group.label.names = group.names;
       showStopLabel(group.label);
     }
+    markCurrent();
     for (const listener of listeners) {
       listener();
     }
@@ -1360,6 +1394,10 @@ function stopLabels(plan, places, stays) {
   return {
     shownFor: (qidOfPlace) => shownFor.get(qidOfPlace),
     onArrange: (listener) => listeners.push(listener),
+    setCurrent: (qidOfPlace) => {
+      currentQid = qidOfPlace;
+      markCurrent();
+    },
   };
 }
 
@@ -1410,7 +1448,7 @@ function drawPersonScene(scene, qid, portraits) {
   const onScreen = met.filter((face) => face.moment !== null).length;
   console.log(`${qid}: meetings on screen ${onScreen} of ${met.length}`);
   drawTicks(plan, met);
-  runClock(plan, places, marker, met, marks);
+  runClock(plan, places, marker, met, marks, stopAnchors);
   // Empty for the eye too: encounters that never come on screen (a window that falls while the schedule has the
   // person elsewhere) leave the same map with no face and no tick.
   if (scene.encounters.length === 0 || onScreen === 0) {
@@ -1423,6 +1461,17 @@ function hideModernLayers() {
   for (const layer of map.getStyle().layers) {
     if (!TIMELESS_LAYERS.includes(layer.id)) {
       map.setLayoutProperty(layer.id, "visibility", "none");
+    }
+  }
+}
+
+// The colours of STYLE_COLOR_OVERRIDES on the first style of the map; a swapped style gets them in keepOwnLayers.
+function applyColorOverrides(styleName) {
+  for (const [layerId, paint] of Object.entries(STYLE_COLOR_OVERRIDES[styleName] ?? {})) {
+    if (map.getLayer(layerId) !== undefined) {
+      for (const [property, value] of Object.entries(paint)) {
+        map.setPaintProperty(layerId, property, value);
+      }
     }
   }
 }
@@ -1922,8 +1971,8 @@ setupViewFlag();
 // The other one swaps the base map in place (setStyle), with no reload: the clock, the faces and the card stay where
 // they are (a reload started the life again, 2026-12-04). The faces, labels and marks are HTML Markers and survive the
 // swap; our own layers (OWN_LAYERS) and the timeless filter are carried into the new style by keepOwnLayers. The
-// address is updated (?style=bright for the light map, no ?style for the dark default), so a shared link opens in the
-// same map; no storage, so a new visit on the bare address opens dark.
+// address always gets ?style=<name> (the default depends on the layout), so a shared link opens in the same map on
+// any screen; no storage, so a new visit on the bare address opens the default of its layout.
 const STYLE_PARAMETER = "style";
 // The layers the page adds to the map (drawPersonScene), each with the source of the same name.
 const OWN_LAYERS = ["track-stops", "current-stop"];
@@ -1931,8 +1980,13 @@ const themeButtons = [[document.getElementById("theme-light"), false], [document
 
 // The new base style as the page shows it: the layers not in TIMELESS_LAYERS hidden (unless ?modern), then our own
 // layers and their sources from the style before, on top. `previous` is undefined at the first style of the map.
-function keepOwnLayers(previous, next) {
-  const base = next.layers.map((layer) => (SHOW_MODERN_MAP || TIMELESS_LAYERS.includes(layer.id)
+// The colours of STYLE_COLOR_OVERRIDES for `styleName` go into the paint of their layers.
+function keepOwnLayers(previous, next, styleName) {
+  const overrides = STYLE_COLOR_OVERRIDES[styleName] ?? {};
+  const painted = next.layers.map((layer) => (overrides[layer.id] === undefined
+    ? layer
+    : { ...layer, paint: { ...layer.paint, ...overrides[layer.id] } }));
+  const base = painted.map((layer) => (SHOW_MODERN_MAP || TIMELESS_LAYERS.includes(layer.id)
     ? layer
     : { ...layer, layout: { ...layer.layout, visibility: "none" } }));
   const own = (previous?.layers ?? []).filter((layer) => OWN_LAYERS.includes(layer.id));
@@ -1950,17 +2004,15 @@ function showTheme(dark) {
   }
   document.documentElement.classList.toggle(DARK_THEME_CLASS, dark);
   const address = new URL(window.location.href);
-  if (dark) {
-    address.searchParams.delete(STYLE_PARAMETER);
-  } else {
-    address.searchParams.set(STYLE_PARAMETER, LIGHT_BASE_STYLE);
-  }
+  address.searchParams.set(STYLE_PARAMETER, dark ? DARK_BASE_STYLE : LIGHT_BASE_STYLE);
   window.history.replaceState(null, "", address);
 }
 
 function switchBaseMap(dark) {
-  const name = dark ? DEFAULT_BASE_STYLE : LIGHT_BASE_STYLE;
-  map.setStyle(BASE_STYLE_ROOT + name, { transformStyle: keepOwnLayers });
+  const name = dark ? DARK_BASE_STYLE : LIGHT_BASE_STYLE;
+  map.setStyle(BASE_STYLE_ROOT + name, {
+    transformStyle: (previous, next) => keepOwnLayers(previous, next, name),
+  });
   showTheme(dark);
 }
 
@@ -1991,6 +2043,8 @@ const PAIR_SEPARATOR = " + ";
 const LEVEL_ORDER = ["documented", "plausible", "possible"];
 // The labels of the places of the year shown (HTML Markers), removed when another year is drawn.
 let yearLabels = [];
+// QID of a place of the year shown -> the element of its label, to mark the place chosen (CURRENT_LABEL_CLASS).
+let yearLabelElements = new Map();
 // Counts the years asked: an answer that is not the latest is dropped (years chosen quickly).
 let yearShown = 0;
 // The list of the year shown, kept to come back to it from the card of an encounter.
@@ -2076,9 +2130,11 @@ function drawYearPlaceNames(groups) {
   for (const label of yearLabels) {
     label.remove();
   }
+  yearLabelElements = new Map();
   yearLabels = groups.map(({ place }) => {
     const element = makeElement("div", "stop-label");
     element.append(makeElement("span", "year-place", place.name));
+    yearLabelElements.set(place.qid, element);
     return new Marker({ element }).setLngLat([place.lon, place.lat]).addTo(map);
   });
   if (groups.length > 0) {
@@ -2292,6 +2348,9 @@ function clearYearFaces() {
 function showPlaceOnMap(group, personQid, select) {
   clearYearFaces();
   const { place } = group;
+  for (const [qidOfPlace, element] of yearLabelElements) {
+    element.classList.toggle(CURRENT_LABEL_CLASS, qidOfPlace === place.qid);
+  }
   const lngLat = [place.lon, place.lat];
   const people = peopleOfPlace(group);
   const person = people.find((one) => one.qid === personQid) ?? null;
@@ -2870,6 +2929,7 @@ map.on("load", async () => {
   if (!SHOW_MODERN_MAP) {
     hideModernLayers();
   }
+  applyColorOverrides(BASE_STYLE_NAME);
   styleLoaded = true;
   if (YEAR_VIEW) {
     startYearView();

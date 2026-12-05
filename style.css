@@ -1904,21 +1904,57 @@ body {
   }
 }
 
-/* --- Dark base map (the default, or ?style=fiord; app.js DARK_BASE_STYLES) ------------------------------------------
-   The labels drawn by the page are dark text with a white halo, made for a light map: on a dark one the halo glows and
-   the text fades. Here light text with a black halo (the same halo sizes), in the colours of the dark panels. */
-.theme-dark .stop-label-text,
-.theme-dark .year-place {
-  color: #e8e6e3; /* the text of the dark panels */
-  text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 3px #000000;
+/* --- City names on a plate (both maps) -------------------------------------------------------------------------------
+   The names of the stops and of the places of the year: light text on a dark plate, the look of the panels, on the light
+   map and on the dark one (2026-12-05: a halo alone was thin on the lighter land of fiord). After the rules above, so it
+   wins over their colour and halo. */
+:root {
+  /* Padding of the dark plate under a city name: the padding of the open list (.stop-label-open), so open and closed
+     labels have the same box. */
+  --plate-padding-y: 2px;
+  --plate-padding-x: 6px;
 }
 
+.stop-label-text,
+.year-place {
+  padding: var(--plate-padding-y) var(--plate-padding-x);
+  border-radius: 3px;
+  background: rgba(30, 32, 36, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color: #e8e6e3; /* the text of the dark panels */
+  text-shadow: none;
+}
+
+/* The stop label keeps its text where it was: the plate grows around it (.stop-label-text is placed by its corner;
+   .year-place is centred, it needs no shift). */
+.stop-label-text {
+  margin: calc(-1 * var(--plate-padding-y)) 0 0 calc(-1 * var(--plate-padding-x));
+}
+
+/* The open list of a shared label ("Milan +5"): the same dark plate. */
+.stop-label-open {
+  background: rgba(30, 32, 36, 0.96);
+}
+
+/* The place of the meetings on screen (app.js, CURRENT_LABEL_CLASS): the plate in the red of the track, so the faces
+   above it are read at that place, not at a city label next to them. */
+.stop-label-current .stop-label-text,
+.stop-label-current .year-place {
+  background: #c0392b; /* the colour of the track (TRACK_COLOR in app.js) */
+  color: #ffffff;
+}
+
+/* --- Dark base map (fiord, the default on a wide screen; app.js DARK_BASE_STYLES) -------------------------------------
+   The life marks are red text with a white halo, made for a light map: on a dark one the halo glows. Here a black halo
+   and the light red of the card. */
 .theme-dark .life-mark-text {
   color: #e8796e; /* the light red of the card: the dark red of the track is too dim on the dark map */
   text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 3px #000000;
 }
 
-/* The open list of a shared label ("Milan +5"): the dark panel, not the light one. */
-.theme-dark .stop-label-open {
-  background: rgba(30, 32, 36, 0.96);
+/* The leader lines of the people met: blue on the blue-grey land of fiord, 2 px dashed, they vanished (2026-12-05,
+   Verdi in Paris 1867). On the dark map one warm amber for every level, the opposite of the blue land and sea; the
+   level still reads from the line (solid, dashed, dotted) and from the ring of the face. */
+.theme-dark .figure-leader {
+  border-top-color: #f5c542;
 }
