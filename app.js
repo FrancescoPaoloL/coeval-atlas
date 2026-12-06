@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.18.1";
+const UI_VERSION = "0.18.2";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -202,6 +202,9 @@ const map = new MapLibreMap({
   style: BASE_STYLE_URL,
   center: START_CENTER,
   zoom: START_ZOOM,
+  // One world only: by default MapLibre draws copies of the world left and right, so zoomed out the same places (and
+  // their HTML markers) showed twice (2026-12-06). Read in maplibre-gl.mjs 6.16.0: renderWorldCopies, default true.
+  renderWorldCopies: false,
 });
 
 // Errors of MapLibre (style, tiles, worker) go to the console, so a blocked request is easy to see. Before the style
