@@ -689,7 +689,7 @@ body {
 }
 
 /* The title of the site: a small dark panel at the top left, over the map (the card of an encounter sits on the
-   right). Same dark look as the card. A wordmark in the book face of the date: "Mee" white, "Time" in italic, in the
+   right). Same dark look as the card. A wordmark in the book face of the date: "Coeval" white, "Atlas" in italic, in the
    light red of the card (the red of the track); under it what the site shows, small and grey. */
 #title {
   position: absolute;
