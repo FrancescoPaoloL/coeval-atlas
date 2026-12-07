@@ -1,4 +1,4 @@
-// Entry of the MeeTime UI. Fifth step: the person view of one life. The face of the person moves along the track
+// Entry of the Coeval Atlas UI. Fifth step: the person view of one life. The face of the person moves along the track
 // (animation.js), every trip the same length on screen; the people met appear above the place of each encounter, with
 // a pulse, while both are there. A time bar plays, pauses, jumps from meeting to meeting and can be dragged with the
 // mouse. A click on a face met opens the card of the encounter; the search opens another person, and the levels of the
@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.18.2";
+const UI_VERSION = "0.19.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -145,8 +145,8 @@ const OPEN_LABEL_SEPARATOR = "\n";
 // faces met sit above it, and next to another label they looked as if they were in that other city (2026-12-05).
 // style.css, .stop-label-current.
 const CURRENT_LABEL_CLASS = "stop-label-current";
-// The title of the browser tab: "<person> · MeeTime" (the page title on screen is the site only, index.html).
-const SITE_NAME = "MeeTime";
+// The title of the browser tab: "<person> · Coeval Atlas" (the page title on screen is the site only, index.html).
+const SITE_NAME = "Coeval Atlas";
 const TITLE_SEPARATOR = " \u00B7 "; // " · "
 // The people met on screen at one place sit in rows ABOVE it, so the person of the scene keeps the place itself and
 // no name label (under each face) falls on another face. Pixels, from the point of the place to the centre of a face.
@@ -837,11 +837,11 @@ function privacyLine() {
   return line;
 }
 
-// The links to the author, the last line of Credits: the public meetime-web repository (the only repository linked:
+// The links to the author, the last line of Credits: the public coeval-atlas repository (the only repository linked:
 // the API stays private), LinkedIn and the blog. No name and no email. The same three as the static line at the foot of
 // the introduction (index.html); their hosts are in ALLOWED_LINK_HOSTS.
 const AUTHOR_LINKS = [
-  ["Code", "https://github.com/francescopaolol/meetime-web"],
+  ["Code", "https://github.com/francescopaolol/coeval-atlas"],
   ["LinkedIn", "https://www.linkedin.com/in/francescopl"],
   ["Blog", "https://francescopaolol.github.io/"],
 ];
@@ -860,7 +860,7 @@ function authorLine() {
 
 // Every portrait credit, in the public repository next to the files (CREDITS.md, written by portraits.py): the panel
 // lists only the people of the scene. github.com is in ALLOWED_LINK_HOSTS (AUTHOR_LINKS).
-const ALL_PORTRAITS_URL = "https://github.com/francescopaolol/meetime-web/blob/main/portraits/CREDITS.md";
+const ALL_PORTRAITS_URL = "https://github.com/francescopaolol/coeval-atlas/blob/main/portraits/CREDITS.md";
 
 // The line under "Portraits": what the list holds, and the link to every credit. With no portrait listed (the scene
 // not loaded yet, or nobody of it with a portrait) only the link.
@@ -2599,7 +2599,7 @@ function showEmptyNotice(person, hidden) {
 // ad block lists may block the shared Azure domain too) or no network; otherwise the API answered with an error status.
 function showLoadError(what, blocked) {
   const notice = document.getElementById("notice");
-  const text = blocked ? `The ${what} of MeeTime could not be reached.` : `The server of MeeTime answered with an error.`;
+  const text = blocked ? `The ${what} of Coeval Atlas could not be reached.` : `The server of Coeval Atlas answered with an error.`;
   const hint = blocked
     ? "An ad blocker or a script blocker (such as NoScript) may block it: allow this site, then reload. Or check the connection."
     : "Try again in a minute.";

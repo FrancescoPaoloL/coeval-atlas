@@ -18,7 +18,7 @@
     response, and neither http.server nor Pages sends one), so the tile requests of the worker are not restricted here.
   -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; worker-src 'self'; style-src 'self'; img-src 'self' data: https://meetime.goatcounter.com; connect-src 'self' https://tiles.openfreemap.org https://45.95.174.89 https://meetime.goatcounter.com; base-uri 'none'; form-action 'none'">
-  <title>MeeTime</title>
+  <title>Coeval Atlas</title>
   <link rel="stylesheet" href="vendor/maplibre-gl-6.16.0/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
@@ -56,7 +56,7 @@
        are left out until the hand reading of the 20 strongest. -->
   <dialog id="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" class="intro-title">Who could have met whom</h2>
-    <p class="intro-text">MeeTime maps people born between 1600 and 1900 who were in the same city in the same years,
+    <p class="intro-text">Coeval Atlas maps people born between 1600 and 1900 who were in the same city in the same years,
       read from Wikipedia and Wikidata.</p>
     <!-- The same words as the legend (app.js, LEGEND_NOTE and LEGEND): what every encounter shares, then what sets the
          levels apart. A change of one changes the other. -->
@@ -98,11 +98,11 @@
     <!-- Opens the privacy notice (app.js, setupPrivacy), a dialog over this one. -->
     <p class="intro-hint intro-privacy">No cookies.
       <button id="privacy-open" class="intro-link" type="button">Privacy</button></p>
-    <!-- Links to the author, the same three as the last line of Credits (app.js, AUTHOR_LINKS): the public meetime-web
+    <!-- Links to the author, the same three as the last line of Credits (app.js, AUTHOR_LINKS): the public coeval-atlas
          repository (the only repository linked: the API stays private), LinkedIn and the blog. No name and no email.
          Static links: they do not pass safeLinkUrl. -->
     <p class="intro-hint intro-author">
-      <a href="https://github.com/francescopaolol/meetime-web" target="_blank" rel="noopener noreferrer">Code</a> &middot;
+      <a href="https://github.com/francescopaolol/coeval-atlas" target="_blank" rel="noopener noreferrer">Code</a> &middot;
       <a href="https://www.linkedin.com/in/francescopl" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot;
       <a href="https://francescopaolol.github.io/" target="_blank" rel="noopener noreferrer">Blog</a></p>
   </dialog>
@@ -113,9 +113,9 @@
        Strasbourg (ipinfo.io). A change to any of these changes this text. Static links: they do not pass safeLinkUrl. -->
   <dialog id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title" class="intro-title">Privacy</h2>
-    <p class="intro-text">MeeTime is a personal, non-commercial project by Francesco Paolo Lezza. Contact: the
-      <a href="https://github.com/francescopaolol/meetime-web/issues" target="_blank" rel="noopener noreferrer">issues
-      of the meetime-web repository</a>.</p>
+    <p class="intro-text">Coeval Atlas is a personal, non-commercial project by Francesco Paolo Lezza. Contact: the
+      <a href="https://github.com/francescopaolol/coeval-atlas/issues" target="_blank" rel="noopener noreferrer">issues
+      of the coeval-atlas repository</a>.</p>
     <ul class="intro-list">
       <li>No cookies. One flag in your browser's local storage remembers that you have seen the introduction.</li>
       <li>Visits are counted with
@@ -126,7 +126,7 @@
       <li>The site is hosted on GitHub Pages (GitHub, United States), which may log visitor IPs for security
         (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
         target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
-      <li>Scenes come from the MeeTime API on a server rented from RackNerd, located in France. It keeps no access
+      <li>Scenes come from the Coeval Atlas API on a server rented from RackNerd, located in France. It keeps no access
         logs; IP addresses are held in memory briefly, for rate limiting only.</li>
       <li>Map tiles come from OpenFreeMap, which receives your IP address like any site your browser loads from.</li>
     </ul>
