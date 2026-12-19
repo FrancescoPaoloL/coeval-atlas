@@ -1,0 +1,302 @@
+[
+ {
+  "a": {
+   "qid": "Q5582",
+   "name": "Vincent van Gogh"
+  },
+  "b": {
+   "qid": "Q9061",
+   "name": "Karl Marx"
+  },
+  "place": {
+   "qid": "Q84",
+   "name": "London"
+  },
+  "year": 1873
+ },
+ {
+  "a": {
+   "qid": "Q1268",
+   "name": "Frédéric Chopin"
+  },
+  "b": {
+   "qid": "Q529",
+   "name": "Louis Pasteur"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1844
+ },
+ {
+  "a": {
+   "qid": "Q7186",
+   "name": "Marie Curie"
+  },
+  "b": {
+   "qid": "Q7199",
+   "name": "Marcel Proust"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1891
+ },
+ {
+  "a": {
+   "qid": "Q7231",
+   "name": "Rosa Luxemburg"
+  },
+  "b": {
+   "qid": "Q937",
+   "name": "Albert Einstein"
+  },
+  "place": {
+   "qid": "Q64",
+   "name": "Berlin"
+  },
+  "year": 1919
+ },
+ {
+  "a": {
+   "qid": "Q33760",
+   "name": "Bertrand Russell"
+  },
+  "b": {
+   "qid": "Q882",
+   "name": "Charlie Chaplin"
+  },
+  "place": {
+   "qid": "Q65",
+   "name": "Los Angeles"
+  },
+  "year": 1939
+ },
+ {
+  "a": {
+   "qid": "Q9106",
+   "name": "Dmitri Mendeleev"
+  },
+  "b": {
+   "qid": "Q991",
+   "name": "Fyodor Dostoevsky"
+  },
+  "place": {
+   "qid": "Q656",
+   "name": "Saint Petersburg"
+  },
+  "year": 1881
+ },
+ {
+  "a": {
+   "qid": "Q33977",
+   "name": "Jules Verne"
+  },
+  "b": {
+   "qid": "Q9711",
+   "name": "Honoré de Balzac"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1850
+ },
+ {
+  "a": {
+   "qid": "Q7085",
+   "name": "Niels Bohr"
+  },
+  "b": {
+   "qid": "Q9391",
+   "name": "Ludwig Wittgenstein"
+  },
+  "place": {
+   "qid": "Q350",
+   "name": "Cambridge"
+  },
+  "year": 1911
+ },
+ {
+  "a": {
+   "qid": "Q36661",
+   "name": "Henrik Ibsen"
+  },
+  "b": {
+   "qid": "Q9021",
+   "name": "Max Planck"
+  },
+  "place": {
+   "qid": "Q1726",
+   "name": "Munich"
+  },
+  "year": 1880
+ },
+ {
+  "a": {
+   "qid": "Q44403",
+   "name": "Heinrich Heine"
+  },
+  "b": {
+   "qid": "Q9235",
+   "name": "Georg Wilhelm Friedrich Hegel"
+  },
+  "place": {
+   "qid": "Q64",
+   "name": "Berlin"
+  },
+  "year": 1821
+ },
+ {
+  "a": {
+   "qid": "Q23434",
+   "name": "Ernest Hemingway"
+  },
+  "b": {
+   "qid": "Q7314",
+   "name": "Igor Stravinsky"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1921
+ },
+ {
+  "a": {
+   "qid": "Q38757",
+   "name": "Bertolt Brecht"
+  },
+  "b": {
+   "qid": "Q9387",
+   "name": "Max Weber"
+  },
+  "place": {
+   "qid": "Q1726",
+   "name": "Munich"
+  },
+  "year": 1920
+ },
+ {
+  "a": {
+   "qid": "Q11758",
+   "name": "L. L. Zamenhof"
+  },
+  "b": {
+   "qid": "Q7315",
+   "name": "Pyotr Ilyich Tchaikovsky"
+  },
+  "place": {
+   "qid": "Q649",
+   "name": "Moscow"
+  },
+  "year": 1881
+ },
+ {
+  "a": {
+   "qid": "Q535",
+   "name": "Victor Hugo"
+  },
+  "b": {
+   "qid": "Q81082",
+   "name": "Henri Poincaré"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1885
+ },
+ {
+  "a": {
+   "qid": "Q44481",
+   "name": "Pierre-Simon Laplace"
+  },
+  "b": {
+   "qid": "Q517",
+   "name": "Napoleon"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1792
+ },
+ {
+  "a": {
+   "qid": "Q45661",
+   "name": "Coco Chanel"
+  },
+  "b": {
+   "qid": "Q47484",
+   "name": "André Gide"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1922
+ },
+ {
+  "a": {
+   "qid": "Q46096",
+   "name": "Felix Mendelssohn"
+  },
+  "b": {
+   "qid": "Q7351",
+   "name": "Robert Schumann"
+  },
+  "place": {
+   "qid": "Q2079",
+   "name": "Leipzig"
+  },
+  "year": 1843
+ },
+ {
+  "a": {
+   "qid": "Q39599",
+   "name": "Christiaan Huygens"
+  },
+  "b": {
+   "qid": "Q687",
+   "name": "Molière"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1673
+ },
+ {
+  "a": {
+   "qid": "Q132805",
+   "name": "Thomas Hardy"
+  },
+  "b": {
+   "qid": "Q9095",
+   "name": "James Clerk Maxwell"
+  },
+  "place": {
+   "qid": "Q84",
+   "name": "London"
+  },
+  "year": 1865
+ },
+ {
+  "a": {
+   "qid": "Q675",
+   "name": "André-Marie Ampère"
+  },
+  "b": {
+   "qid": "Q8772",
+   "name": "Joseph Fourier"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1824
+ }
+]

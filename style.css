@@ -385,7 +385,8 @@ body {
   height: 10px;
 }
 
-#legend {
+#legend,
+#fact {
   position: absolute;
   left: var(--legend-edge);
   bottom: calc(var(--legend-bottom) + var(--legend-button-height) + var(--legend-gap));
@@ -399,12 +400,14 @@ body {
   color: #e8e6e3;
 }
 
-#legend[hidden] {
+#legend[hidden],
+#fact[hidden] {
   display: none;
 }
 
 /* The close button, as in the card (#card-close). */
-#legend-close {
+#legend-close,
+#fact-close {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -459,6 +462,25 @@ body {
   padding-bottom: 8px;
   border-bottom: 1px solid #44474d;
   font-size: 12px;
+}
+
+/* The fact of the "Did you know?" box (app.js, showFact): the book face of the notice, a bit smaller. */
+.fact-text {
+  margin: 6px 0;
+  font: 16px Georgia, "DejaVu Serif", serif;
+  color: #ffffff;
+}
+
+/* "Another" and "Show <year>" side by side, against the right edge. */
+#fact-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* "Show <year>" is a link in the look of a button. */
+#fact-buttons a {
+  text-decoration: none;
 }
 
 /* 12 px: a face (36 px) at a third, the ring 2 px so dashes and dots still read. */
@@ -1968,7 +1990,8 @@ body {
   }
 
   #legend-open,
-  #legend {
+  #legend,
+  #fact {
     left: var(--folded-edge);
     bottom: auto;
   }
@@ -1978,7 +2001,8 @@ body {
   }
 
   /* Under the button; scrolling if the screen is short (a phone sideways). */
-  #legend {
+  #legend,
+  #fact {
     top: calc(var(--legend-top) + var(--legend-button-height) + var(--legend-gap));
     max-height: calc(100dvh - var(--legend-top) - var(--legend-button-height) - 2 * var(--legend-gap));
     overflow-y: auto;

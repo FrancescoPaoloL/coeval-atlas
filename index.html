@@ -38,6 +38,8 @@
       <button id="intro-open" class="title-credits" type="button">About</button>
       <!-- Opens the credits of the scene in the card panel (app.js, showCredits): portraits, texts and data, map. -->
       <button id="credits-open" class="title-credits" type="button">Credits</button>
+      <!-- Opens a "Did you know?" fact (app.js, setupFacts); hidden until did_you_know.json is loaded. -->
+      <button id="fact-open" class="title-credits" type="button" hidden>Did you know?</button>
       <!-- The light / dark switch of the base map (app.js, setupThemeSwitch): the pressed button is the map of the page,
            the other swaps the map in place (no reload) and writes ?style in the address. Dark by default. U+FE0E: the sun
            as text, not as a colour emoji. -->
@@ -244,6 +246,14 @@
     <h2 class="legend-title">Levels</h2>
     <p id="legend-note"></p>
     <div id="legend-items"></div>
+  </div>
+  <!-- The "Did you know?" box (app.js, setupFacts): one documented fact, "Another" and "Show <year>". Where the legend
+       opens, in its look; the two close each other. -->
+  <div id="fact" hidden>
+    <button id="fact-close" type="button" title="Close" aria-label="Close">&#x2715;</button>
+    <h2 class="legend-title">Did you know?</h2>
+    <div id="fact-body"></div>
+    <div id="fact-buttons"></div>
   </div>
 </body>
 </html>

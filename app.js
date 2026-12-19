@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.22.0";
+const UI_VERSION = "0.23.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -2254,8 +2254,12 @@ const PLACE_CLOSED_SYMBOL = "\u25B8"; // "▸"
 const LEVEL_ORDER = ["documented", "plausible", "possible"];
 // The labels of the places of the year shown (HTML Markers), removed when another year is drawn.
 let yearLabels = [];
-// QID of a place of the year shown -> the element of its label, to mark the place chosen (CURRENT_LABEL_CLASS).
-let yearLabelElements = new Map();
+// The same labels as data for the grouping (arrangeYearLabels): {place, element, text, names, open, year}, in the
+// order of the list (most encounters first). Places close on screen share one label ("Paris +3"), as the stop labels
+// of the person view: around Paris the names of the year covered each other (2026-12-19, 1794).
+let yearLabelItems = [];
+// QID of the place chosen in the list, or null: its label always heads its group, marked and with the window under it.
+let yearChosenPlace = null;
 // Counts the years asked: an answer that is not the latest is dropped (years chosen quickly).
 let yearShown = 0;
 // The window of the year shown ("1831", "1830-1834"), written under the name of the place chosen, as the year of the
@@ -2337,20 +2341,60 @@ function commonYears(stayA, stayB) {
   return years(start, end);
 }
 
-// The names of the places of the year on the map, centred on their point (style.css, .year-place), then the camera
-// frames them in the free part of the map. No circles: the encounters themselves are in the list.
+// Groups the labels of the year at the current zoom, greedy as stopLabels: the place chosen first, then the places
+// with most encounters; a label closer than LABEL_MERGE_PIXELS to a head joins its group and is hidden. The head shows
+// "Paris +3" (a tap opens the names, showStopLabel); the head of the place chosen is marked and shows the window.
+function arrangeYearLabels() {
+  const chosen = yearLabelItems.filter((label) => label.place.qid === yearChosenPlace);
+  const others = yearLabelItems.filter((label) => label.place.qid !== yearChosenPlace);
+  const heads = [];
+  for (const label of [...chosen, ...others]) {
+    const point = map.project([label.place.lon, label.place.lat]);
+    const head = heads.find((one) => Math.hypot(one.point.x - point.x, one.point.y - point.y) < LABEL_MERGE_PIXELS);
+    if (head) {
+      head.names.push(label.place.name);
+      label.element.hidden = true;
+      label.open = false;
+    } else {
+      heads.push({ point, names: [label.place.name], label });
+      label.element.hidden = false;
+    }
+  }
+  for (const { names, label } of heads) {
+    const current = label.place.qid === yearChosenPlace;
+    label.names = names;
+    label.year = current ? yearWindowText : null;
+    label.element.classList.toggle(CURRENT_LABEL_CLASS, current);
+    showStopLabel(label);
+  }
+}
+map.on("zoom", arrangeYearLabels);
+
+// The names of the places of the year on the map, centred on their point (style.css, .year-place), grouped when close
+// (arrangeYearLabels), then the camera frames them in the free part of the map. No circles: the encounters themselves
+// are in the list.
 function drawYearPlaceNames(groups) {
   clearYearFaces();
   for (const label of yearLabels) {
     label.remove();
   }
-  yearLabelElements = new Map();
-  yearLabels = groups.map(({ place }) => {
+  yearChosenPlace = null;
+  yearLabelItems = groups.map(({ place }) => {
     const element = makeElement("div", "stop-label");
-    element.append(makeElement("span", "year-place", place.name));
-    yearLabelElements.set(place.qid, element);
-    return new Marker({ element }).setLngLat([place.lon, place.lat]).addTo(map);
+    const text = makeElement("span", "year-place");
+    element.append(text);
+    const label = { place, element, text, names: [place.name], open: false, year: null };
+    text.addEventListener("click", () => {
+      if (label.names.length > 1) {
+        label.open = !label.open;
+        showStopLabel(label);
+      }
+    });
+    return label;
   });
+  yearLabels = yearLabelItems.map(({ place, element }) => new Marker({ element }).setLngLat([place.lon, place.lat])
+    .addTo(map));
+  arrangeYearLabels();
   if (groups.length > 0) {
     const points = groups.map(({ place }) => [place.lon, place.lat]);
     map.fitBounds(boundsOf(points), { padding: panelPadding(FIT_PADDING), maxZoom: YEAR_MAX_ZOOM });
@@ -2587,16 +2631,9 @@ function clearYearFaces() {
 function showPlaceOnMap(group, personQid, select) {
   clearYearFaces();
   const { place } = group;
-  for (const [qidOfPlace, element] of yearLabelElements) {
-    const current = qidOfPlace === place.qid;
-    element.classList.toggle(CURRENT_LABEL_CLASS, current);
-    // The window under the name of the place chosen only (style.css, .stop-label-year).
-    const name = element.querySelector(".year-place");
-    name.querySelector(".stop-label-year")?.remove();
-    if (current && yearWindowText !== null) {
-      name.append(makeElement("span", "stop-label-year", yearWindowText));
-    }
-  }
+  // The label of the place chosen heads its group, marked, with the window under its name (arrangeYearLabels).
+  yearChosenPlace = place.qid;
+  arrangeYearLabels();
   const lngLat = [place.lon, place.lat];
   const people = peopleOfPlace(group);
   const person = people.find((one) => one.qid === personQid) ?? null;
@@ -2930,6 +2967,10 @@ function legendRing(level) {
 
 function setLegendOpen(open) {
   legendPanel.hidden = !open;
+  // One panel at a time in that corner: the legend closes the "Did you know?" box (setupFacts).
+  if (open) {
+    document.getElementById("fact").hidden = true;
+  }
   legendButton.setAttribute("aria-expanded", String(open));
 }
 
@@ -3022,6 +3063,106 @@ function setupIntro() {
   }
 }
 setupIntro();
+
+// --- Did you know -----------------------------------------------------------------------------------------------------
+
+// The "Did you know?" box (index.html, #fact-open and #fact): one fact at random from did_you_know.json (written by
+// src/retrieval/did_you_know.py, read by hand: documented pairs only), once per tab when the page opens, and another at
+// every "Another". The sentence says "both in <place> in <year>", never "met": a documented encounter is co-presence
+// (NOT_PROOF_TEXT). "Show <year>" opens the year view on the first person of the pair at that place. It sits where the
+// legend opens, and the two close each other. Not over the introduction: at the first visit the introduction speaks.
+const factPanel = document.getElementById("fact");
+const factButton = document.getElementById("fact-open");
+// Served with the site, next to the page.
+const FACTS_URL = "did_you_know.json";
+// The key in the session storage that says the box was shown in this tab: a change of person or view reloads the page,
+// and the box must not come back at every reload. Storage off or throwing: it shows at every page.
+const FACT_SHOWN_KEY = "meetime.factShown";
+const FACT_SHOWN_VALUE = "1";
+// The only level of the facts (did_you_know.py).
+const FACT_LEVEL = "documented";
+// The facts loaded, and the index of the one on screen (null: none yet).
+let facts = [];
+let factIndex = null;
+
+function factShownInTab() {
+  try {
+    return window.sessionStorage.getItem(FACT_SHOWN_KEY) === FACT_SHOWN_VALUE;
+  } catch {
+    return false;
+  }
+}
+
+function rememberFactShown() {
+  try {
+    window.sessionStorage.setItem(FACT_SHOWN_KEY, FACT_SHOWN_VALUE);
+  } catch {
+    // Nothing to do: without storage the box comes back at the next page.
+  }
+}
+
+// The address of the year view on a fact: the year, the first person chosen at the place, the level of the facts.
+// QIDs and year come from our own file; only checked values go in.
+function factAddress(fact) {
+  const parameters = new URLSearchParams({ view: VIEW_YEAR, year: fact.year, level: FACT_LEVEL });
+  if (QID_PATTERN.test(fact.a.qid) && QID_PATTERN.test(fact.place.qid)) {
+    parameters.set("person", fact.a.qid);
+    parameters.set(PLACE_PARAMETER, fact.place.qid);
+  }
+  return `?${parameters}`;
+}
+
+// A fact at random, never the one on screen twice in a row.
+function showFact() {
+  if (facts.length === 0) {
+    return;
+  }
+  let index = Math.floor(Math.random() * facts.length);
+  if (facts.length > 1 && index === factIndex) {
+    index = (index + 1) % facts.length;
+  }
+  factIndex = index;
+  const fact = facts[index];
+  const level = makeElement("span", "intro-level intro-documented", LEVEL_NAMES[FACT_LEVEL]);
+  const sentence = makeElement(
+    "p", "fact-text", `${fact.a.name} and ${fact.b.name} were both in ${fact.place.name} in ${fact.year}.`,
+  );
+  document.getElementById("fact-body").replaceChildren(
+    level, sentence, makeElement("p", "notice-hint", NOT_PROOF_TEXT),
+  );
+  const show = makeElement("a", "notice-button notice-continue", `Show ${fact.year}`);
+  show.href = factAddress(fact);
+  const another = makeElement("button", "notice-button", "Another");
+  another.type = "button";
+  another.addEventListener("click", showFact);
+  document.getElementById("fact-buttons").replaceChildren(another, show);
+  setLegendOpen(false);
+  factPanel.hidden = false;
+  rememberFactShown();
+}
+
+// The file with the page; the title button shows only once it is there. A failed load leaves no button and no box.
+async function setupFacts() {
+  document.getElementById("fact-close").addEventListener("click", () => {
+    factPanel.hidden = true;
+  });
+  factButton.addEventListener("click", showFact);
+  try {
+    const response = await fetch(FACTS_URL);
+    if (!response.ok) {
+      throw new Error(`${FACTS_URL}: ${response.status}`);
+    }
+    facts = await response.json();
+  } catch (error) {
+    console.error("Facts:", error);
+    return;
+  }
+  factButton.hidden = false;
+  if (!factShownInTab() && !introOpen()) {
+    showFact();
+  }
+}
+setupFacts();
 
 // --- Privacy --------------------------------------------------------------------------------------------------------
 
