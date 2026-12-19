@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.21.3";
+const UI_VERSION = "0.22.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -88,6 +88,14 @@ const START_YEAR = YEAR_PATTERN.test(askedYear) ? Number(askedYear) : null;
 // view loads the page again, like a change of person: the scene is built once per page.
 const VIEW_YEAR = "year";
 const YEAR_VIEW = pageParameters.get("view") === VIEW_YEAR;
+// From the person view to the year view the page keeps who and where: ?person, ?year (the year of the clock) and
+// ?place=<QID> (where the person was then), written by setupViewFlag. The year view opens with that person chosen at
+// that place (initialSelection), once, at the first year shown. Only a QID is accepted, as for ?person.
+const PLACE_PARAMETER = "place";
+const askedPlace = pageParameters.get(PLACE_PARAMETER) ?? "";
+let initialYearChoice = YEAR_VIEW && pageParameters.has("person")
+  ? { person: PERSON_QID, place: QID_PATTERN.test(askedPlace) ? askedPlace : null }
+  : null;
 // Levels asked to the API, chosen with ?level=<choice> in the address (the selector of the time bar sets it): one level
 // alone, or all of them. "all" is every level loaded: "possible" joins it when it is loaded.
 // The default depends on the view (a ?level in the address always wins, so a shared link keeps its levels):
@@ -1113,19 +1121,24 @@ function drawTicks(plan, met) {
 function cityTracker(plan, places, stopAnchors) {
   let lastHere = null;
   let lastLabel = null;
+  let lastYear = null;
   return (clock) => {
     const { here, next } = legPlacesAt(plan, clock);
     const where = next === null ? places.get(here).name : `${places.get(here).name} to ${places.get(next).name}`;
-    clockDate.textContent = clockLabel(clock);
+    // At the end of the life the clock is the end of the last year (1856.0 for Gauss, dead 1855): shown as 1855.
+    const year = clockLabel(Math.min(clock, plan.last - STEP_EPSILON_YEARS));
+    clockDate.textContent = year;
     clockPlace.textContent = where;
     const ring = map.getSource("current-stop");
     if (here !== lastHere && ring !== undefined) {
       ring.setData(point(places.get(here), {}));
       lastHere = here;
     }
-    if (here !== lastLabel) {
-      stopAnchors.setCurrent(here);
+    // The current label shows the year too: written again when the place or the year changes, not at every frame.
+    if (here !== lastLabel || year !== lastYear) {
+      stopAnchors.setCurrent(here, year);
       lastLabel = here;
+      lastYear = year;
     }
   };
 }
@@ -1237,6 +1250,7 @@ function runClock(plan, places, marker, met, marks, stopAnchors) {
     jump(clock);
     followPerson();
   };
+  scenePlaceAndYear = () => ({ place: legPlacesAt(plan, state.clock).here, year: Math.floor(Math.min(state.clock, plan.last - STEP_EPSILON_YEARS)) });
 
   // The clock after `seconds` of play. A trip runs (the movement is the show); at a stop the clock jumps at once to the
   // next meeting or to the departure, whichever comes first (the end of the life at the last stop): the years with
@@ -1387,13 +1401,17 @@ function yearsPerPlace(stays) {
 }
 
 // The text of a stop label: the first name and how many more ("Milan +5", the names in the tooltip), or, open, every
-// name of its group one per line. A label alone is never open.
+// name of its group one per line. A label alone is never open. The current label (label.year set, by markCurrent of
+// stopLabels) shows the year of the clock on a line of its own under the names, smaller (style.css,
+// .stop-label-year): on the same line the label grew past LABEL_MERGE_PIXELS and ran under the next city.
 function showStopLabel(label) {
   const more = label.names.length - 1;
   const open = label.open && more > 0;
-  label.text.textContent = open
+  const names = open
     ? label.names.join(OPEN_LABEL_SEPARATOR)
     : label.names[0] + (more > 0 ? `${MORE_NAMES_PREFIX}${more}` : "");
+  const year = label.year === null ? [] : [makeElement("span", "stop-label-year", label.year)];
+  label.text.replaceChildren(names, ...year);
   label.text.title = more > 0 && !open ? label.names.join(LABEL_SEPARATOR) : "";
   label.text.classList.toggle("stop-label-shared", more > 0);
   label.text.classList.toggle("stop-label-open", open);
@@ -1416,7 +1434,7 @@ function stopLabels(plan, places, stays) {
     const text = makeElement("span", "stop-label-text");
     element.append(text);
     new Marker({ element }).setLngLat([place.lon, place.lat]).addTo(map);
-    const label = { place, element, text, names: [place.name], open: false };
+    const label = { place, element, text, names: [place.name], open: false, year: null };
     text.addEventListener("click", () => {
       if (label.names.length > 1) {
         label.open = !label.open;
@@ -1429,13 +1447,21 @@ function stopLabels(plan, places, stays) {
   // QID of a place -> the place whose label shows it now; filled at every grouping.
   const shownFor = new Map();
   const listeners = [];
-  // The place where the person is now (setCurrent): its label, or the label of its group, is marked.
+  // The place where the person is now and the year of the clock (setCurrent): its label, or the label of its group, is
+  // marked and shows the year.
   let currentQid = null;
+  let currentYear = null;
 
   function markCurrent() {
     const shown = currentQid === null ? undefined : shownFor.get(currentQid);
     for (const label of labels) {
-      label.element.classList.toggle(CURRENT_LABEL_CLASS, shown !== undefined && label.place.qid === shown.qid);
+      const current = shown !== undefined && label.place.qid === shown.qid;
+      label.element.classList.toggle(CURRENT_LABEL_CLASS, current);
+      label.year = current ? currentYear : null;
+      // A hidden label (inside a group) is written again when it heads a group.
+      if (!label.element.hidden) {
+        showStopLabel(label);
+      }
     }
   }
 
@@ -1469,8 +1495,9 @@ function stopLabels(plan, places, stays) {
   return {
     shownFor: (qidOfPlace) => shownFor.get(qidOfPlace),
     onArrange: (listener) => listeners.push(listener),
-    setCurrent: (qidOfPlace) => {
+    setCurrent: (qidOfPlace, year) => {
       currentQid = qidOfPlace;
+      currentYear = year;
       markCurrent();
     },
   };
@@ -1562,6 +1589,9 @@ const searchYear = document.getElementById("search-year");
 let searchedName = "";
 // Moves the clock of the scene: set by runClock when the scene is there, null before.
 let jumpToClock = null;
+// Where the person of the scene is and the year of the clock ({place, year}): set by runClock, null before. Read by
+// the view flag, so the year view opens on them.
+let scenePlaceAndYear = null;
 // Plays (true) or pauses (false) the clock of the scene: set by runClock, null before. Used by the notice.
 let playClock = null;
 // True while the clock plays: set by runClock, null before. Used to resume after the question of askToOpen.
@@ -2103,7 +2133,9 @@ setupFoldedSearch();
 // --- View flag ------------------------------------------------------------------------------------------------------
 
 // The flag "Person | Year" in the search: the pressed button is the view of the page; the other loads the page again
-// with that view (?view=year, or no parameter for the person view). Person and year in the address are kept.
+// with that view (?view=year, or no parameter for the person view). Person and year in the address are kept; from the
+// year view with a person chosen, that person opens; from the person view, the year view opens on the year of the
+// clock with the person chosen where they are (?place).
 function setupViewFlag() {
   const current = YEAR_VIEW ? VIEW_YEAR : "person";
   const buttons = { person: document.getElementById("view-person"), [VIEW_YEAR]: document.getElementById("view-year") };
@@ -2116,8 +2148,24 @@ function setupViewFlag() {
       const address = new URL(window.location.href);
       if (view === VIEW_YEAR) {
         address.searchParams.set("view", VIEW_YEAR);
+        // The person view goes to the year of its clock, with the person and the place where they are; and with the
+        // levels it shows, else the year view (Certain dates by default) could miss the person (Verdi has none).
+        if (scenePlaceAndYear !== null) {
+          const { place, year } = scenePlaceAndYear();
+          address.searchParams.set("year", year);
+          address.searchParams.set(PLACE_PARAMETER, place);
+          address.searchParams.set("level", LEVEL_CHOICE);
+        }
       } else {
         address.searchParams.delete("view");
+        // The place is for the year view only.
+        address.searchParams.delete(PLACE_PARAMETER);
+        // The person chosen in the year view (list or map) opens in the person view, in the year shown: the year
+        // stays in the address, so the clock starts there.
+        const chosenPerson = yearList?.selected?.person ?? null;
+        if (chosenPerson !== null) {
+          address.searchParams.set("person", chosenPerson);
+        }
       }
       window.location.assign(address);
     });
@@ -2210,6 +2258,9 @@ let yearLabels = [];
 let yearLabelElements = new Map();
 // Counts the years asked: an answer that is not the latest is dropped (years chosen quickly).
 let yearShown = 0;
+// The window of the year shown ("1831", "1830-1834"), written under the name of the place chosen, as the year of the
+// clock under the current label of the person view (showStopLabel). Set by showYear, null before.
+let yearWindowText = null;
 // The list of the year shown, kept to come back to it from the card of an encounter.
 let yearList = null;
 // The faces and leader lines of the encounter shown on the map (HTML Markers), removed when another one is shown.
@@ -2537,7 +2588,14 @@ function showPlaceOnMap(group, personQid, select) {
   clearYearFaces();
   const { place } = group;
   for (const [qidOfPlace, element] of yearLabelElements) {
-    element.classList.toggle(CURRENT_LABEL_CLASS, qidOfPlace === place.qid);
+    const current = qidOfPlace === place.qid;
+    element.classList.toggle(CURRENT_LABEL_CLASS, current);
+    // The window under the name of the place chosen only (style.css, .stop-label-year).
+    const name = element.querySelector(".year-place");
+    name.querySelector(".stop-label-year")?.remove();
+    if (current && yearWindowText !== null) {
+      name.append(makeElement("span", "stop-label-year", yearWindowText));
+    }
   }
   const lngLat = [place.lon, place.lat];
   const people = peopleOfPlace(group);
@@ -2621,6 +2679,24 @@ async function showYearCard(item, place) {
   }
 }
 
+// The choice the year view opens with when it comes from the person view (initialYearChoice), used once: the person at
+// the place asked, else the person at the first place where they have an encounter in the window, else the place
+// asked open with everybody, else null (the first place, closed, as always).
+function initialSelection(groups) {
+  const asked = initialYearChoice;
+  initialYearChoice = null;
+  if (asked === null) {
+    return null;
+  }
+  const hasPerson = (group) => group.encounters.some((item) => item.qidA === asked.person || item.qidB === asked.person);
+  const atPlace = groups.find((group) => group.place.qid === asked.place);
+  const withPerson = atPlace !== undefined && hasPerson(atPlace) ? atPlace : groups.find(hasPerson);
+  if (withPerson !== undefined) {
+    return { place: withPerson.place.qid, person: asked.person, open: true };
+  }
+  return atPlace === undefined ? null : { place: atPlace.place.qid, person: null, open: true };
+}
+
 // "6 encounters in 1 place".
 function yearSummary(encounters, places) {
   return `${encountersText(encounters)} in ${places} ${places === 1 ? "place" : "places"}`;
@@ -2663,8 +2739,9 @@ async function showYear(year) {
     const summary = yearSummary(scene.encounters.length, groups.length);
     const windowText = span === 1 ? String(year) : `${scene.window.first}-${scene.window.last}`;
     clockDate.textContent = windowText;
+    yearWindowText = windowText;
     clockPlace.textContent = span === 1 ? summary : `No encounters in ${year}${CREDIT_SEPARATOR}${summary}`;
-    showYearList(`Encounters in ${windowText}`, groups, yearStats(scene, groups, counts));
+    showYearList(`Encounters in ${windowText}`, groups, yearStats(scene, groups, counts), initialSelection(groups));
     console.log(`year ${year}: span ${span}, ${summary}`);
   } catch (error) {
     if (request !== yearShown) {

@@ -2026,6 +2026,21 @@ body {
   color: #ffffff;
 }
 
+/* The current label above the other city labels: next to another city it was drawn under it (2026-12-19, Verdi in
+   Milan 1837 under "Venice"). Markers have no z-index of their own, so 1 is enough. */
+body:not(.year-view) .stop-label-current {
+  z-index: 1;
+}
+
+/* The year of the clock in the current label (app.js, showStopLabel): its own line under the names, so the label keeps
+   the width of the names; smaller and lighter, a detail under the place, like the year under a face met. */
+.stop-label-year {
+  display: block;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums; /* the year does not jitter while it runs */
+  opacity: 0.85;
+}
+
 /* --- Dark base map (fiord, the default on a wide screen; app.js DARK_BASE_STYLES) -------------------------------------
    The life marks are red text with a white halo, made for a light map: on a dark one the halo glows. Here a black halo
    and the light red of the card. */
@@ -2039,4 +2054,21 @@ body {
    level still reads from the line (solid, dashed, dotted) and from the ring of the face. */
 .theme-dark .figure-leader {
   border-top-color: #f5c542;
+}
+
+/* Year view: the place chosen has a face on its point (the person chosen) and its name sat under it, hidden
+   (2026-12-19, Pasteur in Paris 1844). Its name goes RIGHT of the point, as the stop labels of the person view
+   (.stop-label-text, left 24px: past the face), vertically centred. */
+.year-view .stop-label-current .year-place {
+  transform: translate(24px, -50%);
+}
+
+/* The current label in yellow ochre, dark text, the font of the name of the person: in the red of the track it touched
+   the name label of the person under it and read as one box (2026-12-19, Pasteur at the Beaux-Arts 1857). Same
+   selectors as the red plate above, later in the file, so these win. */
+.stop-label-current .stop-label-text,
+.stop-label-current .year-place {
+  background: #d4a72c; /* yellow ochre, reads on both maps */
+  font: bold 11px sans-serif; /* the font of the name of the person (.figure-main .figure-name) */
+  color: #1e2024; /* dark text: white is faint on ochre */
 }
