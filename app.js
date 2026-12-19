@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.21.1";
+const UI_VERSION = "0.21.2";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -995,6 +995,19 @@ const NOT_PROOF_TEXT = "Same place, same years. The level says they could have m
 
 // "A, B and C": the names in the title of the card.
 const NAME_LIST_FORMAT = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+// Most names written in the title of a card; past them the first ones stay and the rest is counted ("Giuseppe Verdi,
+// Urbain Le Verrier, and 14 others"). Sixteen names filled the top of the card (Verdi in Paris 1867, 2026-12-19); every
+// person keeps their own section under the title.
+const MAX_TITLE_NAMES = 3;
+
+// The title of a card: every name up to MAX_TITLE_NAMES, else the first ones and how many others.
+function cardTitle(names) {
+  if (names.length <= MAX_TITLE_NAMES) {
+    return NAME_LIST_FORMAT.format(names);
+  }
+  const shown = names.slice(0, MAX_TITLE_NAMES - 1);
+  return NAME_LIST_FORMAT.format([...shown, `${names.length - shown.length} others`]);
+}
 
 // Opens the card of the people met at one place at one moment: everyone on screen there, not only the face clicked
 // (Verdi in Paris meets Chopin and Comte together). One encounter card per person met (GET /encounters, cached), merged:
@@ -1016,7 +1029,7 @@ async function showCard(group) {
     });
     const ownName = [...ownSides.values()][0].person.name;
     const names = [ownName, ...otherSides.map(({ side }) => side.person.name)];
-    const title = makeElement("h2", "card-title", NAME_LIST_FORMAT.format(names));
+    const title = makeElement("h2", "card-title", cardTitle(names));
     const placeName = cardsOfGroup[0].place.name;
     const where = makeElement("div", "card-where", placeName);
     const note = makeElement("p", "card-attribution", NOT_PROOF_TEXT);
