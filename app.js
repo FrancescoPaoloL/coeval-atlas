@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.21.0";
+const UI_VERSION = "0.21.1";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -113,6 +113,9 @@ const LEVELS = LEVEL_CHOICES[LEVEL_CHOICE].levels;
 // The area of the people listed by the search (spec.md, "Areas"): ?area=<key> in the address, the keys of `area` in
 // /entries. Only in the person view: it narrows the list of people, never the encounters, and the scene ignores it. No
 // reload: the list is filtered in the browser; a change of person keeps it (open() starts from the current address).
+// No ?area: the select shows the area of the person of the scene (an example of the introduction, a shared link), so
+// the select and the person always agree. "All" chosen by hand is written as ?area=all, so it stays on a change of
+// person.
 const AREA_LABELS = {
   letters: "Letters",
   politics_law: "Politics, law",
@@ -124,8 +127,9 @@ const AREA_LABELS = {
   other: "Other",
 };
 const AREA_PARAMETER = "area";
-// The first option of the select: no area, every person.
+// The first option of the select: no area, every person; in the address ALL_AREAS_PARAMETER.
 const ALL_AREAS = "";
+const ALL_AREAS_PARAMETER = "all";
 const ALL_AREAS_LABEL = "All";
 const askedArea = pageParameters.get(AREA_PARAMETER) ?? "";
 
@@ -1680,6 +1684,7 @@ function setupSearch(entries) {
   searchInput.placeholder = "Search a person";
   searchInput.disabled = false;
   searchToggle.disabled = false;
+  areaOfScenePerson(people);
   showAreaCounts(people);
   searchArea.disabled = false;
 }
@@ -1687,8 +1692,22 @@ function setupSearch(entries) {
 // --- Area -----------------------------------------------------------------------------------------------------------
 
 const searchArea = document.getElementById("search-area");
-// The area chosen, or null for every person: read by searchPeople. An area not in AREA_LABELS is ignored.
+// The area chosen, or null for every person: read by searchPeople. ?area=all gives null; an area not in AREA_LABELS,
+// or no ?area, gives null until /entries is there, then the area of the person of the scene (areaOfScenePerson).
 let chosenArea = !YEAR_VIEW && Object.hasOwn(AREA_LABELS, askedArea) ? askedArea : null;
+// True when the address names no area (nor "all"): the select follows the person of the scene.
+const AREA_FOLLOWS_PERSON = !YEAR_VIEW && chosenArea === null && askedArea !== ALL_AREAS_PARAMETER;
+
+// With AREA_FOLLOWS_PERSON, the area of the person of the scene from /entries (null if not listed): chosenArea and the
+// select take it. Called by setupSearch, before the counts.
+function areaOfScenePerson(people) {
+  if (!AREA_FOLLOWS_PERSON) {
+    return;
+  }
+  const area = people.find((person) => person.qid === PERSON_QID)?.area;
+  chosenArea = Object.hasOwn(AREA_LABELS, area ?? "") ? area : null;
+  searchArea.value = chosenArea ?? ALL_AREAS;
+}
 
 // "Nobody found", "Nobody found in Music", "Nobody found in Music in 1831": the empty person list says its filters.
 function nobodyFoundText() {
@@ -1697,15 +1716,12 @@ function nobodyFoundText() {
   return `${NOBODY_FOUND}${area}${year}`;
 }
 
-// An area chosen (null: all): the address (?area, no reload), then the person field takes the focus, so the list of
+// An area chosen (null: all): the address (?area, "all" for null, no reload), then the person field takes the focus, so the list of
 // the people of that area opens at once (as chooseYear).
 function chooseArea(area) {
   chosenArea = area;
   const address = new URL(window.location.href);
-  address.searchParams.delete(AREA_PARAMETER);
-  if (area !== null) {
-    address.searchParams.set(AREA_PARAMETER, area);
-  }
+  address.searchParams.set(AREA_PARAMETER, area ?? ALL_AREAS_PARAMETER);
   window.history.replaceState(null, "", address);
   if (!searchInput.disabled) {
     searchInput.focus();
