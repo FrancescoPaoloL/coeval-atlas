@@ -398,6 +398,9 @@ body {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
   font: 13px sans-serif;
   color: #e8e6e3;
+  /* Above the current place label (z-index 1, .stop-label-current): it ran over the text of the box (2026-12-19,
+     Chaplin in Los Angeles 1937 on a phone). Same value, later in the page, so the panel wins. */
+  z-index: 1;
 }
 
 #legend[hidden],
