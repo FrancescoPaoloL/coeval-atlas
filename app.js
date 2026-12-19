@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.21.2";
+const UI_VERSION = "0.21.3";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -473,12 +473,11 @@ function placeSeats(met) {
   }
   for (const list of shownPerPlace.values()) {
     list.forEach((face, index) => {
-      const offset = seatOffset(index, list.length);
-      face.marker.setOffset(offset);
-      face.offset = offset; // read by keepSeatsOnScreen
-      pointLeader(face.leader, offset);
+      // The seat itself: read by keepSeatsOnScreen; nudgeSeats places the face there, or beside it.
+      face.offset = seatOffset(index, list.length);
     });
   }
+  nudgeSeats(met);
 }
 
 // Half a face (36 px, style.css): from the centre of a seat to the top of its face.
@@ -539,6 +538,40 @@ function pointLeader(line, [dx, dy]) {
   line.style.width = `${Math.hypot(dx, dy)}px`;
   line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
 }
+
+// The faces on the map that nudgeSeats keeps inside it: the people met of the person view, or the people at the place
+// chosen in the year view. Set by drawPersonScene and showPlaceOnMap, emptied by clearYearFaces.
+let seatedFaces = [];
+
+// The pan of keepSeatsOnScreen cannot always bring a row of faces on screen: with one world only (renderWorldCopies
+// false) MapLibre stops the camera at the edge of the world (2026-12-19, Chaplin in Los Angeles 1940 zoomed out: 120 px
+// asked, about 73 given). So at every move of the map the faces of each place slide sideways by what still sticks out,
+// their leader lines with them; while a pan brings them in, the slide goes back to 0 by itself. Sideways only: a row
+// pushed down would fall on the person of the scene. Each face: {shown, lngLat, offset (its seat), marker, leader}.
+function nudgeSeats(faces) {
+  const perPlace = new Map();
+  for (const face of faces) {
+    if (face.shown) {
+      const key = face.lngLat.join();
+      perPlace.set(key, [...(perPlace.get(key) ?? []), face]);
+    }
+  }
+  const right = map.getContainer().clientWidth - SEAT_MARGIN_PIXELS;
+  for (const group of perPlace.values()) {
+    const placeX = map.project(group[0].lngLat).x;
+    const seatsX = group.map((face) => face.offset[0]);
+    const minX = placeX + Math.min(...seatsX) - COLUMN_SPACING / 2;
+    const maxX = placeX + Math.max(...seatsX) + COLUMN_SPACING / 2;
+    // Too wide to fit: the left wins, as in keepSeatsOnScreen.
+    const shift = minX < SEAT_MARGIN_PIXELS ? SEAT_MARGIN_PIXELS - minX : Math.min(0, right - maxX);
+    for (const face of group) {
+      const [dx, dy] = face.offset;
+      face.marker.setOffset([dx + shift, dy]);
+      pointLeader(face.leader, [dx + shift, dy]);
+    }
+  }
+}
+map.on("move", () => nudgeSeats(seatedFaces));
 
 // One hidden figure per meeting at its place. The ring is solid for documented, dashed for plausible (style.css).
 // Under the name, one per line: the level, in capitals, and the year the meeting comes on screen (its first
@@ -1471,6 +1504,7 @@ function drawPersonScene(scene, qid, portraits) {
   const person = scene.people.find((one) => one.qid === qid);
   const marks = lifeMarks(scene.stays.filter((stay) => stay.person === qid), person, places, stopAnchors);
   const met = meetingMarkers(scene, qid, plan, places, portraits);
+  seatedFaces = met;
   document.title = `${person.name}${TITLE_SEPARATOR}${SITE_NAME}`;
   showSearchedPerson(person.name);
   const own = figureElement(person, portraits[qid], TRACK_COLOR);
@@ -2486,6 +2520,7 @@ function clearYearFaces() {
     marker.remove();
   }
   yearFaces = [];
+  seatedFaces = [];
 }
 
 // Shows the people of one place of the year on the map, as in the person view. With `personQid` null: everybody who was
@@ -2519,14 +2554,13 @@ function showPlaceOnMap(group, personQid, select) {
       click: () => select(place.qid, otherQid),
     }));
   // The leader lines first: a Marker added earlier lies under the later ones, so no line crosses a face or a label.
-  const leaders = seated.map((one, index) => {
+  const leaders = seated.map((one) => {
     const anchor = makeElement("div", `leader-anchor figure-met figure-${one.level}`);
     anchor.style.setProperty("--ring", ENCOUNTER_COLORS[one.level]);
     const line = makeElement("div", "figure-leader");
     anchor.append(line);
-    pointLeader(line, seatOffset(index, seated.length));
     yearFaces.push(new Marker({ element: anchor }).setLngLat(lngLat).addTo(map));
-    return anchor;
+    return { anchor, line };
   });
   const faces = seated.map((one, index) => {
     const element = figureElement({ name: one.name }, portraitIndex[one.qid], ENCOUNTER_COLORS[one.level]);
@@ -2536,9 +2570,12 @@ function showPlaceOnMap(group, personQid, select) {
     element.querySelector(".figure-name").append(meta);
     element.addEventListener("click", one.click);
     const offset = seatOffset(index, seated.length);
-    yearFaces.push(new Marker({ element, offset }).setLngLat(lngLat).addTo(map));
-    return { element, lngLat, offset, shown: true };
+    const marker = new Marker({ element }).setLngLat(lngLat).addTo(map);
+    yearFaces.push(marker);
+    return { element, marker, leader: leaders[index].line, lngLat, offset, shown: true };
   });
+  seatedFaces = faces;
+  nudgeSeats(faces);
   if (person !== null) {
     const own = figureElement({ name: person.name }, portraitIndex[person.qid], TRACK_COLOR);
     own.classList.add("figure-main");
@@ -2548,7 +2585,7 @@ function showPlaceOnMap(group, personQid, select) {
   // Shown on the next frame: the fade and the pulse start from the hidden state, as when a face appears in the
   // person view.
   requestAnimationFrame(() => {
-    for (const element of [...leaders, ...faces.map((face) => face.element)]) {
+    for (const element of [...leaders.map((leader) => leader.anchor), ...faces.map((face) => face.element)]) {
       element.classList.add("figure-shown");
     }
   });
