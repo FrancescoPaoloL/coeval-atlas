@@ -936,6 +936,21 @@ body {
   background: #44474d;
 }
 
+/* The three parts of the head of a place (app.js, showYearList): the place in the light red of the head, the people in
+   the grey of "met N", the encounters in the text of the dark panels, or in the light green of documented
+   (.intro-documented) when every encounter there has certain dates. */
+.year-head-people {
+  color: #9a9da3;
+}
+
+.year-head-encounters {
+  color: #e8e6e3;
+}
+
+.year-head-documented {
+  color: #5fbf8f;
+}
+
 /* The pairs of the person opened, under its row: indented, a bit smaller. */
 .year-pair-sub {
   width: calc(100% - 16px);
@@ -1033,10 +1048,39 @@ body {
   border-radius: 6px;
   background: rgba(30, 32, 36, 0.96);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-  font: 18px Georgia, "DejaVu Serif", serif;
+  /* 16 px, the size already used on a phone: at 18 px a long name ("Aleksey Nikolayevich Tolstoy") did not fit even in
+     the wider search (2026-12-19). */
+  font: 16px Georgia, "DejaVu Serif", serif;
   color: #ffffff;
   color-scheme: dark; /* dark clear button of the search field */
   outline: none;
+}
+
+/* The area select, before the name field: the dark look of the fields, smaller text, a fixed width so the name field
+   keeps the rest of the row. 150 px: an area with its count ("Politics, law (300)") fits; the longest label ends
+   inside the closed select, the open list shows it whole. */
+#search-area {
+  flex: none;
+  width: 150px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid #44474d;
+  border-radius: 6px;
+  background: rgba(30, 32, 36, 0.96);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  font: 14px sans-serif;
+  color: #ffffff;
+  color-scheme: dark; /* dark list of the options */
+  cursor: pointer;
+}
+
+#search-area:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+#search-area[hidden] {
+  display: none;
 }
 
 #search-input {
@@ -1497,6 +1541,34 @@ body {
   cursor: pointer;
 }
 
+/* --- Wide screens (1120 px of width or more: the laptop layout, title panel on the left) ---------------------------
+   The area select took room from the name field (about 110 px at 520 px, 2026-12-19). The search grows with the window,
+   as long as it stays clear of the title panel; the card moves under it, so a wider search never covers the card.
+   Under 1120 px the title is a bar across the top (Title bar below) and these rules do not apply. */
+@media (min-width: 1120px) {
+  :root {
+    /* Widest search: the name field keeps about 300 px next to the other fields (about 456 px, the area select 150). */
+    --wide-search-max: 760px;
+    /* Room kept on each side of the centred search: the title panel (about 265 px) plus its 16 px from the edge and a
+       gap. 2 x 300 px: at 1120 px the search is 520 px wide, as before. */
+    --wide-search-side: 300px;
+    /* Top of the search (16 px, #search), its height (the 18 px field with its padding) and the gap under it. */
+    --wide-search-top: 16px;
+    --wide-search-height: 42px;
+    --wide-gap: 8px;
+  }
+
+  #search {
+    width: min(var(--wide-search-max), calc(100% - 2 * var(--wide-search-side)));
+  }
+
+  /* Under the search; it still stops above the time bar (180 px of room, #card). */
+  #card {
+    top: calc(var(--wide-search-top) + var(--wide-search-height) + var(--wide-gap));
+    max-height: calc(100% - 180px - var(--wide-search-height) - var(--wide-gap));
+  }
+}
+
 /* --- Short screens (500 px of height or less: a phone held sideways) ----------------------------------------------
    The time bar took a third of the height (2026-11-27, a phone sideways: 393 px tall) and covered the person of the
    scene. Here it is lower: a smaller date, less padding (the legend has its own button, out of the bar).
@@ -1656,25 +1728,35 @@ body {
     order: 1;
   }
 
+  /* The area on the first row, after Person | Year (spec.md, Open, UI): it takes the room left between them and the
+     year (150 px of the laptop would push the year to the next row on 390 px). */
+  #search-area {
+    order: 2;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
   /* Pushed to the right edge of the first row. */
   .year-combo {
-    order: 2;
+    order: 3;
     margin-left: auto;
   }
 
   /* Too wide for the first row, so it wraps to the second; the arrow fits next to it. */
   #search-input {
-    order: 3;
+    order: 4;
     flex: 1 0 calc(100% - var(--mobile-toggle-room));
   }
 
   #search-toggle {
-    order: 4;
+    order: 5;
   }
 
   /* 16 px, not smaller: iOS zooms the page when a field under 16 px takes the focus. */
   #search-input,
-  #search-year {
+  #search-year,
+  #search-area {
     padding: 7px 10px;
     font-size: 16px;
   }

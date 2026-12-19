@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.19.2";
+const UI_VERSION = "0.21.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -83,9 +83,16 @@ const askedYear = pageParameters.get("year") ?? "";
 const START_YEAR = YEAR_PATTERN.test(askedYear) ? Number(askedYear) : null;
 // Years only, never months or days: the dates of the data are years (spec.md, "Year view"). An old ?month= in the
 // address is ignored, and dropped at the next change of the year.
+// The view, the flag "Person | Year" of the search: ?view=year in the address gives the year view (a still picture of
+// the encounters of a year, spec.md "Year view"); no parameter gives the person view (the animated life). A change of
+// view loads the page again, like a change of person: the scene is built once per page.
+const VIEW_YEAR = "year";
+const YEAR_VIEW = pageParameters.get("view") === VIEW_YEAR;
 // Levels asked to the API, chosen with ?level=<choice> in the address (the selector of the time bar sets it): one level
 // alone, or all of them. "all" is every level loaded: "possible" joins it when it is loaded.
-// Default all: Verdi, the default person, has no documented encounter.
+// The default depends on the view (a ?level in the address always wins, so a shared link keeps its levels):
+// - person view: all, since Verdi, the default person, has no documented encounter;
+// - year view: documented only, the certain dates first; the busiest year and the year list are then the documented ones.
 // The names of the levels on screen say what a level measures, how sure the dates are, never that two people met:
 // "documented" under a face read as "a documented meeting" (2026-12-04). The data and the API keep documented,
 // plausible, possible. LEVEL_SHORT_NAMES: under a face on the map, where the label is 110 px wide (style.css,
@@ -97,15 +104,30 @@ const LEVEL_CHOICES = {
   plausible: { levels: ["plausible"], label: LEVEL_NAMES.plausible },
   all: { levels: ["documented", "plausible"], label: "All" },
 };
-const DEFAULT_LEVEL_CHOICE = "all";
+const PERSON_DEFAULT_LEVEL_CHOICE = "all";
+const YEAR_DEFAULT_LEVEL_CHOICE = "documented";
+const DEFAULT_LEVEL_CHOICE = YEAR_VIEW ? YEAR_DEFAULT_LEVEL_CHOICE : PERSON_DEFAULT_LEVEL_CHOICE;
 const askedLevel = pageParameters.get("level") ?? "";
 const LEVEL_CHOICE = Object.hasOwn(LEVEL_CHOICES, askedLevel) ? askedLevel : DEFAULT_LEVEL_CHOICE;
 const LEVELS = LEVEL_CHOICES[LEVEL_CHOICE].levels;
-// The view, the flag "Person | Year" of the search: ?view=year in the address gives the year view (a still picture of
-// the encounters of a year, spec.md "Year view"); no parameter gives the person view (the animated life). A change of
-// view loads the page again, like a change of person: the scene is built once per page.
-const VIEW_YEAR = "year";
-const YEAR_VIEW = pageParameters.get("view") === VIEW_YEAR;
+// The area of the people listed by the search (spec.md, "Areas"): ?area=<key> in the address, the keys of `area` in
+// /entries. Only in the person view: it narrows the list of people, never the encounters, and the scene ignores it. No
+// reload: the list is filtered in the browser; a change of person keeps it (open() starts from the current address).
+const AREA_LABELS = {
+  letters: "Letters",
+  politics_law: "Politics, law",
+  science: "Science",
+  arts: "Arts",
+  music: "Music",
+  humanities: "Humanities",
+  military_exploration: "Military, explorers",
+  other: "Other",
+};
+const AREA_PARAMETER = "area";
+// The first option of the select: no area, every person.
+const ALL_AREAS = "";
+const ALL_AREAS_LABEL = "All";
+const askedArea = pageParameters.get(AREA_PARAMETER) ?? "";
 
 // Colours (placeholders until the design): the track of the person, and the ring of the people met by level.
 const TRACK_COLOR = "#c0392b";
@@ -1528,12 +1550,13 @@ function encounterCount(person) {
 // The people whose name holds the query (an empty query holds every name), with at least one encounter at the levels
 // shown (an empty scene is no entry: with "Documented" Verdi is not listed) and, with a year chosen, an encounter in
 // that year (yearPeople); those with a word starting with the query first ("ver" -> Verdi before Severini), then by
-// name (the API order).
+// name (the API order). With an area chosen, only the people of that area.
 function searchPeople(people, query) {
   const wordStart = (person) => person.words.some((word) => word.startsWith(query));
   const ofTheYear = (person) => yearPeople === null || yearPeople.has(person.qid);
+  const ofTheArea = (person) => chosenArea === null || person.area === chosenArea;
   const found = people.filter(
-    (person) => person.folded.includes(query) && encounterCount(person) > 0 && ofTheYear(person),
+    (person) => person.folded.includes(query) && encounterCount(person) > 0 && ofTheYear(person) && ofTheArea(person),
   );
   return [...found.filter(wordStart), ...found.filter((person) => !wordStart(person))];
 }
@@ -1600,7 +1623,7 @@ function setupSearch(entries) {
       });
       return item;
     });
-    const empty = yearPeopleMessage ?? (chosenYear === null ? NOBODY_FOUND : `${NOBODY_FOUND} in ${chosenYear}`);
+    const empty = yearPeopleMessage ?? nobodyFoundText();
     searchResults.replaceChildren(...(rows.length > 0 ? rows : [makeElement("li", "search-empty", empty)]));
     searchResults.hidden = false;
     rows[active]?.scrollIntoView({ block: "nearest" });
@@ -1657,7 +1680,78 @@ function setupSearch(entries) {
   searchInput.placeholder = "Search a person";
   searchInput.disabled = false;
   searchToggle.disabled = false;
+  showAreaCounts(people);
+  searchArea.disabled = false;
 }
+
+// --- Area -----------------------------------------------------------------------------------------------------------
+
+const searchArea = document.getElementById("search-area");
+// The area chosen, or null for every person: read by searchPeople. An area not in AREA_LABELS is ignored.
+let chosenArea = !YEAR_VIEW && Object.hasOwn(AREA_LABELS, askedArea) ? askedArea : null;
+
+// "Nobody found", "Nobody found in Music", "Nobody found in Music in 1831": the empty person list says its filters.
+function nobodyFoundText() {
+  const area = chosenArea === null ? "" : ` in ${AREA_LABELS[chosenArea]}`;
+  const year = chosenYear === null ? "" : ` in ${chosenYear}`;
+  return `${NOBODY_FOUND}${area}${year}`;
+}
+
+// An area chosen (null: all): the address (?area, no reload), then the person field takes the focus, so the list of
+// the people of that area opens at once (as chooseYear).
+function chooseArea(area) {
+  chosenArea = area;
+  const address = new URL(window.location.href);
+  address.searchParams.delete(AREA_PARAMETER);
+  if (area !== null) {
+    address.searchParams.set(AREA_PARAMETER, area);
+  }
+  window.history.replaceState(null, "", address);
+  if (!searchInput.disabled) {
+    searchInput.focus();
+    refreshSearch?.();
+  }
+}
+
+// The options of the select by value, so the counts can be written into them (showAreaCounts).
+const areaOptions = new Map();
+// The counts in the options: "Music (112)", "All (1,268)".
+const COUNT_FORMAT = new Intl.NumberFormat("en");
+
+function areaLabel(value) {
+  return value === ALL_AREAS ? ALL_AREAS_LABEL : AREA_LABELS[value];
+}
+
+// The people of each area that the list can show: at least one encounter at the levels shown, every year (the year
+// filter does not change the counts). "All" counts the whole list. Called by setupSearch, once /entries is there.
+function showAreaCounts(people) {
+  const listed = people.filter((person) => encounterCount(person) > 0);
+  for (const [value, option] of areaOptions) {
+    const count = value === ALL_AREAS ? listed.length : listed.filter((person) => person.area === value).length;
+    option.textContent = `${areaLabel(value)} (${COUNT_FORMAT.format(count)})`;
+  }
+}
+
+// The select before the name field: "All", then the areas. Hidden in the year view (it has no person list to filter);
+// enabled by setupSearch with the person list.
+function setupAreas() {
+  if (YEAR_VIEW) {
+    searchArea.hidden = true;
+    return;
+  }
+  const options = [ALL_AREAS, ...Object.keys(AREA_LABELS)].map((value) => {
+    const option = makeElement("option", "", areaLabel(value));
+    option.value = value;
+    areaOptions.set(value, option);
+    return option;
+  });
+  searchArea.replaceChildren(...options);
+  searchArea.value = chosenArea ?? ALL_AREAS;
+  searchArea.addEventListener("change", () => {
+    chooseArea(searchArea.value === ALL_AREAS ? null : searchArea.value);
+  });
+}
+setupAreas();
 
 // --- Year -----------------------------------------------------------------------------------------------------------
 
@@ -2042,6 +2136,9 @@ const SPANS = [1, 2, 5, 10];
 const YEAR_MAX_ZOOM = 6;
 // The pair of names in the list: "Lagrange + Cuvier".
 const PAIR_SEPARATOR = " + ";
+// The head of a place in the year list: open (its people listed under it) or closed (the head alone).
+const PLACE_OPEN_SYMBOL = "\u25BE"; // "▾"
+const PLACE_CLOSED_SYMBOL = "\u25B8"; // "▸"
 // The levels from the strongest: a person present takes the colour of the strongest level of their pairs there.
 const LEVEL_ORDER = ["documented", "plausible", "possible"];
 // The labels of the places of the year shown (HTML Markers), removed when another year is drawn.
@@ -2194,39 +2291,63 @@ function yearRowText(name, meta) {
 }
 
 // The list of the year in the card panel, by PEOPLE PRESENT, not by pairs (6 people in Paris are 15 pairs; 20 would be
-// 190): a title with the window, the statistics, then each place ("PARIS · 6 people") with the people who were there
-// and how many they met. A click on a place shows all its people on the map; a click on a person shows that person on
-// the place with the people met around, and opens under the row its pairs (other person, years, level); a click on a
-// pair opens its sources. `selected` = {place, person} (QIDs, person null for the whole place); with none, the first
-// place is chosen and shown, so a new year never opens on an empty map. `show` false: the map is left as it is (back
-// from a card). The list keeps its scroll, and the row chosen is scrolled into view.
+// 190): a title with the window, the statistics, then one head per place ("▸ PARIS · 6 people · 15 encounters").
+// The list opens with every place closed, heads only: the places of a year at a glance. A click on a closed head opens
+// it (its people under it, how many each met) and shows all its people on the map; a click on the open head closes it.
+// One place open at a time: the place chosen. A click on a person shows that person on the place with the people met
+// around, and opens under the row its pairs (other person, years, level); a click on a pair opens its sources.
+// `selected` = {place, person, open} (QIDs, person null for the whole place; open: the place shows its people); with
+// none, the first place is chosen and shown on the map but closed, so a new year never opens on an empty map. `show`
+// false: the map is left as it is (back from a card). The list keeps its scroll, and the row chosen is
+// scrolled into view.
 function showYearList(title, groups, stats, selected = null, show = true) {
-  const chosen = selected ?? (groups.length > 0 ? { place: groups[0].place.qid, person: null } : null);
+  const chosen = selected ?? (groups.length > 0 ? { place: groups[0].place.qid, person: null, open: false } : null);
   const scroll = selected === null ? 0 : card.scrollTop;
   yearList = { title, groups, stats, selected: chosen };
   sheetOpen.hidden = false;
   card.hidden = false;
-  // A place or a person chosen: the list again, then, on a phone, the card closes so the map shows the choice.
+  // A person chosen: the list again, then, on a phone, the card closes so the map shows the choice.
   const select = (place, person) => {
-    showYearList(title, groups, stats, { place, person });
+    showYearList(title, groups, stats, { place, person, open: true });
     collapseSheet();
+  };
+  // A head clicked, opened or closed: the map follows the click and shows everybody at that place (a person chosen
+  // there is let go). The card stays open, on a phone too: the names are what the click is for.
+  const toggle = (place, open) => {
+    showYearList(title, groups, stats, { place, person: null, open });
   };
   let chosenRow = null;
   const sections = groups.map((group) => {
     const { place } = group;
     const people = peopleOfPlace(group);
     const placeChosen = chosen !== null && chosen.place === place.qid;
+    const placeOpen = placeChosen && chosen.open;
     const section = makeElement("section", "card-side");
-    const head = makeElement("button", "year-place-head", `${place.name}${CREDIT_SEPARATOR}${people.length} people`);
+    const symbol = placeOpen ? PLACE_OPEN_SYMBOL : PLACE_CLOSED_SYMBOL;
+    // Three parts in three colours (style.css): the place, the people, the encounters; the encounters in the green of
+    // documented when every encounter there has certain dates.
+    const allDocumented = group.encounters.every(({ encounter }) => encounter.level === "documented");
+    const encountersPart = makeElement(
+      "span", "year-head-encounters", `${CREDIT_SEPARATOR}${encountersText(group.encounters.length)}`,
+    );
+    encountersPart.classList.toggle("year-head-documented", allDocumented);
+    const head = makeElement("button", "year-place-head");
+    head.append(
+      makeElement("span", "year-head-place", `${symbol} ${place.name}`),
+      makeElement("span", "year-head-people", `${CREDIT_SEPARATOR}${people.length} people`),
+      encountersPart,
+    );
     head.type = "button";
-    head.title = "Show everybody at this place";
+    head.title = placeOpen ? "Hide the people of this place" : "Show everybody at this place";
+    head.setAttribute("aria-expanded", String(placeOpen));
     head.classList.toggle("year-pair-selected", placeChosen && chosen.person === null);
-    head.addEventListener("click", () => select(place.qid, null));
+    head.addEventListener("click", () => toggle(place.qid, !placeOpen));
     section.append(head);
     if (placeChosen && chosen.person === null) {
       chosenRow = head;
     }
-    for (const person of people) {
+    // A closed place shows its head only.
+    for (const person of placeOpen ? people : []) {
       const open = placeChosen && chosen.person === person.qid;
       const row = makeElement("button", "year-pair");
       row.type = "button";

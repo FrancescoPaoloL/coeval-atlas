@@ -164,6 +164,9 @@
         <button id="view-person" type="button" title="The life of one person">Person</button>
         <button id="view-year" type="button" title="The encounters of one year">Year</button>
       </div>
+      <!-- The area of the people listed (app.js, setupAreas): "All" first, then the 8 areas of /entries. It narrows the
+           person list only, never the encounters; ?area in the address. Hidden in the year view. -->
+      <select id="search-area" aria-label="Area" title="Area of the people listed" disabled></select>
       <input id="search-input" type="search" placeholder="Loading the people..." autocomplete="off" spellcheck="false"
              aria-label="Search a person" disabled>
       <!-- The arrow of the combo: opens the list of every person (the field stays typeable). -->
