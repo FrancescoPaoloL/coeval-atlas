@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.23.1";
+const UI_VERSION = "0.23.2";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -75,9 +75,9 @@ const DEFAULT_PERSON_QID = "Q7317";
 const QID_PATTERN = /^Q[0-9]+$/;
 const askedPerson = pageParameters.get("person") ?? "";
 const PERSON_QID = QID_PATTERN.test(askedPerson) ? askedPerson : DEFAULT_PERSON_QID;
-// ?year=<year> in the address: the clock of the scene starts there (kept inside the life of the person) and the search
-// keeps only the people with an encounter that year. Up to four digits: the years of the corpus run from about 1600 to
-// the 1970s.
+// ?year=<year> in the address: the clock of the scene starts there (kept inside the life of the person). It does not
+// filter the search: only a year chosen by hand does (chooseYear). Up to four digits: the years of the corpus run from
+// about 1600 to the 1970s.
 const YEAR_PATTERN = /^[0-9]{1,4}$/;
 const askedYear = pageParameters.get("year") ?? "";
 const START_YEAR = YEAR_PATTERN.test(askedYear) ? Number(askedYear) : null;
@@ -1643,8 +1643,9 @@ function searchPeople(people, query) {
 }
 
 // The field and its list: typing filters, arrows move, Enter or a click opens the person, Escape gives the field back.
-// Opening a person loads the page again with ?person=<QID> (the other parameters kept, ?year too): the scene is built
-// once per page, and the address can be shared or bookmarked, the back button goes to the person before.
+// Opening a person loads the page again with ?person=<QID> (the other parameters kept, ?year only if chosen by hand):
+// the scene is built once per page, and the address can be shared or bookmarked, the back button goes to the person
+// before.
 // The year (setupYears) filters the list: refreshSearch builds it again.
 function setupSearch(entries) {
   const people = entries.people.map((person) => {
@@ -1672,6 +1673,10 @@ function setupSearch(entries) {
     }
     const address = new URL(window.location.href);
     address.searchParams.set("person", person.qid);
+    if (chosenYear === null) {
+      // The year of the address was for the person before: Verdi in 1956 would open at the end of his life.
+      address.searchParams.delete("year");
+    }
     window.location.assign(address);
   }
 
@@ -1854,8 +1859,10 @@ const NOBODY_FOUND = "Nobody found";
 // The first row of the year list once a year is chosen: back to every person.
 const ALL_YEARS = { year: null, count: null };
 const ALL_YEARS_LABEL = "All years";
-// The year chosen, or null: the year field shows it when nothing is being typed.
-let chosenYear = START_YEAR;
+// The year chosen, or null: the year field shows it when nothing is being typed. In the person view the year of the
+// address is not a choice: from the year view or an example it hid almost everybody from the search (2026-12-28,
+// Chanel 1956: "verdi" found nobody).
+let chosenYear = YEAR_VIEW ? START_YEAR : null;
 // The QIDs of the people with an encounter in the year chosen, or null with no year (or while they load): the person
 // list keeps only them (searchPeople).
 let yearPeople = null;
@@ -3310,16 +3317,12 @@ entriesReady.then(setupSearch).catch((error) => {
   searchInput.placeholder = "The search could not be loaded";
 });
 
-// The years with encounters come with the page too, for the year combo. A year in the address filters the person list
-// from the start.
+// The years with encounters come with the page too, for the year combo.
 const yearsReady = fetchYears();
 yearsReady.then(setupYears).catch((error) => {
   console.error("Years:", error);
   searchYear.placeholder = "No years";
 });
-if (START_YEAR !== null && !YEAR_VIEW) {
-  filterByYear(START_YEAR);
-}
 
 // On a narrow map (640 px or less) MapLibre shows its credits compact, the (i) button, but OPEN, over the time bar.
 // Closed at the start, as MapLibre itself does at the first drag of the map (_updateCompactMinimize in maplibre-gl.mjs:
