@@ -32,7 +32,7 @@
        belongs to the search (the chooser of person or year), not to the title. -->
   <header id="title">
     <h1 class="title-name">Coeval <span class="title-time">Atlas</span></h1>
-    <div class="title-tagline">Plausible encounters, 1600-1900</div>
+    <div class="title-tagline">People born 1600-1900</div>
     <div class="title-links">
       <!-- Opens the introduction again (app.js, setupIntro): what the site shows, and the examples. -->
       <button id="intro-open" class="title-credits" type="button">About</button>
@@ -54,12 +54,12 @@
        until a choice is made in it (an example, "Explore on my own", or Escape). What a plausible encounter is, then examples that open a ready scene at once, so a visitor never needs to
        know a name or a year first. The examples are plain links with the parameters the page already reads (?person,
        ?year, ?view): no script needed to follow them, and a middle click opens them in a new tab. Chosen among the
-       scenes already looked at (spec.md, Measured facts); the known wrong encounters (Palaiseau, Mozart + Lafayette)
-       are left out until the hand reading of the 20 strongest. -->
+       scenes already looked at (spec.md, Measured facts). "Known limits" comes after them: what the data cannot say. -->
   <dialog id="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" class="intro-title">Who could have met whom</h2>
     <p class="intro-text">Coeval Atlas maps people born between 1600 and 1900 who were in the same city in the same years,
-      read from Wikipedia and Wikidata.</p>
+      read from Wikipedia and Wikidata. <strong>Work in progress:</strong> about 1,500 people so far, and some encounters
+      are surely still wrong.</p>
     <!-- The same words as the legend (app.js, LEGEND_NOTE and LEGEND): what every encounter shares, then what sets the
          levels apart. A change of one changes the other. -->
     <h3 class="intro-heading">What counts as an encounter</h3>
@@ -67,7 +67,7 @@
       <li>both in the same place in the same years, both alive and adult;</li>
       <li><span class="intro-level intro-documented">Certain dates</span>: from Wikidata on both sides;</li>
       <li><span class="intro-level intro-plausible">Approximate dates</span>: at least one side read from the text of
-        Wikipedia.</li>
+        Wikipedia, or one arrived in the year the other left.</li>
     </ul>
     <p class="intro-hint">The level says they could have met, not whether they did: every encounter links its sources,
       click a face to read them. The button with the three rings shows the levels at any time.</p>
@@ -94,6 +94,16 @@
         <span class="intro-example-text">with Einstein</span>
       </a>
     </div>
+    <!-- Closed at first (a native details, no script): open, it would push "Explore on my own" off a laptop screen. -->
+    <details>
+      <summary class="intro-heading">Known limits</summary>
+      <ul class="intro-list">
+        <li><strong>Who is here:</strong> the people Wikipedia covers most, born in 24 Western countries of today. Tesla,
+          born in what is now Croatia, is not here.</li>
+        <li><strong>Big cities:</strong> two people in Paris in the same years shared a city, not a room.</li>
+        <li><strong>Years, not days:</strong> whoever died in March counts for the whole year.</li>
+      </ul>
+    </details>
     <div class="intro-buttons">
       <button id="intro-close" class="notice-button notice-continue" type="button">Explore on my own</button>
     </div>
@@ -222,7 +232,7 @@
       <!-- The levels of the encounters shown (app.js, setupLevels): documented, or documented + plausible. -->
       <div class="levels">
         <select id="level" aria-label="Encounters shown"
-                title="Certain dates: from Wikidata on both sides. Approximate dates: at least one side read from the text of Wikipedia."
+                title="Certain dates: from Wikidata on both sides. Approximate dates: at least one side read from the text of Wikipedia, or one arrived in the year the other left."
                 disabled></select>
       </div>
       <!-- Folds the time bar on a phone (app.js, setupFoldedTimebar): folded, only play, the year and the place stay.

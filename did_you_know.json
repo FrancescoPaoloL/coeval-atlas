@@ -121,21 +121,6 @@
  },
  {
   "a": {
-   "qid": "Q36661",
-   "name": "Henrik Ibsen"
-  },
-  "b": {
-   "qid": "Q9021",
-   "name": "Max Planck"
-  },
-  "place": {
-   "qid": "Q1726",
-   "name": "Munich"
-  },
-  "year": 1880
- },
- {
-  "a": {
    "qid": "Q44403",
    "name": "Heinrich Heine"
   },
@@ -148,21 +133,6 @@
    "name": "Berlin"
   },
   "year": 1821
- },
- {
-  "a": {
-   "qid": "Q23434",
-   "name": "Ernest Hemingway"
-  },
-  "b": {
-   "qid": "Q7314",
-   "name": "Igor Stravinsky"
-  },
-  "place": {
-   "qid": "Q90",
-   "name": "Paris"
-  },
-  "year": 1921
  },
  {
   "a": {
@@ -181,6 +151,21 @@
  },
  {
   "a": {
+   "qid": "Q36591",
+   "name": "Vladimir Nabokov"
+  },
+  "b": {
+   "qid": "Q9021",
+   "name": "Max Planck"
+  },
+  "place": {
+   "qid": "Q64",
+   "name": "Berlin"
+  },
+  "year": 1922
+ },
+ {
+  "a": {
    "qid": "Q11758",
    "name": "L. L. Zamenhof"
   },
@@ -193,6 +178,21 @@
    "name": "Moscow"
   },
   "year": 1881
+ },
+ {
+  "a": {
+   "qid": "Q517",
+   "name": "Napoleon"
+  },
+  "b": {
+   "qid": "Q8772",
+   "name": "Joseph Fourier"
+  },
+  "place": {
+   "qid": "Q90",
+   "name": "Paris"
+  },
+  "year": 1795
  },
  {
   "a": {
@@ -215,29 +215,29 @@
    "name": "Pierre-Simon Laplace"
   },
   "b": {
-   "qid": "Q517",
-   "name": "Napoleon"
+   "qid": "Q9068",
+   "name": "Voltaire"
   },
   "place": {
    "qid": "Q90",
    "name": "Paris"
   },
-  "year": 1792
+  "year": 1778
  },
  {
   "a": {
-   "qid": "Q45661",
-   "name": "Coco Chanel"
+   "qid": "Q23434",
+   "name": "Ernest Hemingway"
   },
   "b": {
-   "qid": "Q47484",
-   "name": "André Gide"
+   "qid": "Q45661",
+   "name": "Coco Chanel"
   },
   "place": {
    "qid": "Q90",
    "name": "Paris"
   },
-  "year": 1922
+  "year": 1921
  },
  {
   "a": {
@@ -286,17 +286,17 @@
  },
  {
   "a": {
-   "qid": "Q675",
-   "name": "André-Marie Ampère"
+   "qid": "Q127332",
+   "name": "Charlotte Brontë"
   },
   "b": {
-   "qid": "Q8772",
-   "name": "Joseph Fourier"
+   "qid": "Q43922",
+   "name": "Pope Leo XIII"
   },
   "place": {
-   "qid": "Q90",
-   "name": "Paris"
+   "qid": "Q239",
+   "name": "Brussels"
   },
-  "year": 1824
+  "year": 1843
  }
 ]

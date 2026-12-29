@@ -12,7 +12,7 @@ import {
 } from "./animation.js";
 
 // Version of the site (semver). Changed only by scripts/bump-version.sh, never by hand.
-const UI_VERSION = "0.23.2";
+const UI_VERSION = "0.24.0";
 
 // Base map: OpenFreeMap, no key and no cookies, all styles on the same host (one CSP entry). Positron is light grey;
 // liberty and bright are the coloured OSM look; dark and fiord (blue) are darker, served but not on the quick start
@@ -154,7 +154,8 @@ const LEGEND_NOTE = "Every encounter: both in the same place in the same years. 
   + "not whether they did: read the sources.";
 const LEGEND = [
   { level: "documented", label: LEVEL_NAMES.documented, text: "From Wikidata on both sides." },
-  { level: "plausible", label: LEVEL_NAMES.plausible, text: "At least one side read from the text of Wikipedia." },
+  { level: "plausible", label: LEVEL_NAMES.plausible,
+    text: "At least one side read from the text of Wikipedia, or one arrived in the year the other left." },
   { level: "possible", label: LEVEL_NAMES.possible, text: "The dates only allow it. Not shown yet." },
 ];
 const NOT_LOADED_TITLE = "Not loaded yet";
