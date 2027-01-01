@@ -19,6 +19,20 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; worker-src 'self'; style-src 'self'; img-src 'self' data: https://meetime.goatcounter.com; connect-src 'self' https://tiles.openfreemap.org https://45.95.174.89 https://meetime.goatcounter.com; base-uri 'none'; form-action 'none'">
   <title>Coeval Atlas</title>
+  <!-- The text search engines may show under the title, and the preview of a shared link (LinkedIn, Telegram, Slack).
+       One preview for every scene: the page is static. The image needs an absolute URL. No og:url on purpose: it would
+       make a shared scene (?person=...) count as the homepage on the sites that follow it. preview.png is a screenshot
+       of Chopin in Paris, 1831: every portrait in it is in the public domain, the map credits are written in it. -->
+  <meta name="description" content="Who could have met whom? An animated map of people born 1600-1900 who were in the same city in the same years, read from Wikipedia and Wikidata.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Coeval Atlas">
+  <meta property="og:title" content="Coeval Atlas: who could have met whom">
+  <meta property="og:description" content="Who could have met whom? An animated map of people born 1600-1900 who were in the same city in the same years, read from Wikipedia and Wikidata.">
+  <meta property="og:image" content="https://francescopaolol.github.io/coeval-atlas/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Map of Paris in 1831: Chopin, with Say, Champollion, Cuvier, Biot, Michelet, Poisson and Ampère in the same city">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="vendor/maplibre-gl-6.16.0/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
